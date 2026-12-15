@@ -60,3 +60,11 @@ test('a previous sample from another route does not bias the match', () => {
  near(result.distance, route.length / 2);
  assert.equal(result.direction,'unknown');
 });
+test('Positions on a long route match a linear scan including exact vertices',async()=>{
+ const {segmentAt}=await import('../src/navigation.js');
+ const r=prepareRoute(Array.from({length:10001},(_,i)=>[45,4+i/100000]));
+ for(const d of [0,20,650,r.segments[51].start,r.segments[234].start,5000,r.length,r.length+1]){
+  const expected=r.segments.find(s=>s.start+s.length>=d)||r.segments.at(-1);
+  assert.equal(segmentAt(r,d),expected);
+ }
+});

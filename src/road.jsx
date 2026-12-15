@@ -167,7 +167,7 @@ function Road(){
     saveVehicle={v=>{reset();setVehicle(v);}} language={prefs.language} points={route?.points} steps={route?.steps} seconds={route?.seconds} warnings={route?.warnings}
     badge={route?duration(route.seconds):null}>
     {({profile,preview,start,traffic})=><div className="planner">
-      <div className="between heading"><h1>{tr("Mon itinéraire","My route")}</h1>
+      <div className="between heading"><div className="row"><h1>{tr("Mon itinéraire","My route")}</h1>{example&&<span className="example-tag">{tr("Exemple","Example")}</span>}</div>
         <Icon label={tr("Nouveau trajet","New trip")} onClick={()=>change([null,null])}><RotateCcw size={19}/></Icon></div>
       <div className="waypoints">
         <div className="waypoint-list">{places.map((p,i)=><div className="waypoint" key={i}>
@@ -190,7 +190,7 @@ function Road(){
           <div className="row"><Icon label={marked?tr("Retirer de mes trajets","Remove from my trips"):tr("Enregistrer ce trajet","Save trip")} aria-pressed={marked} onClick={save}><Bookmark size={19} fill={marked?'currentColor':'none'}/></Icon>
             <Icon label={tr("Partager les étapes","Share stops")} onClick={()=>open('share')}><Share2 size={18}/></Icon></div>
         </div>
-        <div className="summary-status">{example&&<span className="example-tag">{tr("Exemple","Example")}</span>}<span>{!example&&tr("Arrivée vers ","Arrival at ")+new Date(now+route.seconds*1000).toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'})+' · '}{example?tr("Estimation hors bouchons","Estimate excludes traffic"):tr("Hors bouchons","Excludes traffic")}</span></div>
+        <div className="summary-status"><span>{!example&&tr("Arrivée vers ","Arrival at ")+new Date(now+route.seconds*1000).toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'})+' · '}{example?tr("Estimation hors bouchons","Estimate excludes traffic"):tr("Hors bouchons","Excludes traffic")}</span></div>
         {!!route.warnings.length&&<p className="notice"><TriangleAlert size={16}/> {route.warnings.join(' ')}</p>}
         {traffic.near.some(e=>e.exceeded?.length>0)&&<button className="notice full" onClick={()=>open('limits')}>{tr("Restrictions à vérifier à proximité ","Check nearby restrictions ")}<ChevronRight size={16}/></button>}
         <div className="summary-links"><button onClick={()=>open('directions')}><ListOrdered size={18}/>{tr("Feuille de route","Directions")}</button>

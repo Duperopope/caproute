@@ -228,7 +228,7 @@ export function Frame({transit=false,points=EMPTY,segments=EMPTY,places=EMPTY,st
       </div>
     </header>
     <main>
-      <MapCanvas {...{points,segments,stops,places,transit,events,badge,focus,locate,tiles,fitId}} onPick={mapPick} openLayers={()=>open('layers')} progress={g.progress}/>
+      <MapCanvas preview={g.mode==='preview'} {...{points,segments,stops,places,transit,events,badge,focus,locate,tiles,fitId,route}} onPick={mapPick} openLayers={()=>open('layers')} progress={g.progress}/>
       {mapPick?<div className="pick-banner">{tr("Choisissez un point sur la carte ","Pick a point on the map ")}<Icon label={tr("Annuler","Cancel")} onClick={cancelPick}><X/></Icon></div>:
         <section className="sheet" aria-label={guiding?'Navigation':transit?'Ma ligne':tr("Mon itinéraire","My route")}>
           <button className="handle" aria-expanded={!collapsed} onClick={()=>setCollapsed(v=>!v)}>{collapsed?<ChevronUp/>:<ChevronDown/>}{collapsed?tr("Afficher les détails","Show details"):tr("Agrandir la carte","Expand map")}</button>

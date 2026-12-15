@@ -38,10 +38,21 @@ function interpolate(segment, fraction) {
   return [segment.a[0] + (segment.b[0] - segment.a[0]) * fraction,
     wrap(segment.a[1] + longitudeDelta(segment.a[1], segment.b[1]) * fraction)];
 }
+export function segmentAt(route, metres) {
+  if (!Number.isFinite(metres)) throw new TypeError('Distance must be finite.');
+  let low=0, high=route.segments.length-1;
+  while (low<high) {
+    const mid=Math.floor((low+high)/2);
+    const segment=route.segments[mid];
+    if(segment.start+segment.length<metres) low=mid+1;
+    else high=mid;
+  }
+  return route.segments[low];
+}
 export function pointAt(route, metres) {
   if (!Number.isFinite(metres)) throw new TypeError('Distance must be finite.');
   const d = clamp(metres, 0, route.length);
-  const segment = route.segments.find(s => s.start + s.length >= d) || route.segments.at(-1);
+  const segment = segmentAt(route,d);
   return interpolate(segment, clamp((d - segment.start) / segment.length, 0, 1));
 }
 function project(segment, point) {

@@ -1,6 +1,6 @@
 import { english, t } from './i18n.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { locate, pointAt } from './navigation.js';
+import { locate, pointAt, segmentAt } from './navigation.js';
 
 const initial = () => ({ mode:'idle', paused:false, progress:null, speed:null, message:'', finished:false });
 export function useGuidance({ route, steps = [], transit = false, voice = true, language = 'fr-FR' }) {
@@ -52,9 +52,9 @@ export function useGuidance({ route, steps = [], transit = false, voice = true, 
   const previewAt = useCallback(metres => {
     const current = config.current.route;
     const point = pointAt(current, metres);
-    const segment = current.segments.find(s => s.start + s.length >= metres) || current.segments.at(-1);
+    const segment = segmentAt(current,metres);
     // A simulation knows its exact position along a loop, unlike a GPS fix.
-    return { ...locate(current, point), distance:metres, remaining:Math.max(0,current.length-metres), index:segment.index, bearing:segment.bearing, snapped:point, raw:point, offset:0, ambiguous:false, uncertain:false, poorAccuracy:false, offRoute:false, atEnd:metres >= current.length };
+    return { route:current, distance:metres, remaining:Math.max(0,current.length-metres), index:segment.index, bearing:segment.bearing, snapped:point, raw:point, offset:0, ambiguous:false, uncertain:false, poorAccuracy:false, offRoute:false, atEnd:metres >= current.length };
   }, []);
   const start = useCallback(mode => {
     if (!['gps','preview'].includes(mode) || !config.current.route) return;

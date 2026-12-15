@@ -1,7 +1,8 @@
-import {english,t as tr,locale} from './i18n.js';
+import {t as tr} from './i18n.js';
 import {useEffect,useRef,useState} from 'react';
 import {Layers,LocateFixed,Plus,Minus,Maximize,Navigation} from 'lucide-react';
 import L from 'leaflet';
+import {pointAt} from './navigation';
 import 'leaflet/dist/leaflet.css';
 import './map.css';
 
@@ -44,7 +45,7 @@ function standardGL() {
   }catch{return false;}
 }
 export function MapCanvas({points,segments=EMPTY,places=EMPTY,stops=EMPTY,transit=false,
-  events=EMPTY,badge,focus,onPick,progress,openLayers,locate,tiles,fitId}) {
+  events=EMPTY,badge,focus,onPick,progress,openLayers,locate,tiles,fitId,route,preview}) {
   const host=useRef(),mapRef=useRef(),fit=useRef(),follow=useRef(true);
   const [unavailable,setUnavailable]=useState(false),[raster,setRaster]=useState(!navigator.onLine);
   const [force,setForce]=useState(0);
@@ -110,13 +111,15 @@ export function MapCanvas({points,segments=EMPTY,places=EMPTY,stops=EMPTY,transi
     for(const [idx,p] of places.entries()) {
       if(!p)continue;
       const end=idx===places.length-1,letter=end?'B':idx===0?'A':String(idx);
-      const label=node('div',letter,'pin-disc');label.append(node('span',p.name.split(',')[0],'pin-tag'));
+      const label=node('div',letter,'pin-disc');
+      const name=/^-?\d+\.\d+,/.test(p.name) ? (end?tr('Arrivée','Arrival'):idx===0?tr('Départ','Start'):tr('Étape ','Stop ')+idx) : p.name.split(',')[0];
+      label.append(node('span',name,'pin-tag'));
       L.marker(coord(p),{icon:icon(label,'endpoint '+(end?'end':'start'),34),
         title:p.name,keyboard:false,zIndexOffset:1000}).bindPopup(details(p)).addTo(group);
     }
-    if(points.length && badge){
+    if(route && badge){
       const label=node('span',badge,'trip-label');
-      const p=points.reduce((a,b)=>a[1]>b[1]?a:b);
+      const p=pointAt(route,route.length/2);
       L.marker(p,{icon:icon(label,'metric',1),interactive:false,keyboard:false,zIndexOffset:500}).addTo(group);
     }
     const bounds=L.latLngBounds(paths.length?paths.flat():targets.map(coord));
@@ -127,7 +130,7 @@ export function MapCanvas({points,segments=EMPTY,places=EMPTY,stops=EMPTY,transi
     };
     fit.current();
     return ()=>group.remove();
-  },[points,segments,places,stops,badge,transit,fitId]);
+  },[points,segments,places,stops,badge,transit,fitId,route]);
   useEffect(()=>{
     const map=mapRef.current, group=L.layerGroup().addTo(map);
     const render=()=>{
@@ -164,12 +167,12 @@ export function MapCanvas({points,segments=EMPTY,places=EMPTY,stops=EMPTY,transi
     const p=progress.uncertain?progress.raw:progress.snapped;
     if(!driver.current){
       driver.current=L.marker(p,{icon:icon(node('i',''),'pointer',42),keyboard:false,zIndexOffset:2000}).addTo(map);
-      follow.current=true;centered(map,p,16);
+      if(preview){fit.current?.();follow.current=false;}else{follow.current=true;centered(map,p,16);}
     }
     const arrow=driver.current.setLatLng(p).getElement().firstChild;
     arrow.style.transform='rotate('+progress.bearing+'deg)';
-    if(follow.current) centered(map,p,map.getZoom());
-  },[progress]);
+    if(follow.current&&!preview) centered(map,p,map.getZoom());
+  },[progress,preview]);
   const btn=(name,Icon,fn)=><button type="button" className="icon" title={name} aria-label={name} onClick={fn}><Icon size={21}/></button>;
   return <section className={'map-area'+(onPick?' pick':'')} aria-label={tr("Carte interactive","Interactive map")}>
     <div className="map-host" ref={host} aria-label={tr("Carte, utilisez les flèches pour vous déplacer","Map, use arrow keys to pan")} role="region"/>
@@ -177,7 +180,7 @@ export function MapCanvas({points,segments=EMPTY,places=EMPTY,stops=EMPTY,transi
       <div>{btn(tr("Fond et calques de carte","Map style and layers"),Layers,()=>{openLayers();})}</div>
       <div className="zoom-tools">{btn(tr("Zoom avant","Zoom in"),Plus,()=>mapRef.current.zoomIn())}{btn(tr("Zoom arrière","Zoom out"),Minus,()=>mapRef.current.zoomOut())}</div>
       <div>{btn(tr("Cadrer le parcours","Fit route"),Maximize,()=>{mapRef.current.closePopup();fit.current?.();follow.current=false;})}
-      {btn(progress?tr("Suivre le véhicule","Follow vehicle"):tr("Me localiser","My location"),progress?Navigation:LocateFixed,()=>{if(progress){follow.current=true;centered(mapRef.current,progress.raw);}else locate();})}</div>
+      {btn(progress?tr("Suivre le véhicule","Follow vehicle"):tr("Me localiser","My location"),progress?Navigation:LocateFixed,()=>{if(progress){follow.current=!preview;centered(mapRef.current,progress.raw);}else locate();})}</div>
     </div>
     {unavailable&&<button className="map-retry" onClick={()=>{setUnavailable(false);setForce(v=>v+1);}}>{tr("Carte indisponible · Réessayer","Map unavailable · Retry")}</button>}
     <div className="credits">
