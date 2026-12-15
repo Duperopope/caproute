@@ -1,0 +1,76 @@
+name: CapRoute — tests et publication
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '40 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: caproute-${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm test
+      - run: python tests/tcl-data.py
+      - run: python tests/live-data.py
+      - run: npm run build
+      - name: Vérifier les écrans et le clavier
+        if: github.event_name != 'schedule'
+        run: |
+          npx playwright install --with-deps chromium --only-shell
+          npm run test:ui
+      - name: Restaurer les derniers bulletins validés
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/cache/restore@v5
+        with:
+          path: .cache/public-data
+          key: public-data-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: public-data-v1-
+      - name: Actualiser les données publiques
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: python tools/refresh-public.py --output dist/data --cache .cache/public-data
+      - name: Conserver les bulletins validés
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v5
+        with:
+          path: .cache/public-data
+          key: public-data-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: dist
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publier les fichiers vérifiés
+        id: deployment
+        uses: actions/deploy-pages@v4

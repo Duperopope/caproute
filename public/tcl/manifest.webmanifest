@@ -1,0 +1,26 @@
+{
+  "id": "/caproute/tcl/",
+  "name": "LignePilote",
+  "short_name": "LignePilote",
+  "description": "Consulter les lignes et les informations du réseau lyonnais.",
+  "lang": "fr",
+  "start_url": "/caproute/tcl/",
+  "scope": "/caproute/tcl/",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#cf2448",
+  "icons": [
+    {
+      "src": "/caproute/tcl/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/caproute/tcl/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

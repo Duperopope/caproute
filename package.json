@@ -1,0 +1,32 @@
+{
+  "name": "caproute",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "author": "Samir Medjaher",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node tools/build-pwa.mjs",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "test:ui": "node tests/browser.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@maplibre/maplibre-gl-leaflet": "0.1.4",
+    "leaflet": "1.9.4",
+    "lucide-react": "1.92.0",
+    "maplibre-gl": "6.22.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "axe-core": "4.14.1",
+    "playwright": "1.63.0",
+    "vite": "8.4.4"
+  }
+}

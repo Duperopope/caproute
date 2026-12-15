@@ -1,0 +1,189 @@
+{
+  "updatedAt": "2026-12-15T13:09:28.473431+00:00",
+  "source": "SYTRAL Mobilités et BOAMP 25-57841, coordonnées BAN / IGN",
+  "url": "https://sytral-mobilites.fr/fr/transition-ecologique.html",
+  "license": "Coordonnées BAN sous Licence Ouverte 2.0. Noms et adresses factuels extraits de l’avis public BOAMP 25-57841.",
+  "coverage": "Neuf repères d’adresse pour huit dépôts du réseau historique, Perrache distingué de Perrache-Confluence. Le dépôt de Givors n’est pas positionné car le géocodage de la zone du Recou ne permet pas de confirmer son adresse. Les dépôts des autres exploitants du réseau unifié ne sont pas recensés.",
+  "depots": [
+    {
+      "id": "caluire",
+      "name": "Caluire",
+      "city": "Caluire-et-Cuire",
+      "lat": 45.788759,
+      "lon": 4.83489,
+      "address": "95 rue Coste 69300 Caluire",
+      "source": "SYTRAL Mobilités · BOAMP 25-57841 (23 mai 2025) · BAN / IGN",
+      "url": "https://www.boamp.fr/pages/avis/?q=idweb%3A25-57841",
+      "lines": [],
+      "note": "Repère d’adresse approximatif. Entrée et affectations de lignes à confirmer auprès de l’exploitation.",
+      "geocoding": {
+        "source": "Base Adresse Nationale / Géoplateforme IGN",
+        "url": "https://data.geopf.fr/geocodage/search?q=95+rue+Coste+69300+Caluire&limit=1",
+        "label": "95 Rue Coste 69300 Caluire-et-Cuire",
+        "type": "housenumber",
+        "score": 0.8840090909090909,
+        "license": "Licence Ouverte 2.0"
+      }
+    },
+    {
+      "id": "vaise",
+      "name": "Vaise Saint-Simon",
+      "city": "Lyon 9e",
+      "lat": 45.778605,
+      "lon": 4.797875,
+      "address": "16 rue Saint Simon 69009 Lyon",
+      "source": "SYTRAL Mobilités · BOAMP 25-57841 (23 mai 2025) · BAN / IGN",
+      "url": "https://www.boamp.fr/pages/avis/?q=idweb%3A25-57841",
+      "lines": [],
+      "note": "Repère d’adresse approximatif. Entrée et affectations de lignes à confirmer auprès de l’exploitation.",
+      "geocoding": {
+        "source": "Base Adresse Nationale / Géoplateforme IGN",
+        "url": "https://data.geopf.fr/geocodage/search?q=16+rue+Saint+Simon+69009+Lyon&limit=1",
+        "label": "16 Rue Saint Simon 69009 Lyon",
+        "type": "housenumber",
+        "score": 0.9690518181818182,
+        "license": "Licence Ouverte 2.0"
+      }
+    },
+    {
+      "id": "perrache",
+      "name": "Perrache",
+      "city": "Lyon 2e",
+      "lat": 45.749049,
+      "lon": 4.820853,
+      "address": "8 quai Rambaud 69002 Lyon",
+      "source": "SYTRAL Mobilités · BOAMP 25-57841 (23 mai 2025) · BAN / IGN",
+      "url": "https://www.boamp.fr/pages/avis/?q=idweb%3A25-57841",
+      "lines": [],
+      "note": "Repère d’adresse approximatif. Entrée et affectations de lignes à confirmer auprès de l’exploitation.",
+      "geocoding": {
+        "source": "Base Adresse Nationale / Géoplateforme IGN",
+        "url": "https://data.geopf.fr/geocodage/search?q=8+quai+Rambaud+69002+Lyon&limit=1",
+        "label": "8 Quai Rambaud 69002 Lyon",
+        "type": "housenumber",
+        "score": 0.9679427272727272,
+        "license": "Licence Ouverte 2.0"
+      }
+    },
+    {
+      "id": "perrache-confluence",
+      "name": "Perrache-Confluence",
+      "city": "Lyon 2e",
+      "lat": 45.747819,
+      "lon": 4.81912,
+      "address": "14 quai Rambaud 69002 Lyon",
+      "source": "SYTRAL Mobilités · BOAMP 25-57841 (23 mai 2025) · BAN / IGN",
+      "url": "https://www.boamp.fr/pages/avis/?q=idweb%3A25-57841",
+      "lines": [],
+      "note": "Repère d’adresse approximatif. Entrée et affectations de lignes à confirmer auprès de l’exploitation.",
+      "geocoding": {
+        "source": "Base Adresse Nationale / Géoplateforme IGN",
+        "url": "https://data.geopf.fr/geocodage/search?q=14+quai+Rambaud+69002+Lyon&limit=1",
+        "label": "14 Quai Rambaud 69002 Lyon",
+        "type": "housenumber",
+        "score": 0.9679427272727272,
+        "license": "Licence Ouverte 2.0"
+      }
+    },
+    {
+      "id": "alsace",
+      "name": "Alsace",
+      "city": "Villeurbanne",
+      "lat": 45.769354,
+      "lon": 4.86999,
+      "address": "21 rue d Alsace 69100 Villeurbanne",
+      "source": "SYTRAL Mobilités · BOAMP 25-57841 (23 mai 2025) · BAN / IGN",
+      "url": "https://www.boamp.fr/pages/avis/?q=idweb%3A25-57841",
+      "lines": [],
+      "note": "Repère d’adresse approximatif. Entrée et affectations de lignes à confirmer auprès de l’exploitation.",
+      "geocoding": {
+        "source": "Base Adresse Nationale / Géoplateforme IGN",
+        "url": "https://data.geopf.fr/geocodage/search?q=21+rue+d+Alsace+69100+Villeurbanne&limit=1",
+        "label": "21 Rue d'Alsace 69100 Villeurbanne",
+        "type": "housenumber",
+        "score": 0.9782936363636362,
+        "license": "Licence Ouverte 2.0"
+      }
+    },
+    {
+      "id": "la-soie",
+      "name": "La Soie",
+      "city": "Villeurbanne",
+      "lat": 45.760039,
+      "lon": 4.920617,
+      "address": "88 rue de la Poudrette 69100 Villeurbanne",
+      "source": "SYTRAL Mobilités · BOAMP 25-57841 (23 mai 2025) · BAN / IGN",
+      "url": "https://www.boamp.fr/pages/avis/?q=idweb%3A25-57841",
+      "lines": [],
+      "note": "Repère d’adresse approximatif. Entrée et affectations de lignes à confirmer auprès de l’exploitation.",
+      "geocoding": {
+        "source": "Base Adresse Nationale / Géoplateforme IGN",
+        "url": "https://data.geopf.fr/geocodage/search?q=88+rue+de+la+Poudrette+69100+Villeurbanne&limit=1",
+        "label": "88 Rue de la Poudrette 69100 Villeurbanne",
+        "type": "housenumber",
+        "score": 0.9755481818181817,
+        "license": "Licence Ouverte 2.0"
+      }
+    },
+    {
+      "id": "les-pins",
+      "name": "Les Pins",
+      "city": "Lyon 3e",
+      "lat": 45.748131,
+      "lon": 4.880011,
+      "address": "98 avenue Lacassagne 69003 Lyon",
+      "source": "SYTRAL Mobilités · BOAMP 25-57841 (23 mai 2025) · BAN / IGN",
+      "url": "https://www.boamp.fr/pages/avis/?q=idweb%3A25-57841",
+      "lines": [],
+      "note": "Repère d’adresse approximatif. Entrée et affectations de lignes à confirmer auprès de l’exploitation.",
+      "geocoding": {
+        "source": "Base Adresse Nationale / Géoplateforme IGN",
+        "url": "https://data.geopf.fr/geocodage/search?q=98+avenue+Lacassagne+69003+Lyon&limit=1",
+        "label": "98 Avenue Lacassagne 69003 Lyon",
+        "type": "housenumber",
+        "score": 0.9806554545454546,
+        "license": "Licence Ouverte 2.0"
+      }
+    },
+    {
+      "id": "audibert",
+      "name": "Audibert-Lavirotte",
+      "city": "Lyon 8e",
+      "lat": 45.7367,
+      "lon": 4.857927,
+      "address": "61 rue Audibert et Lavirotte 69008 Lyon",
+      "source": "SYTRAL Mobilités · BOAMP 25-57841 (23 mai 2025) · BAN / IGN",
+      "url": "https://www.boamp.fr/pages/avis/?q=idweb%3A25-57841",
+      "lines": [],
+      "note": "Repère d’adresse approximatif. Entrée et affectations de lignes à confirmer auprès de l’exploitation.",
+      "geocoding": {
+        "source": "Base Adresse Nationale / Géoplateforme IGN",
+        "url": "https://data.geopf.fr/geocodage/search?q=61+rue+Audibert+et+Lavirotte+69008+Lyon&limit=1",
+        "label": "61 Rue Audibert et Lavirotte 69008 Lyon",
+        "type": "housenumber",
+        "score": 0.973240909090909,
+        "license": "Licence Ouverte 2.0"
+      }
+    },
+    {
+      "id": "oullins",
+      "name": "Oullins",
+      "city": "Oullins-Pierre-Bénite",
+      "lat": 45.718324,
+      "lon": 4.807887,
+      "address": "21 boulevard Emile Zola 69600 Oullins",
+      "source": "SYTRAL Mobilités · BOAMP 25-57841 (23 mai 2025) · BAN / IGN",
+      "url": "https://www.boamp.fr/pages/avis/?q=idweb%3A25-57841",
+      "lines": [],
+      "note": "Repère d’adresse approximatif. Entrée et affectations de lignes à confirmer auprès de l’exploitation.",
+      "geocoding": {
+        "source": "Base Adresse Nationale / Géoplateforme IGN",
+        "url": "https://data.geopf.fr/geocodage/search?q=21+boulevard+Emile+Zola+69600+Oullins&limit=1",
+        "label": "21 Boulevard Emile Zola 69600 Oullins-Pierre-Bénite",
+        "type": "housenumber",
+        "score": 0.9729381818181818,
+        "license": "Licence Ouverte 2.0"
+      }
+    }
+  ]
+}
