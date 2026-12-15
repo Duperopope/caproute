@@ -1,5 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import {createRoot} from 'react-dom/client';
+import {DemoGate} from './Demo';
+import {TransitDemo} from './TransitDemo';
 import {MapPin,Star} from 'lucide-react';
 import {Frame,Icon,useLocal,register} from './Common';
 import {vehicles} from './vehicles';
@@ -118,5 +120,5 @@ function Transit(){
     </div>:status}
   </Frame>;
 }
-createRoot(document.getElementById('root')).render(<Transit/>);
+createRoot(document.getElementById('root')).render(<DemoGate Demo={TransitDemo} transit><Transit/></DemoGate>);
 register(true);

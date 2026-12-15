@@ -71,6 +71,7 @@ jobs:
           node tests/tcl-fleet-ui.mjs
           node tests/offline-start.mjs
           node tests/install.mjs
+          node tests/demo.mjs
       - name: Restaurer les derniers bulletins validés
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/cache/restore@v5

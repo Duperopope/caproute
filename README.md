@@ -1,6 +1,6 @@
-# CapRoute et LignePilote 1.3.0
+# CapRoute et LignePilote 1.4.0
 
-Deux applications web gratuites, sans compte, installables séparément. Version pilote 1.3.0 pour préparer ses déplacements.
+Deux applications web gratuites, sans compte, installables séparément. Version pilote 1.4.0 pour préparer ses déplacements.
 
 | Application | Utilisation |
 | --- | --- |
@@ -87,6 +87,7 @@ node tests/credits-ui.mjs
 node tests/tcl-fleet-ui.mjs
 node tests/offline-start.mjs
 node tests/install.mjs
+node tests/demo.mjs
 ```
 
 La variable `BASE_URL` permet aussi d’indiquer une autre URL de recette locale, préfixe compris.
@@ -94,3 +95,7 @@ La variable `BASE_URL` permet aussi d’indiquer une autre URL de recette locale
 ## Installation 1.3.0
 
 Les panneaux [Installer CapRoute](https://duperopope.github.io/caproute/#installer) et [Installer LignePilote](https://duperopope.github.io/caproute/tcl/#installer) proposent les instructions adaptées au navigateur, la copie du lien et le partage. Chaque application possède son installation distincte. Le bouton natif apparaît uniquement lorsque le navigateur le propose. [Fonctionnement, tests et limites](docs/installation.md).
+
+## Essai guidé 1.4.0
+
+[Essayer CapRoute](https://duperopope.github.io/caproute/#demo) ou [essayer LignePilote](https://duperopope.github.io/caproute/tcl/#demo) ouvre un exemple interactif facultatif en français et anglais. Aucun compte, permission GPS ou enregistrement de vos choix. Le bouton Quitter et la touche Échap ramènent au planificateur. [Fonctionnement et limites](docs/essai-guide.md).

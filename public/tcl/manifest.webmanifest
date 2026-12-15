@@ -32,6 +32,11 @@
       "name": "Installation et partage",
       "short_name": "Installation",
       "url": "/caproute/tcl/#installer"
+    },
+    {
+      "name": "Essai guidé",
+      "short_name": "Essayer",
+      "url": "/caproute/tcl/#demo"
     }
   ]
 }

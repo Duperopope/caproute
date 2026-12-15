@@ -96,7 +96,7 @@ try{
    await page.keyboard.press('Escape');
    assert(await page.locator('.install-entry').evaluate(el=>el===document.activeElement),'Focus rendu');
    const metadata=await page.locator('script[type="application/ld+json"]').textContent();
-   const data=JSON.parse(metadata);assert.equal(data['@type'],'WebApplication');assert.equal(data.softwareVersion,'1.3.0');assert(!data.aggregateRating);
+   const data=JSON.parse(metadata);assert.equal(data['@type'],'WebApplication');assert.equal(data.softwareVersion,'1.4.0');assert(!data.aggregateRating);
    const manifest=await page.evaluate(async()=>await (await fetch(document.querySelector('link[rel="manifest"]').href)).json());
    assert.equal(manifest.display,'standalone');assert.equal(manifest.start_url,base.pathname+app);assert.equal(manifest.shortcuts[0].url,base.pathname+app+'#installer');
    assert.deepEqual(errors,[]);

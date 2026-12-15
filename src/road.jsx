@@ -4,6 +4,8 @@ import {createRoot} from 'react-dom/client';
 import {Plus,ArrowDownUp,SlidersHorizontal,MapPin,Play,Navigation,ListOrdered,Trash2,X,Bookmark,Share2,ArrowRight,ChevronRight,RotateCcw,Route,TriangleAlert,Download,RefreshCw,Calculator} from 'lucide-react';
 import {Frame,Icon,Toggle,local,useLocal,duration,fmt,lengthLabel,register} from './Common';
 import {Fleet} from './Fleet';
+import {DemoGate} from './Demo';
+import {RoadDemo} from './RoadDemo';
 import {OfflineTrips} from './OfflineTrips';
 import {CostPlanner} from './CostPlanner';
 import {calculateRoute} from './routing';
@@ -36,7 +38,7 @@ function restoreDraft(){
   }catch{}
   return null;
 }
-const shared=readFragment(location.hash)||restoreDraft();
+const shared=location.hash==='#demo'?null:readFragment(location.hash)||restoreDraft();
 const defaultVehicle=local('vehicle',sample.vehicle);
 const defaultPrefs=local('preferences',sample.prefs);
 const startSample=!shared&&JSON.stringify(defaultPrefs)===JSON.stringify(sample.prefs)&&JSON.stringify(defaultVehicle)===JSON.stringify(sample.vehicle);
@@ -225,5 +227,5 @@ function Road(){
     </div>}
   </Frame>;
 }
-createRoot(document.getElementById('root')).render(<Road/>);
+createRoot(document.getElementById('root')).render(<DemoGate Demo={RoadDemo}><Road/></DemoGate>);
 register();

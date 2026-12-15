@@ -12,10 +12,15 @@ import {trafficMap} from './sharing';
 import {TrafficPanel,useTraffic} from './TrafficPanel';
 import './style.css';
 import {InstallPanel,useInstallation} from './Install';
+import './Demo.css';
 
 const EMPTY=[];
 const base=import.meta.env.BASE_URL;
 export function register(transit=false) {
+  if(location.hash==='#demo'){
+    const later=()=>{if(location.hash!=='#demo'){window.removeEventListener('hashchange',later);register(transit);}};
+    window.addEventListener('hashchange',later);return;
+  }
   const root=base+(transit?'tcl/':'');
   if(import.meta.env.PROD && 'serviceWorker' in navigator) {
     navigator.serviceWorker.register(root+'sw.js',{scope:root}).catch(()=>{console.warn('Installation hors ligne indisponible.');});
@@ -117,6 +122,7 @@ function Settings({setLanguage,transit,badge,dark,setDark,voice,setVoice,open,in
       <small>{tr("Le changement recharge la page. Les étapes sont conservées.","Changing language reloads the page. Your stops are kept.")}</small>
     </label>}
     {transit&&badge&&<button className="secondary" onClick={()=>open('models')}><BusFront size={19}/>Véhicules du parc TCL</button>}
+    <a className="secondary" href={base+(transit?'tcl/':'')+'#demo'}><Play size={18}/>{tr('Essai guidé','Guided trial')}</a>
     <Toggle label={tr("Mode nuit","Night mode")} checked={dark} onChange={setDark}/>
     <Toggle label={tr("Annonces vocales","Voice guidance")} checked={voice} onChange={setVoice}/>
     <p className="hint">{tr("Les annonces utilisent une voix installée sur cet appareil, si disponible. Gardez cette fenêtre au premier plan.","Guidance uses a voice installed on your device if available. Keep this window in the foreground.")}</p>
@@ -144,7 +150,7 @@ function ExternalTraffic({route,places}){
 }
 function About({transit}){
   return <div className="stack copy">
-    <h3>{transit?'LignePilote':'CapRoute'} · Version 1.3.0</h3>
+    <h3>{transit?'LignePilote':'CapRoute'} · Version 1.4.0</h3>
     <p>{tr('Conception et développement par ','Designed and developed by ')}<strong>Samir Medjaher</strong>.</p>
     <p>{tr("Application gratuite et indépendante. Les profils et favoris restent dans ce navigateur. Aucun compte, publicité ou outil de suivi d’audience. Effacez les données du site pour supprimer vos réglages.","Free independent app. Profiles and favourites stay in this browser. No account, ads or analytics. Clear website data to remove your settings.")}</p>
     <p>{tr("La localisation est facultative. Le suivi GPS se fait sur cet appareil. Le fond de carte en ligne communique les zones affichées à OpenFreeMap ou OpenStreetMap.","Sharing your location is optional. GPS tracking runs on this device. Online maps request the areas shown from OpenFreeMap or OpenStreetMap.")}</p>
@@ -177,7 +183,7 @@ export function Frame({transit=false,points=EMPTY,segments=EMPTY,places=EMPTY,st
   ],[layers,traffic.near,traffic.all,depots]);
   const installation=useInstallation();
   useEffect(()=>{
-    const linked=()=>{if(location.hash==='#installer')open('install');};
+    const linked=()=>{if(location.hash==='#installer')open('install');else if(location.hash==='#demo')open(null);};
     linked();window.addEventListener('hashchange',linked);
     return ()=>window.removeEventListener('hashchange',linked);
   },[]);
@@ -258,6 +264,7 @@ export function Frame({transit=false,points=EMPTY,segments=EMPTY,places=EMPTY,st
           <div className="sheet-in" key={guiding?'guide':'plan'}>
             {guiding?<Guide {...{g,route,transit,voice,setVoice,resetOrigin,seconds,badge,trafficLabel,open,scheduled}}/>:<>
               {(error||g.message)&&<p role="alert" className="notice">{error||g.message}</p>}
+              <a className="demo-entry" href={base+(transit?'tcl/':'')+'#demo'} onClick={e=>{if(busy)e.preventDefault();}} aria-disabled={busy}><span><Play size={16}/>{tr('Essai guidé','Guided trial')}</span><ChevronRight size={17}/></a>
               {children(ctx)}
               <button className="install-entry" onClick={()=>open('install')}><Download size={15}/>{installation.installed?tr("Installation et partage","Installation and sharing"):tr("Installer l’application","Install the app")}</button>
             </>}
