@@ -1,5 +1,7 @@
 """Provider failure and cache fallback checks with no network calls."""
 import datetime as dt
+from contextlib import redirect_stdout
+from io import StringIO
 import importlib.util
 import json
 from pathlib import Path
@@ -25,8 +27,10 @@ class Refresh(unittest.TestCase):
     data['observedAt' if kind=='tcl-alerts' else 'updatedAt']='2020-01-01T00:00:00+00:00'
     (baseline/'public/data'/(kind+'.json')).write_text(json.dumps(data))
    snapshot=json.dumps(source);(cache/'tcl-alerts.json').write_text(snapshot)
-   with patch.object(m,'ROOT',baseline),patch.object(m.subprocess,'run',side_effect=OSError('provider down')) as request:
+   with patch.object(m,'ROOT',baseline),patch.object(m.subprocess,'run',side_effect=OSError('provider down')) as request,redirect_stdout(StringIO()) as events:
     m.refresh(out,cache)
+   self.assertEqual(events.getvalue().count('::warning::'),5)
+   self.assertNotIn('provider down',events.getvalue())
    self.assertEqual((out/'tcl-alerts.json').read_text(),snapshot)
    self.assertEqual((cache/'tcl-alerts.json').read_text(),snapshot)
    self.assertEqual(request.call_count,5)
@@ -49,8 +53,9 @@ class Refresh(unittest.TestCase):
     expected[kind]=json.dumps(data)
     (baseline/'public/data'/(kind+'.json')).write_text(expected[kind])
    def corrupt(args,**kwargs):Path(args[-1]).write_text('{"updatedAt":"2099-01-01T00:00:00Z"}')
-   with patch.object(m,'ROOT',baseline),patch.object(m.subprocess,'run',side_effect=corrupt):
+   with patch.object(m,'ROOT',baseline),patch.object(m.subprocess,'run',side_effect=corrupt),redirect_stdout(StringIO()) as events:
     m.refresh(root/'out',root/'cache')
+   self.assertEqual(events.getvalue().count('::warning::'),5)
    for kind,value in expected.items():
     self.assertEqual((root/'out'/(kind+'.json')).read_text(),value)
     self.assertEqual((root/'cache'/(kind+'.json')).read_text(),value)
@@ -82,7 +87,10 @@ class Services(unittest.TestCase):
      self.assertEqual(kwargs['stderr'],m.subprocess.DEVNULL)
      if failure=='network':raise OSError('private URL must not be logged')
      p=Path(args[-1]);self.snapshot(p);(p/'C1.json').unlink()
-    with patch.object(m,'ROOT',root),patch.object(m.subprocess,'run',side_effect=provider):m.refresh_services(root/'out',root/'cache')
+    with patch.object(m,'ROOT',root),patch.object(m.subprocess,'run',side_effect=provider),redirect_stdout(StringIO()) as events:
+     m.refresh_services(root/'out',root/'cache')
+    self.assertIn('::warning::services update unavailable',events.getvalue())
+    self.assertNotIn('private URL',events.getvalue())
     for dest in ('out','cache'):
      self.assertEqual({p.name:p.read_bytes() for p in (root/dest/'services').iterdir()},expected)
  def test_daily_refresh_skips_fresh_snapshot(self):
