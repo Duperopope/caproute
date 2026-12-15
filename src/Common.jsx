@@ -1,9 +1,10 @@
 import {english,t as tr,locale} from './i18n.js';
 import {useEffect,useRef,useState,useMemo} from 'react';
 import {CornerUpLeft,CornerUpRight,ArrowUp,ChevronRight,X,Settings2,Bookmark,Route,TrafficCone,BusFront,Warehouse,BriefcaseBusiness,ChevronDown,ChevronUp,Share2,Sun,Moon,Play,Pause,Volume2,VolumeX,RotateCcw,Navigation,Info,Square,Download,ExternalLink} from 'lucide-react';
-import {MapCanvas} from './MapCanvas';
+import {MapCanvas,MapCredits} from './MapCanvas';
 import {VehicleArt} from './VehicleArt';
 import {VehicleEditor} from './VehicleEditor';
+import {findTclModel} from './tclFleet';
 import {useGuidance} from './useGuidance';
 import {lineBends} from './lineGuide';
 import {prepareRoute,pointAt} from './navigation';
@@ -59,9 +60,9 @@ export function Toggle({label,checked,onChange}){
 }
 function Profile({vehicle:v,open}){
   return <button className="profile" onClick={()=>open('vehicle')}><span className="sr-only">{tr("Modifier le véhicule ","Edit vehicle ")}</span>
-    <span className="profile-art"><VehicleArt type={v.type}/></span>
-    <span className="profile-spec"><small>{tr("Mon véhicule","My vehicle")}</small><strong>{v.name}</strong>
-      <span>{fmt(v.weight,2)} t · H {fmt(v.height,2)} m · L {fmt(v.length,2)} m</span></span>
+    <span className="profile-art"><VehicleArt type={v.type} equipment={findTclModel(v.modelId)?.equipment}/></span>
+    <span className={'profile-spec'+(v.modelId?' fleet-model':'')}><small>{tr("Mon véhicule","My vehicle")}{v.fleetNumber?' · n° '+v.fleetNumber:''}</small><strong>{v.name}</strong>
+      <span>{[Number.isFinite(v.weight)&&fmt(v.weight,2)+' t',Number.isFinite(v.height)?'H '+fmt(v.height,3)+' m':'H à préciser',Number.isFinite(v.length)?'L '+fmt(v.length,3)+' m':'L à préciser'].filter(Boolean).join(' · ')}</span></span>
     <ChevronRight size={18}/></button>;
 }
 function Guide({g,route,transit,voice,setVoice,resetOrigin,seconds,badge,trafficLabel,open,scheduled}){
@@ -101,7 +102,7 @@ function Guide({g,route,transit,voice,setVoice,resetOrigin,seconds,badge,traffic
     <button className="secondary full" onClick={g.stop}><Square size={16}/>{tr("Quitter","Exit")}</button>
   </div>;
 }
-function Settings({setLanguage,transit,dark,setDark,voice,setVoice,open,install,setInstall}){
+function Settings({setLanguage,transit,badge,dark,setDark,voice,setVoice,open,install,setInstall}){
   const [message,setMessage]=useState('');
   async function share(){
     const url=new URL(base+(transit?'tcl/':''),location.origin).href;
@@ -111,12 +112,18 @@ function Settings({setLanguage,transit,dark,setDark,voice,setVoice,open,install,
     }catch(e){if(e.name!=='AbortError')setMessage(url);}
   }
   return <div className="stack">
+    <a className="author-credit" href="https://duperopope.github.io/SamirMedjaher/" target="_blank" rel="noreferrer">
+      <span className="author-monogram" aria-hidden="true">SM<span>.</span></span>
+      <span><small>{tr("Conception et développement","Design and development")}</small><strong>Samir Medjaher</strong></span>
+      <ExternalLink size={17} aria-hidden="true"/>
+    </a>
     {!transit&&<label className="select-field">{tr("Langue de l’application","App language")}
       <select value={english?'en':'fr'} onChange={e=>setLanguage(e.target.value)}>
         <option value="fr">Français</option><option value="en">English</option>
       </select>
       <small>{tr("Le changement recharge la page. Les étapes sont conservées.","Changing language reloads the page. Your stops are kept.")}</small>
     </label>}
+    {transit&&badge&&<button className="secondary" onClick={()=>open('models')}><BusFront size={19}/>Véhicules du parc TCL</button>}
     <Toggle label={tr("Mode nuit","Night mode")} checked={dark} onChange={setDark}/>
     <Toggle label={tr("Annonces vocales","Voice guidance")} checked={voice} onChange={setVoice}/>
     <p className="hint">{tr("Les annonces utilisent une voix installée sur cet appareil, si disponible. Gardez cette fenêtre au premier plan.","Guidance uses a voice installed on your device if available. Keep this window in the foreground.")}</p>
@@ -146,14 +153,16 @@ function ExternalTraffic({route,places}){
 }
 function About({transit}){
   return <div className="stack copy">
-    <h3>{transit?'LignePilote':'CapRoute'} · Version 1.1</h3>
+    <h3>{transit?'LignePilote':'CapRoute'} · Version 1.2</h3>
+    <p>{tr('Conception et développement par ','Designed and developed by ')}<strong>Samir Medjaher</strong>.</p>
     <p>{tr("Application gratuite et indépendante. Les profils et favoris restent dans ce navigateur. Aucun compte, publicité ou outil de suivi d’audience. Effacez les données du site pour supprimer vos réglages.","Free independent app. Profiles and favourites stay in this browser. No account, ads or analytics. Clear website data to remove your settings.")}</p>
     <p>{tr("La localisation est facultative. Le suivi GPS se fait sur cet appareil. Le fond de carte en ligne communique les zones affichées à OpenFreeMap ou OpenStreetMap.","Sharing your location is optional. GPS tracking runs on this device. Online maps request the areas shown from OpenFreeMap or OpenStreetMap.")}</p>
     {!transit&&<p>{tr("L’autocomplétion France utilise la Géoplateforme IGN. La recherche Monde envoie le texte demandé à Photon. Le calcul envoie coordonnées et caractéristiques à Valhalla (FOSSGIS). Les quotas sont locaux, le service est partagé et sans garantie de disponibilité.","Suggestions in France use IGN. Worldwide search sends your query to Photon. Route calculation sends coordinates and vehicle parameters to Valhalla (FOSSGIS). This shared service has local quotas and no uptime guarantee.")}</p>}
     {transit&&<p>Tracés de bus, cars et arrêts publiés par SYTRAL Mobilités via Data Grand Lyon, Licence Ouverte 2.0. Position des arrêts estimée sur le tracé. Références des dépôts issues des avis publics du BOAMP et de la BAN. Aucun lien officiel avec TCL.</p>}
     <p>{tr("Bulletins Bison Futé sur le réseau couvert, travaux de la Métropole de Lyon, repères de gabarit et stationnements lyonnais issus d’OpenStreetMap via BBBike. Pas de mesure mondiale des bouchons. Les données peuvent manquer ou être anciennes.","Bison Futé bulletins on covered roads in France, roadworks in Greater Lyon, and Lyon area restrictions and truck parking from OpenStreetMap via BBBike. Global congestion data is unavailable. Coverage can be incomplete or out of date.")}</p>
     <p>{tr("L’interface, certaines données consultées et les calculs sauvegardés peuvent être relus hors connexion. Le calcul et les fonds de carte exigent un accès Internet.","The interface, some previously viewed data and saved routes can be opened offline. Maps and routing require internet access.")}</p>
-    <p><a href="https://www.openstreetmap.org/copyright">{tr("© contributeurs OpenStreetMap · ODbL","© OpenStreetMap contributors · ODbL")}</a> · <a href="https://github.com/Duperopope/caproute">{tr("Sources et documentation","Sources and documentation")}</a></p>
+    <h3>{tr('Sources de la carte','Map credits')}</h3>
+    <p><a target="_blank" rel="noreferrer" href="https://openfreemap.org/">OpenFreeMap</a> · <a target="_blank" rel="noreferrer" href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">{tr("© contributeurs OpenStreetMap · ODbL","© OpenStreetMap contributors · ODbL")}</a> · <a href="https://github.com/Duperopope/caproute">{tr("Sources et documentation","Sources and documentation")}</a></p>
   </div>;
 }
 const coreTitles={vehicle:tr("Mon véhicule","My vehicle"),settings:tr("Réglages","Settings"),about:tr("Données et confidentialité","Data and privacy"),layers:tr("Affichage de la carte","Map display"),start:tr("Avant le départ","Before departure"),fleet:tr("Services aux flottes","Fleet services")};
@@ -161,6 +170,7 @@ export function Frame({transit=false,points=EMPTY,segments=EMPTY,places=EMPTY,st
   setLanguage,badge,seconds,onAddStop,trafficLabel,scheduled,chooseService,vehicle,saveVehicle,dialog,open,titles,modal,children,alerts,depots=EMPTY,mapPick,cancelPick,resetOrigin,error,busy=false}){
   const [dark,setDark]=useLocal('dark',false),[voice,setVoice]=useLocal('voice',true);
   const [tiles,setTiles]=useLocal('tiles','plan');
+  const [classicMap,setClassicMap]=useState(tiles==='osm');
   const [layers,setLayers]=useLocal(transit?'transit-layers':'layers',{incidents:!transit,parking:false,limit:false,depot:false});
   const [focus,setFocus]=useState(null),[collapsed,setCollapsed]=useState(false),[fitId,setFitId]=useState(0);
   const [notice,setNotice]=useState(''),[install,setInstall]=useState(null),[offline,setOffline]=useState(!navigator.onLine);
@@ -202,11 +212,12 @@ export function Frame({transit=false,points=EMPTY,segments=EMPTY,places=EMPTY,st
   const traffName=transit?'Perturbations':tr("Info trafic","Traffic");
   const home=()=>{setFocus(null);setCollapsed(false);setFitId(n=>n+1);};
   const tabs=transit?[[BusFront,'Lignes',()=>open('lines')],[Warehouse,'Dépôts',()=>open('depots')]]:[[Route,tr("Itinéraire","Route"),home],[Bookmark,tr("Mes trajets","My trips"),()=>open('saved')]];
-  const title={...coreTitles,...titles,limits:tr("Gabarits proches du trajet","Restrictions near the route"),traffic:traffName}[dialog];
+  const title={...coreTitles,...titles,models:'Véhicules du parc TCL',limits:tr("Gabarits proches du trajet","Restrictions near the route"),traffic:traffName}[dialog];
   const content=()=>{
     switch(dialog){
-      case 'vehicle':return <VehicleEditor vehicle={vehicle} transit={transit} onSave={v=>{saveVehicle(v);close();}}/>;
-      case 'settings':return <Settings {...{setLanguage,transit,dark,setDark,voice,setVoice,open,install,setInstall}}/>;
+      case 'models':
+      case 'vehicle':return <VehicleEditor openModels={dialog==='models'} vehicle={vehicle} lineCode={badge} transit={transit} onSave={v=>{saveVehicle(v);close();}}/>;
+      case 'settings':return <Settings {...{setLanguage,transit,badge,dark,setDark,voice,setVoice,open,install,setInstall}}/>;
       case 'about':return <About transit={transit}/>;
       case 'layers':return <div className="stack"><div className="switcher">{[['plan',tr("Plan clair","Light map")],['osm',tr("Plan classique","Classic map")]].map(([key,label])=><button key={key} aria-pressed={key===tiles} onClick={()=>setTiles(key)}>{label}</button>)}</div>
         <p className="hint">{tr("Le plan classique est utilisé automatiquement quand le rendu vectoriel est indisponible.","Classic maps are used automatically if vector rendering is unavailable.")}</p>
@@ -244,7 +255,7 @@ export function Frame({transit=false,points=EMPTY,segments=EMPTY,places=EMPTY,st
       </div>
     </header>
     <main>
-      <MapCanvas preview={g.mode==='preview'} {...{points,segments,stops,places,transit,events,badge,focus,locate,tiles,fitId,route}} onPick={mapPick} openLayers={()=>open('layers')} progress={g.signalLost?null:g.progress}/>
+      <MapCanvas onRasterChange={setClassicMap} preview={g.mode==='preview'} {...{points,segments,stops,places,transit,events,badge,focus,locate,tiles,fitId,route}} onPick={mapPick} openLayers={()=>open('layers')} progress={g.signalLost?null:g.progress}/>
       {mapPick?<div className="pick-banner">{tr("Choisissez un point sur la carte ","Pick a point on the map ")}<Icon label={tr("Annuler","Cancel")} onClick={cancelPick}><X/></Icon></div>:
         <section className="sheet" aria-label={guiding?'Navigation':transit?'Ma ligne':tr("Mon itinéraire","My route")}>
           <button className="handle" aria-expanded={!collapsed} onClick={()=>setCollapsed(v=>!v)}>{collapsed?<ChevronUp/>:<ChevronDown/>}{collapsed?tr("Afficher les détails","Show details"):tr("Agrandir la carte","Expand map")}</button>
@@ -254,6 +265,7 @@ export function Frame({transit=false,points=EMPTY,segments=EMPTY,places=EMPTY,st
               {children(ctx)}
             </>}
           </div>
+          <MapCredits classic={classicMap}/>
         </section>}
       {notice&&<div className="toast" role="status">{notice}</div>}
     </main>

@@ -67,6 +67,9 @@ jobs:
           node tests/services-ui.mjs
           node tests/road-tools.mjs
           node tests/fleet.mjs
+          node tests/credits-ui.mjs
+          node tests/tcl-fleet-ui.mjs
+          node tests/offline-start.mjs
       - name: Restaurer les derniers bulletins validés
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/cache/restore@v5

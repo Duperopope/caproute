@@ -1,6 +1,6 @@
 import {t as tr} from './i18n.js';
 import {useEffect,useRef,useState} from 'react';
-import {Layers,LocateFixed,Plus,Minus,Maximize,Navigation} from 'lucide-react';
+import {Layers,LocateFixed,Plus,Minus,Maximize,Navigation,Info,X} from 'lucide-react';
 import L from 'leaflet';
 import {pointAt} from './navigation';
 import 'leaflet/dist/leaflet.css';
@@ -45,12 +45,13 @@ function standardGL() {
   }catch{return false;}
 }
 export function MapCanvas({points,segments=EMPTY,places=EMPTY,stops=EMPTY,transit=false,
-  events=EMPTY,badge,focus,onPick,progress,openLayers,locate,tiles,fitId,route,preview}) {
+  events=EMPTY,badge,focus,onPick,progress,openLayers,locate,tiles,fitId,route,preview,onRasterChange}) {
   const host=useRef(),mapRef=useRef(),fit=useRef(),follow=useRef(true);
   const [unavailable,setUnavailable]=useState(false),[raster,setRaster]=useState(!navigator.onLine);
   const [force,setForce]=useState(0);
   const [capable]=useState(standardGL);
   const tileOSM=tiles==='osm'||!capable||raster;
+  useEffect(()=>{onRasterChange(tileOSM);},[tileOSM,onRasterChange]);
   useEffect(()=>{if(tiles==='plan'&&navigator.onLine)setRaster(false);},[tiles]);
   useEffect(()=>{
     const map=L.map(host.current,{attributionControl:false,zoomControl:false,zoomSnap:.25,zoomDelta:1,
@@ -194,9 +195,28 @@ export function MapCanvas({points,segments=EMPTY,places=EMPTY,stops=EMPTY,transi
       {btn(progress?tr("Suivre le véhicule","Follow vehicle"):tr("Me localiser","My location"),progress?Navigation:LocateFixed,()=>{if(progress){follow.current=!preview;centered(mapRef.current,progress.raw);}else locate();})}</div>
     </div>
     {unavailable&&<button className="map-retry" onClick={()=>{setUnavailable(false);setForce(v=>v+1);}}>{tr("Carte indisponible · Réessayer","Map unavailable · Retry")}</button>}
-    <div className="credits">
-      {!tileOSM&&<><a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">OpenMapTiles</a> · </>}
+    <MapCredits classic={tileOSM} compact/>
+  </section>;
+}
+
+// Keep the data licence visible even when the raster fallback is active.
+// The wider map fits all links directly in its floating route panel.
+export function MapCredits({classic=false,compact=false}){
+  const [expanded,setExpanded]=useState(false);
+  const control=useRef();
+  const label=tr('Sources de la carte','Map credits');
+  return <div className={'credits '+(compact?'map-credits':'sheet-credits')+(expanded?' expanded':'')}
+    role="group" aria-label={label}
+    onKeyDown={e=>{if(e.key==='Escape'&&expanded){e.preventDefault();e.stopPropagation();setExpanded(false);control.current?.focus();}}}
+    onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))setExpanded(false);}}>
+    {compact&&!classic&&<button type="button" ref={control} aria-expanded={expanded} aria-label={label} title={label}
+      onClick={()=>setExpanded(value=>!value)}>{expanded?<X size={17}/>:<Info size={17}/>}</button>}
+    <div className="map-sources">
+      {!classic&&<>
+        <a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a>
+        <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">© OpenMapTiles</a>
+      </>}
       <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a>
     </div>
-  </section>;
+  </div>;
 }

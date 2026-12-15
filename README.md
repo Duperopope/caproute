@@ -1,6 +1,6 @@
 # CapRoute et LignePilote
 
-Deux applications web gratuites, sans compte, installables séparément. Version pilote 1.1 pour préparer ses déplacements.
+Deux applications web gratuites, sans compte, installables séparément. Version pilote 1.2 pour préparer ses déplacements.
 
 | Application | Utilisation |
 | --- | --- |
@@ -8,6 +8,8 @@ Deux applications web gratuites, sans compte, installables séparément. Version
 | [LignePilote](https://duperopope.github.io/caproute/tcl/) | Lignes TCL, courses par date et heure, arrêts ordonnés, guidage sur tracé, bulletins et dépôts |
 
 CapRoute propose une interface française et anglaise, sélectionnée dans les réglages, et des instructions en français, anglais, allemand, espagnol, italien ou portugais. LignePilote reste en français.
+
+Conception et développement par [Samir Medjaher](https://duperopope.github.io/SamirMedjaher/). Le crédit figure dans les réglages des deux applications. Les [crédits cartographiques](https://openfreemap.org/) se trouvent dans le panneau de trajet sur grand écran et en bas à gauche sur mobile. Les sources détaillées sont accessibles via « Données et confidentialité ».
 
 ## Préparer son trajet
 
@@ -23,7 +25,7 @@ CapRoute propose une interface française et anglaise, sélectionnée dans les r
 2. Privilégiez « Choisir ma course ». Sélectionnez le jour de service, l’heure à Lyon, la direction et le départ exact. Les parcours partiels ont leur propre suite d’arrêts. J+1 indique un départ après minuit du jour de service. Les services sans tracé fiable permettent de consulter les arrêts.
 3. En dehors des horaires disponibles, vérifiez le sens sur la carte des tracés généraux, où les arrêts sont estimés. Les tronçons séparés sont consultables et suivables individuellement. Aucun raccordement de voirie n’est inventé. Pour un sens non vérifié, inverser la lecture du tracé ne crée pas une desserte retour officielle.
 4. Ouvrez « Perturbations » pour consulter le bulletin de la ligne et la fiche détaillée TCL. La présence d’une fiche ne précise pas le sens touché. L’absence de fiche reste un état inconnu. Le service authentifié en temps réel est désactivé.
-5. Le véhicule et le dépôt choisis restent des associations personnelles. « Aperçu » simule la progression. « Démarrer » utilise le GPS avec votre autorisation. Gardez la fenêtre active. Les changements de direction affichés sont estimés sur la géométrie du parcours. Ils ne décrivent ni les voies à emprunter ni les déviations d’exploitation.
+5. Dans « Réglages » puis « Véhicules du parc TCL », choisissez une [référence documentée](docs/parc.md), vérifiez les dimensions, complétez les champs disponibles et appliquez le profil à la ligne. Le garage permet de le réutiliser. Le véhicule et le dépôt choisis restent des associations personnelles. « Aperçu » simule la progression. « Démarrer » utilise le GPS avec votre autorisation. Gardez la fenêtre active. Les changements de direction affichés sont estimés sur la géométrie du parcours. Ils ne décrivent ni les voies à emprunter ni les déviations d’exploitation.
 
 Le 15 décembre 2026, le [catalogue](docs/catalog.md) comptait 785 codes routiers, tous présents avec BRT4 supplémentaire dans les données cartographiques. Sur la période du 15 au 22 décembre, le fichier horaire apporte 655 codes et 2 206 parcours distincts, dont 2 134 acceptés au guidage. Pour 38 parcours la forme manque et pour 34 un arrêt est éloigné de plus de 70 m du repère fourni. Les codes JD308, JD311, JD615 et JD617 ne disposent que de tronçons dans ces relevés. Les valeurs évoluent avec les publications du réseau.
 
@@ -81,6 +83,9 @@ node tests/english.mjs
 node tests/services-ui.mjs
 node tests/road-tools.mjs
 node tests/fleet.mjs
+node tests/credits-ui.mjs
+node tests/tcl-fleet-ui.mjs
+node tests/offline-start.mjs
 ```
 
 La variable `BASE_URL` permet aussi d’indiquer une autre URL de recette locale, préfixe compris.

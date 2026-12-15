@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {MapPin,Star} from 'lucide-react';
 import {Frame,Icon,useLocal,register} from './Common';
 import {vehicles} from './vehicles';
+import {missingChecks} from './tclFleet';
 import {TransitPanel,StopList} from './TransitPanel';
 import {legacyLines} from './legacyLines';
 import {LinePicker} from './LinePicker';
@@ -79,6 +80,10 @@ function Transit(){
   if(variant&&!variant.stops.length)guidanceWarnings.push('Aucun arrêt confirmé sur ce tracé.');
   if(!ride&&services.data)guidanceWarnings.push('Tracé général. Choisissez une course pour suivre les arrêts prévus à votre heure de départ.');
   const vehicle=assigned[line?.id]??vehicles.bus;
+  if(vehicle.modelId){
+    const missing=missingChecks(vehicle);
+    if(missing.length)guidanceWarnings.push('Comparaison indisponible pour les valeurs manquantes ('+missing.join(', ')+'). Vérifiez-les sur le véhicule avant le départ.');
+  }
   const toggle=id=>saveFavorites(favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id]);
   const points=variant?.continuous?variant.points:EMPTY;
   const stops=variant?.stops??EMPTY;

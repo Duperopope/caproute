@@ -32,3 +32,19 @@
 .ve-garage-actions button{flex:1;min-height:44px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer}
 .ve-garage-actions button:disabled{opacity:.55;cursor:default}
 .ve-editor select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.ve-editor{grid-template-columns:minmax(0,1fr)}
+.ve-identity{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px}
+.ve-input input::placeholder{font-size:.82rem;color:var(--muted);font-weight:500;opacity:1}
+.transit .profile-spec.fleet-model{max-width:57%;overflow-wrap:anywhere}
+.transit .profile-spec.fleet-model strong{white-space:normal;overflow:visible}
+.transit .ve-fields{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr))}
+@media(max-width:480px){.ve-identity{grid-template-columns:minmax(0,1fr)}}
+.transit .ve-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.transit .ve-option{min-height:86px;padding-inline:4px;font-size:.78rem}
+.transit .ve-option .ve-check{top:4px;right:5px;width:13px}
+.transit .ve-option svg:first-child{margin-top:8px}
+@media(min-width:360px) and (max-width:480px){
+ .transit .ve-fields:has(>label:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .transit .ve-input input{padding:9px 5px}
+ .transit .ve-input>span{padding-right:7px}
+}

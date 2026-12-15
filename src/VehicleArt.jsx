@@ -1,7 +1,7 @@
 import React, { useId } from 'react';
 
 /** Original side elevations. The cab faces left in every vehicle family. */
-export function VehicleArt({ type = 'truck' }) {
+export function VehicleArt({ type = 'truck', equipment }) {
   const uid = useId().replace(/:/g, '');
   const id = name => uid + '-' + name;
   const fill = name => 'url(#' + id(name) + ')';
@@ -62,9 +62,39 @@ export function VehicleArt({ type = 'truck' }) {
         <path d="M60 106a16 16 0 0 1 32 0m158 0a16 16 0 0 1 32 0" fill="none" stroke="#8eb2e4" strokeWidth="2"/>
       </>}
     </> : isBus ? <>
+      {equipment === 'trolley' && <g>
+        <path d="M124 31v-5h39v5" fill="#8095a8" stroke="#455d73" strokeWidth="1"/>
+        <path d="M132 26 269 8M150 26 286 8" fill="none" stroke="#263f53" strokeWidth="2.1" strokeLinecap="round"/>
+        <path d="M134 25 176 20M152 25 194 20" fill="none" stroke="#a3b6c4" strokeWidth=".8"/>
+        <path d="M266 8h9m8 0h9" fill="none" stroke="#bd3652" strokeWidth="2.4" strokeLinecap="round"/>
+        <circle cx="132" cy="27" r="2.6" fill="#c5d0da"/><circle cx="150" cy="27" r="2.6" fill="#c5d0da"/>
+        <path d="M215 31v-4h39v4" fill="#d0dbe4" stroke="#9badbd" strokeWidth=".8"/>
+      </g>}
+      {equipment === 'electric' && <g>
+        <path d="M58 31v-9q0-3 4-3h69q4 0 4 3v9M203 31v-9q0-3 4-3h70q4 0 4 3v9" fill={fill('white')} stroke="#96aabd" strokeWidth=".8"/>
+        <path d="M64 22h64m81 0h64" stroke="#bd3652" strokeWidth="2"/>
+        <path d="M71 25v4m9-4v4m9-4v4m9-4v4m9-4v4m9-4v4M219 25v4m9-4v4m9-4v4m9-4v4m9-4v4m9-4v4" stroke="#7f93a5"/>
+      </g>}
+      {equipment === 'gas' && <g>
+        <path d="M66 31v-4q0-13 13-13h60q13 0 13 13v4M206 31v-4q0-13 13-13h60q13 0 13 13v4" fill={fill('white')} stroke="#96aabd" strokeWidth=".8"/>
+        <path d="M77 18h63m77 0h63" stroke="#fff" strokeWidth="1.6"/>
+        <path d="M73 27h72m68 0h72" stroke="#bd3652" strokeWidth="1.6"/>
+        <path d="M83 16v14m51-14v14m89-14v14m51-14v14" stroke="#bdcbd6" strokeWidth="1"/>
+      </g>}
+      {equipment === 'hybrid' && <g>
+        <path d="M79 31v-7q0-4 5-4h43q5 0 5 4v7" fill={fill('white')} stroke="#96aabd" strokeWidth=".8"/>
+        <path d="M85 23h41" stroke="#bd3652" strokeWidth="2"/>
+        <path d="M213 31v-6q0-5 5-5h45q5 0 5 5v6" fill="#c4d0db" stroke="#96aabd" strokeWidth=".8"/>
+        <path d="M221 24h39m-39 3h39" stroke="#627b91"/>
+      </g>}
+      {equipment === 'diesel' && <g>
+        <path d="M85 31v-3q0-6 7-6h37q7 0 7 6v3" fill={fill('white')} stroke="#96aabd" strokeWidth=".8"/>
+        <path d="M94 26h34m-34 2h34" stroke="#6b849a"/>
+        <path d="M303 31V20h-3v11" fill="#60768a"/>
+      </g>}
       <path d="M21 100V53Q21 34 39 31H308Q321 31 321 45V102Q321 110 314 110H27Q21 110 21 100Z" fill={fill(coach ? 'blue' : 'white')} stroke="#8299af" strokeWidth=".7"/>
       <path d="M34 32H307Q316 32 319 38H27Q29 34 34 32Z" fill="#fff" opacity=".7"/>
-      <path d="M21 77H321V88H21Z" fill={coach ? '#143d8a' : '#bd3652'}/>
+      <path d="M21 77H321V88H21Z" fill={coach && !equipment ? '#143d8a' : '#bd3652'}/>
       <path d="M21 98H321V109H21Z" fill="#102a50"/>
       {coach ? <>
         <path d="M34 40H309V75H25V54Q25 45 34 40Z" fill={fill('glass')}/>

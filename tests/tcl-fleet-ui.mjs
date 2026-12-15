@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict';
+import {mkdir} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import {chromium} from 'playwright';
+import {tclModels} from '../src/tclFleet.js';
+const require=createRequire(import.meta.url);
+const base=new URL(process.env.BASE_URL||'http://127.0.0.1:35981/caproute/');
+assert(['127.0.0.1','localhost','[::1]'].includes(base.hostname));
+const browser=await chromium.launch();
+const dir=process.env.SCREENSHOT_DIR;
+if(dir)await mkdir(dir,{recursive:true});
+try{
+ for(const width of [320,390,1440]){
+  const context=await browser.newContext({locale:'fr-FR',timezoneId:'Europe/Paris',viewport:{width,height:width===320?660:900},serviceWorkers:'block'});
+  const writes=[],errors=[];
+  await context.route('**/*',r=>{
+    const req=r.request();
+    if(req.method()!=='GET')writes.push(req.method());
+    if(new URL(req.url()).origin!==base.origin)return r.abort();
+    return r.continue();
+  });
+  const page=await context.newPage();page.setDefaultTimeout(7500);
+  page.on('pageerror',e=>errors.push(e.message));
+  const btn=name=>page.getByRole('button',{name,exact:typeof name==='string'}).first();
+  const field=key=>page.locator('input[name="'+key+'"]');
+  const dialog=page.locator('dialog');
+  async function check(name){
+    assert(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Débordement '+name);
+    if(dir)await page.screenshot({path:dir+'/'+name+'-'+width+'.png'});
+    await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+    const issues=await page.evaluate(async ()=>(await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes.map(n=>n.target)]));
+    assert.deepEqual(issues,[],name);
+  }
+  await page.goto(new URL('tcl/',base).href);
+  await page.locator('.profile').waitFor();
+  await btn('Réglages').click();
+  await btn('Véhicules du parc TCL').click();
+  await page.locator('.tc-back').click();
+  await check('vehicule');
+  await page.locator('.tc-trigger').click();
+  await check('parc');
+  assert.equal(await page.locator('.tc-choices button').count(),tclModels.length);
+  await btn('Autocar').click();assert.equal(await page.locator('.tc-choices button').count(),2);
+  await page.keyboard.press('Escape');
+  await page.locator('.tc-trigger').click();
+  const search=page.getByRole('searchbox',{name:'Rechercher un modèle'});
+  await search.fill('gx337');await search.press('Enter');
+  assert.equal(await field('height').inputValue(),'3.35');
+  assert.equal(await field('weight').inputValue(),'');
+  await page.locator('.tc-trigger').click();await search.fill('Urbanway 18');
+  await btn(/Urbanway 18 GNV · CNG4/).click();
+  assert.equal(await field('height').inputValue(),'3.327');
+  await check('modele');
+  await field('weight').fill('18');await field('axle').fill('20');
+  await page.locator('.ve-save').click();await page.getByRole('alert').filter({hasText:'essieu'}).waitFor();
+  await field('axle').fill('8');await page.getByLabel('N° de parc (facultatif)').fill('TEST-01');
+  await btn('Ajouter au garage').click();
+  await page.locator('.ve-garage select').waitFor();
+  await page.locator('.tc-trigger').click();
+  await btn('Trolleybus').click();await btn(/HESS lighTram/).click();
+  for(const key of ['height','weight','axle'])assert.equal(await field(key).inputValue(),'');
+  assert.equal(await page.getByLabel('N° de parc (facultatif)').inputValue(),'');
+  await page.locator('.ve-save').click();
+  await btn('Démarrer').click();
+  await page.getByText(/Comparaison indisponible.*hauteur/).waitFor();
+  await btn('Fermer').click();
+  await page.locator('.profile').click();
+  await page.locator('.ve-garage select').selectOption({index:1});
+  assert.equal(await field('height').inputValue(),'3.327');
+  await page.locator('.ve-save').click();
+  await page.reload();await page.locator('.profile').waitFor();
+  assert.match(await page.locator('.profile').innerText(),/TEST-01/);
+  assert.match(await page.locator('.profile').innerText(),/3,327/);
+  await btn('Lignes').click();await page.locator('.lp-search input').fill('C2');
+  await page.locator('.lp-row').filter({has:page.locator('.lp-badge',{hasText:/^C2$/})}).locator('.lp-choice').click();
+  assert.doesNotMatch(await page.locator('.profile').innerText(),/TEST-01/);
+  await page.goto(base.href);await page.locator('.profile').click();
+  assert.equal(await page.locator('.ve-garage option').count(),1);
+  assert.equal(await page.locator('.tc-trigger').count(),0);
+  assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);
+  console.log('PASS modèles, recherche, accessibilité, garage et limites',width);
+  await context.close();
+ }
+}finally{await browser.close();}

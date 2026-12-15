@@ -89,7 +89,9 @@ self.addEventListener('fetch', event => {
     return;
   }
   if (URLS.includes(url.pathname)) {
-    event.respondWith(caches.open(SHELL).then(cache => cache.match(request)).then(saved => saved || fetch(request)));
+    // Match the exact public asset URL used by addAll. A module fetch can
+    // have an Origin header that differs from installation (Vary: Origin).
+    event.respondWith(caches.open(SHELL).then(cache => cache.match(url.pathname)).then(saved => saved || fetch(request)));
   }
 });
 `;
