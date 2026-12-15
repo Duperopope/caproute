@@ -7,6 +7,8 @@ Deux applications web gratuites, sans compte, installables séparément. Version
 | [CapRoute](https://duperopope.github.io/caproute/) | Itinéraires routiers personnalisés, véhicule, étapes, options, guidage et export GPX |
 | [LignePilote](https://duperopope.github.io/caproute/tcl/) | Parcours publiés des bus et cars TCL, sens, arrêts, favoris et repères de dépôts à Lyon |
 
+CapRoute propose une interface française et anglaise, sélectionnée dans les réglages, et des instructions en français, anglais, allemand, espagnol, italien ou portugais. LignePilote reste en français.
+
 ## Préparer son trajet
 
 1. Dans CapRoute, remplacez les deux points d’exemple. La recherche accepte une adresse, des coordonnées décimales ou un lien contenant des coordonnées. Les points peuvent aussi être placés sur la carte.
@@ -36,7 +38,7 @@ Les camions utilisent le profil poids lourd. L’autocar utilise le même profil
 
 ## Données et déploiement
 
-Les favoris, options et profils restent dans le stockage local du navigateur. Les cartes en ligne demandent les zones visibles. La recherche transmet le texte au fournisseur choisi et le calcul transmet les étapes et les paramètres du véhicule à Valhalla. La géolocalisation est facultative. Les annonces vocales utilisent uniquement une voix locale disponible. Aucun compte d’analytique. Les demandes de personnalisation de flottes sont facultatives et traitées hors de l’application. Aucun achat ni abonnement intégré.
+Les favoris, options et profils restent dans le stockage local du navigateur. Les cartes en ligne demandent les zones visibles. La recherche transmet le texte au fournisseur choisi et le calcul transmet les étapes et les paramètres du véhicule à Valhalla. La géolocalisation est facultative. Les annonces vocales utilisent uniquement une voix locale disponible. Le lien facultatif vers la [carte du trafic Google Maps](https://developers.google.com/maps/documentation/urls/get-started#map-action) transmet le centre de la zone choisie à deux décimales si vous l’ouvrez. Il ne lance pas un calcul d’itinéraire automobile. Aucun compte d’analytique. Les demandes de personnalisation de flottes sont facultatives et traitées hors de l’application. Aucun achat ni abonnement intégré.
 
 Pour une diffusion à grande échelle, il faut une infrastructure de calcul et de recherche dimensionnée à l’usage, des données de trafic autorisées et un hébergement adapté. Le serveur de démonstration est réservé à de faibles volumes. Les flux authentifiés restent désactivés. Voir [le raccordement privé](docs/flux.md). Aucun secret dans les fichiers publics ou les variables Vite.
 
@@ -58,3 +60,12 @@ npm run preview -- --host 127.0.0.1
 Le préfixe de publication est `/caproute/`. Ouvrez cette adresse ou `/caproute/tcl/` sur le serveur de prévisualisation. La suite navigateur locale bloque les requêtes externes et vérifie aussi les deux interfaces avec axe. Les fichiers d’installation sont générés par `tools/build-pwa.mjs`. Fermer toutes les fenêtres de l’application permet à la nouvelle version du service worker de prendre la relève.
 
 Le workflow GitHub Pages teste le projet et reconstruit les données publiques dans le dossier de distribution. Si une source échoue, il conserve la dernière copie validée avec sa vraie date. Une tâche planifiée peut être retardée. Les sources et licences des dépendances sont disponibles dans [les mentions de distribution](public/notices.txt).
+
+Pour les parcours approfondis et le changement de langue, gardez la prévisualisation ouverte sur le port 35981 et exécutez les deux commandes suivantes dans un autre terminal.
+
+```sh
+node tests/flows.mjs
+node tests/english.mjs
+```
+
+La variable `BASE_URL` permet aussi d’indiquer une autre URL de recette locale, préfixe compris.

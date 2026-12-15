@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useId } from 'react';
 import { Globe2, Search, LocateFixed, MapPin, Star, ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { coordinates, isLocationLink, initialRegion, normalizeResults, normalizePhoton, reserveWorldRequest } from './geocode.js';
 import './PlacePicker.css';
+import { english, t } from './i18n.js';
 
 const searchCache = new Map();
 const same = (a, b) => a.lat === b.lat && a.lon === b.lon;
@@ -50,7 +51,7 @@ export function PlacePicker({ onPick, onLocate, onMap, initial = '', saved = [],
         if (region === 'fr') url.searchParams.set('maximumResponses', '8');
         else {
           url.searchParams.set('limit', '8');
-          url.searchParams.set('lang', 'fr');
+          url.searchParams.set('lang', english ? 'en' : 'fr');
           let storage;
           try { storage = window.localStorage; } catch {}
           const reserve = () => reserveWorldRequest(storage);
@@ -90,36 +91,36 @@ export function PlacePicker({ onPick, onLocate, onMap, initial = '', saved = [],
   }, [active, id]);
 
   const message = isLocationLink(query) && !local
-    ? 'Ce lien ne contient pas de coordonnées reconnues. Copiez une latitude et une longitude, ou choisissez sur la carte. Les liens courts ne sont pas ouverts.'
+    ? t('Ce lien ne contient pas de coordonnées reconnues. Copiez une latitude et une longitude, ou choisissez sur la carte. Les liens courts ne sont pas ouverts.', 'This link contains no recognized coordinates. Paste a latitude and longitude, or choose a point on the map. Short links are not opened.')
     : state === 'limited'
-    ? 'Six recherches mondiales ont été effectuées en une heure. Réutilisez un résultat, vos favoris ou choisissez sur la carte.'
+    ? t('Six recherches mondiales ont été effectuées en une heure. Réutilisez un résultat, vos favoris ou choisissez sur la carte.', 'Six worldwide searches have been made in one hour. Reuse a result, choose a favorite or select a point on the map.')
     : state === 'error'
-    ? 'La recherche est indisponible. Réessayez en modifiant l’adresse, ou choisissez un point sur la carte.'
-    : state === 'empty' ? 'Aucun lieu trouvé. Précisez la ville ou le code postal.'
-    : state === 'loading' || state === 'waiting' ? 'Recherche en cours…'
-    : local ? 'Coordonnées reconnues. Appuyez sur Entrée pour les choisir.'
-    : term.length < 3 ? 'Saisissez au moins 3 caractères, ou une latitude et une longitude.'
-    : region === 'world' && submitted !== term ? 'Lancez la recherche pour trouver une adresse dans le monde.'
-    : results.length + ' lieux proposés. Utilisez les flèches puis Entrée.';
+    ? t('La recherche est indisponible. Réessayez en modifiant l’adresse, ou choisissez un point sur la carte.', 'Search is unavailable. Try changing the address, or choose a point on the map.')
+    : state === 'empty' ? t('Aucun lieu trouvé. Précisez la ville ou le code postal.', 'No places found. Add a city or postal code.')
+    : state === 'loading' || state === 'waiting' ? t('Recherche en cours…', 'Searching…')
+    : local ? t('Coordonnées reconnues. Appuyez sur Entrée pour les choisir.', 'Coordinates recognized. Press Enter to select them.')
+    : term.length < 3 ? t('Saisissez au moins 3 caractères, ou une latitude et une longitude.', 'Enter at least 3 characters, or a latitude and longitude.')
+    : region === 'world' && submitted !== term ? t('Lancez la recherche pour trouver une adresse dans le monde.', 'Start a search to find an address anywhere in the world.')
+    : results.length + t(' lieux proposés. Utilisez les flèches puis Entrée.', ' places suggested. Use the arrow keys, then Enter.');
 
   return <div className="pp-root">
-    <div className="pp-region" role="group" aria-label="Zone de recherche">
+    <div className="pp-region" role="group" aria-label={t('Zone de recherche', 'Search area')}>
       <button type="button" aria-pressed={region === 'fr'} onClick={() => chooseRegion('fr')}>France</button>
-      <button type="button" aria-pressed={region === 'world'} onClick={() => chooseRegion('world')}><Globe2 size={17} aria-hidden="true" />Monde</button>
+      <button type="button" aria-pressed={region === 'world'} onClick={() => chooseRegion('world')}><Globe2 size={17} aria-hidden="true" />{t('Monde', 'Worldwide')}</button>
     </div>
-    <label className="pp-label" htmlFor={id}>Adresse, ville, coordonnées ou lien</label>
+    <label className="pp-label" htmlFor={id}>{t('Adresse, ville, coordonnées ou lien', 'Address, city, coordinates or link')}</label>
     <div className="pp-input-wrap">
       <Search size={20} aria-hidden="true" />
       <input ref={input} id={id} type="text" value={query} onChange={event => { setQuery(event.target.value); setSubmitted(''); setActive(-1); setResults([]); }} onKeyDown={keyboard}
-        placeholder="Ex. 10 rue de la République, Lyon" maxLength={2000} autoComplete="off" spellCheck={false}
+        placeholder={t('Ex. 10 rue de la République, Lyon', 'E.g. Berlin, Germany')} maxLength={2000} autoComplete="off" spellCheck={false}
         role="combobox" aria-autocomplete="list" aria-expanded={options.length > 0}
         aria-controls={id + '-list'} aria-activedescendant={active >= 0 ? id + '-option-' + active : undefined}
         aria-describedby={id + '-status'} />
       {(state === 'loading' || state === 'waiting') && <LoaderCircle className="pp-loading" size={18} aria-hidden="true" />}
     </div>
-    {region === 'world' && !local && !isLocationLink(query) && <button className="pp-search" type="button" disabled={term.length < 3 || state === 'loading' || state === 'waiting'} onClick={() => { setSubmitted(term); setAttempt(value => value + 1); }}><Search size={18} aria-hidden="true" />Rechercher dans le monde</button>}
+    {region === 'world' && !local && !isLocationLink(query) && <button className="pp-search" type="button" disabled={term.length < 3 || state === 'loading' || state === 'waiting'} onClick={() => { setSubmitted(term); setAttempt(value => value + 1); }}><Search size={18} aria-hidden="true" />{t('Rechercher dans le monde', 'Search worldwide')}</button>}
     <p id={id + '-status'} role="status" className={'pp-status' + (state === 'error' ? ' pp-error' : '')}>{message}</p>
-    <ul className="pp-results" id={id + '-list'} role="listbox" aria-label="Lieux proposés">
+    <ul className="pp-results" id={id + '-list'} role="listbox" aria-label={t('Lieux proposés', 'Suggested places')}>
       {options.map((place, index) => <li key={place.lat + ',' + place.lon} id={id + '-option-' + index}
         role="option" aria-selected={active === index} className={active === index ? 'pp-option pp-active' : 'pp-option'}
         onMouseDown={event => event.preventDefault()} onClick={() => onPick(place)}>
@@ -127,27 +128,27 @@ export function PlacePicker({ onPick, onLocate, onMap, initial = '', saved = [],
       </li>)}
     </ul>
     <div className="pp-shortcuts">
-      <button type="button" onClick={onLocate}><LocateFixed size={20} aria-hidden="true" /><span>Ma position</span></button>
-      <button type="button" onClick={onMap}><MapPin size={20} aria-hidden="true" /><span>Choisir sur la carte</span></button>
+      <button type="button" onClick={onLocate}><LocateFixed size={20} aria-hidden="true" /><span>{t('Ma position', 'My location')}</span></button>
+      <button type="button" onClick={onMap}><MapPin size={20} aria-hidden="true" /><span>{t('Choisir sur la carte', 'Choose on map')}</span></button>
     </div>
     {options.length > 0 && onSave && <div className="pp-save">
-      <span>Garder un lieu pour plus tard</span>
+      <span>{t('Garder un lieu pour plus tard', 'Save a place for later')}</span>
       {options.map(place => {
         const exists = saved.some(item => same(item, place));
         return <button type="button" key={place.lat + ',' + place.lon} onClick={() => onSave(place)} aria-pressed={exists}>
           <Star size={18} fill={exists ? 'currentColor' : 'none'} aria-hidden="true" /><span>{place.name}</span>
-          <span className="pp-sr">{exists ? 'Retirer des favoris' : 'Ajouter aux favoris'}</span>
+          <span className="pp-sr">{exists ? t('Retirer des favoris', 'Remove from favorites') : t('Ajouter aux favoris', 'Add to favorites')}</span>
         </button>;
       })}
     </div>}
     {saved.length > 0 && <section className="pp-saved" aria-labelledby={id + '-saved'}>
-      <h3 id={id + '-saved'}>Vos favoris</h3>
+      <h3 id={id + '-saved'}>{t('Vos favoris', 'Your favorites')}</h3>
       {saved.map(place => <div className="pp-saved-row" key={place.lat + ',' + place.lon}>
         <button type="button" onClick={() => onPick(place)}><MapPin size={18} aria-hidden="true" /><span>{place.name}</span></button>
-        {onSave && <button type="button" className="pp-star" onClick={() => onSave(place)} aria-label={'Retirer ' + place.name + ' des favoris'}><Star size={19} fill="currentColor" aria-hidden="true" /></button>}
+        {onSave && <button type="button" className="pp-star" onClick={() => onSave(place)} aria-label={t('Retirer ' + place.name + ' des favoris', 'Remove ' + place.name + ' from favorites')}><Star size={19} fill="currentColor" aria-hidden="true" /></button>}
       </div>)}
     </section>}
-    <p className="pp-privacy">Les recherches en France sont transmises à l’IGN. Les recherches mondiales sont transmises à Photon, sur demande, dans la limite de six par heure. Les favoris restent sur cet appareil. La géolocalisation est demandée uniquement avec « Ma position ». Les coordonnées des liens cartographiques sont lues sur votre appareil, sans ouvrir ces liens.</p>
-    <p className="pp-credit">Recherche en France · <a href="https://geoservices.ign.fr/services-geoplateforme-diffusion" target="_blank" rel="noreferrer">IGN Géoplateforme</a> · Recherche mondiale · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap, ODbL</a></p>
+    <p className="pp-privacy">{t('Les recherches en France sont transmises à l’IGN. Les recherches mondiales sont transmises à Photon, sur demande, dans la limite de six par heure. Les favoris restent sur cet appareil. La géolocalisation est demandée uniquement avec « Ma position ». Les coordonnées des liens cartographiques sont lues sur votre appareil, sans ouvrir ces liens.', 'Searches in France are sent to IGN. Worldwide searches are sent to Photon on request, up to six per hour. Favorites stay on this device. Your location is requested only when you choose “My location”. Coordinates in map links are read on your device without opening those links.')}</p>
+    <p className="pp-credit">{t('Recherche en France', 'Search in France')} · <a href="https://geoservices.ign.fr/services-geoplateforme-diffusion" target="_blank" rel="noreferrer">IGN Géoplateforme</a> · {t('Recherche mondiale', 'Worldwide search')} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap, ODbL</a></p>
   </div>;
 }

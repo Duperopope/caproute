@@ -16,3 +16,10 @@ export function readFragment(hash){
   }
   return places;
 }
+
+// External map only, never ask Google Maps to calculate a passenger car route for a truck.
+export function trafficMap(point){
+  if(!point || !Number.isFinite(point[0]) || !Number.isFinite(point[1]) || Math.abs(point[0])>90 || Math.abs(point[1])>180)return null;
+  const query=new URLSearchParams({api:'1',map_action:'map',center:point[0].toFixed(2)+','+point[1].toFixed(2),zoom:'12',layer:'traffic'});
+  return 'https://www.google.com/maps/@?'+query;
+}

@@ -37,6 +37,14 @@ jobs:
         run: |
           npx playwright install --with-deps chromium --only-shell
           npm run test:ui
+          mkdir -p .cache/preview
+          python -m http.server 35981 --bind 127.0.0.1 --directory .cache/preview > /dev/null 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          ln -s "$PWD/dist" .cache/preview/caproute
+          curl --retry 5 --retry-connrefused --fail -sS -o /dev/null http://127.0.0.1:35981/caproute/
+          node tests/english.mjs
+          node tests/flows.mjs
       - name: Restaurer les derniers bulletins validés
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/cache/restore@v5

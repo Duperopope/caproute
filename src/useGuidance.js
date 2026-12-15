@@ -1,3 +1,4 @@
+import { english, t } from './i18n.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { locate, pointAt } from './navigation.js';
 
@@ -36,7 +37,7 @@ export function useGuidance({ route, steps = [], transit = false, voice = true, 
   const advance = useCallback((progress, speed) => {
     const safe = !progress.uncertain;
     const finished = safe && progress.atEnd;
-    const message = progress.offRoute ? 'Position hors du trajet. Aucun recalcul automatique.' : progress.poorAccuracy ? 'Position GPS trop imprécise. Les annonces sont suspendues.' : progress.ambiguous ? 'Position ambiguë sur le trajet. Les annonces sont suspendues.' : finished ? 'Fin du trajet.' : '';
+    const message = progress.offRoute ? t('Position hors du trajet. Aucun recalcul automatique.', "Position is off route. No automatic recalculation.") : progress.poorAccuracy ? t('Position GPS trop imprécise. Les annonces sont suspendues.', "GPS position is too inaccurate. Announcements are suspended.") : progress.ambiguous ? t('Position ambiguë sur le trajet. Les annonces sont suspendues.', "Position on the route is ambiguous. Announcements are suspended.") : finished ? t('Fin du trajet.', "End of route.") : '';
     update({ progress, speed, finished, message });
     if (!safe) silence();
     else if (!finished) {
@@ -72,25 +73,25 @@ export function useGuidance({ route, steps = [], transit = false, voice = true, 
       }, 200);
       return;
     }
-    if (!globalThis.navigator?.geolocation) { update({mode:'idle',message:'La géolocalisation est indisponible sur cet appareil.'}); return; }
+    if (!globalThis.navigator?.geolocation) { update({mode:'idle',message:t('La géolocalisation est indisponible sur cet appareil.', "Geolocation is unavailable on this device.")}); return; }
     r.lastFix = Date.now();
     r.stale = setInterval(() => {
-      if (Date.now()-r.lastFix > 15000) { silence(); update({speed:null,message:'Signal GPS perdu. Les annonces sont suspendues.'}); }
+      if (Date.now()-r.lastFix > 15000) { silence(); update({speed:null,message:t('Signal GPS perdu. Les annonces sont suspendues.', "GPS signal lost. Announcements are suspended.")}); }
     }, 1000);
     r.watch = navigator.geolocation.watchPosition(position => {
       if (generation !== r.generation) return;
-      if (!Number.isFinite(position.timestamp) || Date.now()-position.timestamp > 15000) { silence(); update({speed:null,message:'Position GPS périmée. En attente d’un signal récent.'}); return; }
+      if (!Number.isFinite(position.timestamp) || Date.now()-position.timestamp > 15000) { silence(); update({speed:null,message:t('Position GPS périmée. En attente d’un signal récent.', "GPS position is outdated. Waiting for a recent signal.")}); return; }
       try {
         const {latitude,longitude,accuracy,speed} = position.coords;
         const progress = locate(config.current.route,[latitude,longitude],live.current.progress,accuracy);
         r.lastFix = Date.now();
         advance(progress,Number.isFinite(speed) && speed >= 0 ? speed*3.6 : null);
-      } catch { silence(); update({speed:null,message:'Position GPS inexploitable. Les annonces sont suspendues.'}); }
+      } catch { silence(); update({speed:null,message:t('Position GPS inexploitable. Les annonces sont suspendues.', "GPS position is unusable. Announcements are suspended.")}); }
     }, error => {
       if (generation !== r.generation) return;
       silence();
       if (error.code === 1) clear();
-      update({ speed:null, ...(error.code === 1 ? {mode:'idle'} : {}), message:error.code === 1 ? 'Accès à la position refusé. Vous pouvez utiliser l’aperçu.' : 'Signal GPS indisponible. Les annonces sont suspendues.' });
+      update({ speed:null, ...(error.code === 1 ? {mode:'idle'} : {}), message:error.code === 1 ? t('Accès à la position refusé. Vous pouvez utiliser l’aperçu.', "Location access denied. You can use the preview.") : t('Signal GPS indisponible. Les annonces sont suspendues.', "GPS signal unavailable. Announcements are suspended.") });
     }, {enableHighAccuracy:true,maximumAge:0,timeout:15000});
     if (navigator.wakeLock?.request) navigator.wakeLock.request('screen').then(lock => {
       if (generation !== r.generation) lock.release().catch(() => {}); else r.wake = lock;
@@ -103,7 +104,7 @@ export function useGuidance({ route, steps = [], transit = false, voice = true, 
     silence(); resources.current.spoken.clear();
     if (wasFinished) { start('preview'); update({paused:true}); }
     update({progress:previewAt(config.current.route.length*Math.max(0,Math.min(1,fraction))), finished:false,message:'',speed:null});
-    if (fraction >= 1) { clear(); update({finished:true,paused:true,message:'Fin du trajet.'}); }
+    if (fraction >= 1) { clear(); update({finished:true,paused:true,message:t('Fin du trajet.', "End of route.")}); }
   }, [clear, previewAt, silence, start, update]);
   const repeat = useCallback(() => {
     if (live.current.mode === 'idle' || live.current.finished || !live.current.progress || live.current.progress.uncertain || (live.current.mode === 'gps' && (live.current.message || Date.now()-resources.current.lastFix > 15000))) return;

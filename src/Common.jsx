@@ -1,10 +1,12 @@
+import {english,t as tr,locale} from './i18n.js';
 import {useEffect,useRef,useState,useMemo} from 'react';
 import {ChevronRight,X,Settings2,Bookmark,Route,TrafficCone,BusFront,Warehouse,BriefcaseBusiness,ChevronDown,ChevronUp,Share2,Sun,Moon,Play,Pause,Volume2,VolumeX,RotateCcw,Navigation,Info,Square,Download,ExternalLink} from 'lucide-react';
 import {MapCanvas} from './MapCanvas';
 import {VehicleArt} from './VehicleArt';
 import {VehicleEditor} from './VehicleEditor';
 import {useGuidance} from './useGuidance';
-import {prepareRoute} from './navigation';
+import {prepareRoute,pointAt} from './navigation';
+import {trafficMap} from './sharing';
 import {TrafficPanel,useTraffic} from './TrafficPanel';
 import './style.css';
 
@@ -28,7 +30,7 @@ export function useLocal(key,initial){
   };
   return [value,save];
 }
-export const fmt=(n,d=1)=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:d});
+export const fmt=(n,d=1)=>Number(n).toLocaleString(locale,{maximumFractionDigits:d});
 export const lengthLabel=n=>n<1000?Math.round(n)+' m':fmt(n/1000)+' km';
 export const duration=s=>{
   const min=Math.max(1,Math.round(s/60));
@@ -47,7 +49,7 @@ function Dialog({title,close,children}){
     return ()=>{dialog.close();prev?.focus?.({preventScroll:true});};
   },[]);
   return <dialog ref={ref} aria-labelledby="modal-heading" onCancel={e=>{e.preventDefault();close();}} onClick={e=>{if(e.target===ref.current){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}}}>
-    <div className="modal-head"><h2 id="modal-heading">{title}</h2><Icon label="Fermer" onClick={close}><X size={21}/></Icon></div>
+    <div className="modal-head"><h2 id="modal-heading">{title}</h2><Icon label={tr("Fermer","Close")} onClick={close}><X size={21}/></Icon></div>
     <div className="modal-body">{children}</div>
   </dialog>;
 }
@@ -55,72 +57,94 @@ export function Toggle({label,checked,onChange}){
   return <label className="toggle"><span>{label}</span><input type="checkbox" role="switch" checked={checked} onChange={e=>onChange(e.target.checked)}/></label>;
 }
 function Profile({vehicle:v,open}){
-  return <button className="profile" onClick={()=>open('vehicle')}><span className="sr-only">Modifier le véhicule </span>
+  return <button className="profile" onClick={()=>open('vehicle')}><span className="sr-only">{tr("Modifier le véhicule ","Edit vehicle ")}</span>
     <span className="profile-art"><VehicleArt type={v.type}/></span>
-    <span className="profile-spec"><small>Mon véhicule</small><strong>{v.name}</strong>
+    <span className="profile-spec"><small>{tr("Mon véhicule","My vehicle")}</small><strong>{v.name}</strong>
       <span>{fmt(v.weight,2)} t · H {fmt(v.height,2)} m · L {fmt(v.length,2)} m</span></span>
     <ChevronRight size={18}/></button>;
 }
 function Guide({g,route,transit,voice,setVoice,resetOrigin,seconds}){
   const preview=g.mode==='preview';
   const next=g.next, step=g.progress;
-  const heading=!step&&!preview?'Recherche de position…':g.finished?'Arrivée':step?.uncertain?'Position à vérifier':next?.instruction||'Suivez le parcours';
+  const heading=!step&&!preview?tr("Recherche de position…","Finding your location…"):g.finished?tr("Arrivée","Arrival"):step?.uncertain?tr("Position à vérifier","Check your position"):next?.instruction||tr("Suivez le parcours","Follow the route");
   return <div className="guidance">
-    <div className="between"><strong className="eyebrow">{preview?'Aperçu simulé':transit?'Suivi de ligne':'Guidage GPS'}</strong>
-      <Icon label={voice?'Couper le son':'Activer le son'} onClick={()=>setVoice(!voice)}>{voice?<Volume2/>:<VolumeX/>}</Icon></div>
+    <div className="between"><strong className="eyebrow">{preview?tr("Aperçu simulé","Route preview"):transit?'Suivi de ligne':tr("Guidage GPS","GPS guidance")}</strong>
+      <Icon label={voice?tr("Couper le son","Mute"):tr("Activer le son","Unmute")} onClick={()=>setVoice(!voice)}>{voice?<Volume2/>:<VolumeX/>}</Icon></div>
     <div className="next-card">
       <div><Navigation size={27}/>{step&&!step.uncertain && g.metres!=null?lengthLabel(g.metres):'GPS'}</div>
       <h1 aria-live="polite">{heading}</h1>
     </div>
     {g.message&&<p role="status" className="notice">{g.message}</p>}
-    {step&&<div className="between odometer"><span><strong>{lengthLabel(step.remaining)}</strong>restants</span>
-      {!preview&&seconds>0&&!step.uncertain&&<span><strong>{new Date(Date.now()+seconds*1000*step.remaining/route.length).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</strong>arrivée estimée</span>}
+    {step&&<div className="between odometer"><span><strong>{lengthLabel(step.remaining)}</strong>{tr("restants","remaining")}</span>
+      {!preview&&seconds>0&&!step.uncertain&&<span><strong>{new Date(Date.now()+seconds*1000*step.remaining/route.length).toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'})}</strong>{tr("arrivée estimée","estimated arrival")}</span>}
       {!preview&&<span><strong>{g.speed==null?'–':Math.round(g.speed)}</strong>km/h</span>}
-      {!preview&&!step.uncertain&&<Icon label="Répéter l’annonce" onClick={g.repeat}><Volume2/></Icon>}</div>}
+      {!preview&&!step.uncertain&&<Icon label={tr("Répéter l’annonce","Repeat instructions")} onClick={g.repeat}><Volume2/></Icon>}</div>}
     {preview&&<div className="row seek">
-      <Icon label={g.finished?'Rejouer':g.paused?'Reprendre':'Pause'} onClick={()=>g.finished?g.start('preview'):g.pause()}>{g.finished?<RotateCcw/>:g.paused?<Play/>:<Pause/>}</Icon>
-      <input type="range" min="0" max="1" step=".001" value={(step?.distance||0)/route.length} aria-label="Avancement de l’aperçu" onChange={e=>g.seek(+e.target.value)}/>
+      <Icon label={g.finished?tr("Rejouer","Replay"):g.paused?tr("Reprendre","Resume"):'Pause'} onClick={()=>g.finished?g.start('preview'):g.pause()}>{g.finished?<RotateCcw/>:g.paused?<Play/>:<Pause/>}</Icon>
+      <input type="range" min="0" max="1" step=".001" value={(step?.distance||0)/route.length} aria-label={tr("Avancement de l’aperçu","Preview progress")} onChange={e=>g.seek(+e.target.value)}/>
     </div>}
-    {resetOrigin&&step?.offRoute&&!preview&&<button className="secondary full" onClick={()=>{g.stop();resetOrigin(step.raw);}}>Repartir de ma position</button>}
-    <button className="secondary full" onClick={g.stop}><Square size={16}/>Quitter</button>
+    {resetOrigin&&step?.offRoute&&!preview&&<button className="secondary full" onClick={()=>{g.stop();resetOrigin(step.raw);}}>{tr("Repartir de ma position","Restart from my location")}</button>}
+    <button className="secondary full" onClick={g.stop}><Square size={16}/>{tr("Quitter","Exit")}</button>
   </div>;
 }
-function Settings({transit,dark,setDark,voice,setVoice,open,install,setInstall}){
+function Settings({setLanguage,transit,dark,setDark,voice,setVoice,open,install,setInstall}){
   const [message,setMessage]=useState('');
   async function share(){
     const url=new URL(base+(transit?'tcl/':''),location.origin).href;
     try{
       if(navigator.share) await navigator.share({url,title:document.title});
-      else {await navigator.clipboard.writeText(url);setMessage('Lien copié.');}
+      else {await navigator.clipboard.writeText(url);setMessage(tr("Lien copié.","Link copied."));}
     }catch(e){if(e.name!=='AbortError')setMessage(url);}
   }
   return <div className="stack">
-    <Toggle label="Mode nuit" checked={dark} onChange={setDark}/>
-    <Toggle label="Annonces vocales" checked={voice} onChange={setVoice}/>
-    <p className="hint">Les annonces utilisent une voix installée sur cet appareil, si disponible. Gardez cette fenêtre au premier plan.</p>
-    <button className="secondary" onClick={share}><Share2 size={18}/>Partager l’application</button>
+    {!transit&&<label className="select-field">{tr("Langue de l’application","App language")}
+      <select value={english?'en':'fr'} onChange={e=>setLanguage(e.target.value)}>
+        <option value="fr">Français</option><option value="en">English</option>
+      </select>
+      <small>{tr("Le changement recharge la page. Les étapes sont conservées.","Changing language reloads the page. Your stops are kept.")}</small>
+    </label>}
+    <Toggle label={tr("Mode nuit","Night mode")} checked={dark} onChange={setDark}/>
+    <Toggle label={tr("Annonces vocales","Voice guidance")} checked={voice} onChange={setVoice}/>
+    <p className="hint">{tr("Les annonces utilisent une voix installée sur cet appareil, si disponible. Gardez cette fenêtre au premier plan.","Guidance uses a voice installed on your device if available. Keep this window in the foreground.")}</p>
+    <button className="secondary" onClick={share}><Share2 size={18}/>{tr("Partager l’application","Share app")}</button>
     {message&&<p role="status">{message}</p>}
-    {install?<button className="secondary" onClick={async()=>{await install.prompt();setInstall(null);}}><Download size={18}/>Installer</button>:<p className="hint">Pour l’installer, cherchez « Ajouter à l’écran d’accueil » ou « Installer » dans le menu ou les options de partage du navigateur.</p>}
-    {!transit&&<button className="secondary" onClick={()=>open('fleet')}><BriefcaseBusiness size={19}/>Services aux flottes</button>}
-    <a className="secondary" href={transit?base:base+'tcl/'}><ExternalLink size={17}/>{transit?'Ouvrir CapRoute':'Découvrir LignePilote pour Lyon'}</a>
-    <button className="secondary" onClick={()=>open('about')}><Info size={18}/>Données et confidentialité</button>
+    {install?<button className="secondary" onClick={async()=>{await install.prompt();setInstall(null);}}><Download size={18}/>{tr("Installer","Install")}</button>:<p className="hint">{tr("Pour l’installer, cherchez « Ajouter à l’écran d’accueil » ou « Installer » dans le menu ou les options de partage du navigateur.","To install, look for “Add to Home Screen” or “Install” in the browser menu or sharing options.")}</p>}
+    {!transit&&<button className="secondary" onClick={()=>open('fleet')}><BriefcaseBusiness size={19}/>{tr("Services aux flottes","Fleet services")}</button>}
+    <a className="secondary" href={transit?base:base+'tcl/'}><ExternalLink size={17}/>{transit?'Ouvrir CapRoute':tr("Découvrir LignePilote pour Lyon","Explore LignePilote for Lyon")}</a>
+    <button className="secondary" onClick={()=>open('about')}><Info size={18}/>{tr("Données et confidentialité","Data and privacy")}</button>
   </div>;
+}
+function ExternalTraffic({route,places}){
+  const [part,setPart]=useState(route?'middle':'start');
+  const first=places.find(Boolean);
+  if(!route&&!first)return null;
+  const fraction={start:0,middle:.5,end:1}[part];
+  const point=route?pointAt(route,route.length*fraction):[first.lat,first.lon];
+  return <section className="alert-links stack">
+    <h3>{tr('Circulation sur une carte externe','Traffic on an external map')}</h3>
+    {route&&<div className="switcher">{[['start',tr('Départ','Start')],['middle',tr('Mi-parcours','Midpoint')],['end',tr('Arrivée','Arrival')]].map(([key,title])=>
+      <button key={key} aria-pressed={part===key} onClick={()=>setPart(key)}>{title}</button>)}</div>}
+    <a className="secondary" rel="noreferrer" target="_blank" href={trafficMap(point)}>
+      {tr('Voir le trafic sur Google Maps','View traffic on Google Maps')}<ExternalLink size={16}/>
+    </a>
+    <p className="hint">{tr('En ouvrant ce lien, vous transmettez à Google le centre de la zone, arrondi à deux décimales. Couverture variable. La carte ne vérifie pas le gabarit.','Opening this link sends Google the centre of the area rounded to two decimal places. Coverage varies. The map does not check vehicle clearance.')}</p>
+  </section>;
 }
 function About({transit}){
   return <div className="stack copy">
     <h3>{transit?'LignePilote':'CapRoute'} · Version 1.0</h3>
-    <p>Application gratuite et indépendante. Les profils et favoris restent dans ce navigateur. Aucun compte, publicité ou outil de suivi d’audience. Effacez les données du site pour supprimer vos réglages.</p>
-    <p>La localisation est facultative. Le suivi GPS se fait sur cet appareil. Le fond de carte en ligne communique les zones affichées à OpenFreeMap ou OpenStreetMap.</p>
-    {!transit&&<p>L’autocomplétion France utilise la Géoplateforme IGN. La recherche Monde envoie le texte demandé à Photon. Le calcul envoie coordonnées et caractéristiques à Valhalla (FOSSGIS). Les quotas sont locaux, le service est partagé et sans garantie de disponibilité.</p>}
+    <p>{tr("Application gratuite et indépendante. Les profils et favoris restent dans ce navigateur. Aucun compte, publicité ou outil de suivi d’audience. Effacez les données du site pour supprimer vos réglages.","Free independent app. Profiles and favourites stay in this browser. No account, ads or analytics. Clear website data to remove your settings.")}</p>
+    <p>{tr("La localisation est facultative. Le suivi GPS se fait sur cet appareil. Le fond de carte en ligne communique les zones affichées à OpenFreeMap ou OpenStreetMap.","Sharing your location is optional. GPS tracking runs on this device. Online maps request the areas shown from OpenFreeMap or OpenStreetMap.")}</p>
+    {!transit&&<p>{tr("L’autocomplétion France utilise la Géoplateforme IGN. La recherche Monde envoie le texte demandé à Photon. Le calcul envoie coordonnées et caractéristiques à Valhalla (FOSSGIS). Les quotas sont locaux, le service est partagé et sans garantie de disponibilité.","Suggestions in France use IGN. Worldwide search sends your query to Photon. Route calculation sends coordinates and vehicle parameters to Valhalla (FOSSGIS). This shared service has local quotas and no uptime guarantee.")}</p>}
     {transit&&<p>Tracés de bus, cars et arrêts publiés par SYTRAL Mobilités via Data Grand Lyon, Licence Ouverte 2.0. Position des arrêts estimée sur le tracé. Références des dépôts issues des avis publics du BOAMP et de la BAN. Aucun lien officiel avec TCL.</p>}
-    <p>Bulletins Bison Futé sur le réseau couvert, travaux de la Métropole de Lyon, repères de gabarit et stationnements lyonnais issus d’OpenStreetMap via BBBike. Pas de mesure mondiale des bouchons. Les données peuvent manquer ou être anciennes.</p>
-    <p>Seule l’interface et certaines données déjà consultées restent disponibles hors connexion. Le calcul et les fonds de carte exigent un accès Internet.</p>
-    <p><a href="https://www.openstreetmap.org/copyright">© contributeurs OpenStreetMap · ODbL</a> · <a href="https://github.com/Duperopope/caproute">Sources et documentation</a></p>
+    <p>{tr("Bulletins Bison Futé sur le réseau couvert, travaux de la Métropole de Lyon, repères de gabarit et stationnements lyonnais issus d’OpenStreetMap via BBBike. Pas de mesure mondiale des bouchons. Les données peuvent manquer ou être anciennes.","Bison Futé bulletins on covered roads in France, roadworks in Greater Lyon, and Lyon area restrictions and truck parking from OpenStreetMap via BBBike. Global congestion data is unavailable. Coverage can be incomplete or out of date.")}</p>
+    <p>{tr("Seule l’interface et certaines données déjà consultées restent disponibles hors connexion. Le calcul et les fonds de carte exigent un accès Internet.","Only the app interface and some previously viewed data are available offline. Maps and routing require internet access.")}</p>
+    <p><a href="https://www.openstreetmap.org/copyright">{tr("© contributeurs OpenStreetMap · ODbL","© OpenStreetMap contributors · ODbL")}</a> · <a href="https://github.com/Duperopope/caproute">{tr("Sources et documentation","Sources and documentation")}</a></p>
   </div>;
 }
-const coreTitles={vehicle:'Mon véhicule',settings:'Réglages',about:'Données et confidentialité',layers:'Affichage de la carte',start:'Avant le départ',fleet:'Services aux flottes'};
+const coreTitles={vehicle:tr("Mon véhicule","My vehicle"),settings:tr("Réglages","Settings"),about:tr("Données et confidentialité","Data and privacy"),layers:tr("Affichage de la carte","Map display"),start:tr("Avant le départ","Before departure"),fleet:tr("Services aux flottes","Fleet services")};
 export function Frame({transit=false,points=EMPTY,segments=EMPTY,places=EMPTY,stops=EMPTY,steps=EMPTY,language='fr-FR',warnings=EMPTY,
-  badge,seconds,vehicle,saveVehicle,dialog,open,titles,modal,children,alerts,depots=EMPTY,mapPick,cancelPick,resetOrigin,error,busy=false}){
+  setLanguage,badge,seconds,vehicle,saveVehicle,dialog,open,titles,modal,children,alerts,depots=EMPTY,mapPick,cancelPick,resetOrigin,error,busy=false}){
   const [dark,setDark]=useLocal('dark',false),[voice,setVoice]=useLocal('voice',true);
   const [tiles,setTiles]=useLocal('tiles','plan');
   const [layers,setLayers]=useLocal(transit?'transit-layers':'layers',{incidents:true,parking:false,limit:false,depot:false});
@@ -141,7 +165,7 @@ export function Frame({transit=false,points=EMPTY,segments=EMPTY,places=EMPTY,st
   useEffect(()=>{setFocus(null);},[points,segments,places,guiding]);
   useEffect(()=>{document.documentElement.dataset.theme=dark?'night':'light';},[dark]);
   useEffect(()=>{
-    const failed=()=>setNotice('Enregistrement local indisponible. Les réglages seront perdus à la fermeture.');
+    const failed=()=>setNotice(tr("Enregistrement local indisponible. Les réglages seront perdus à la fermeture.","Local storage unavailable. Settings will be lost on exit."));
     const offer=e=>{e.preventDefault();setInstall(e);};
     const network=()=>setOffline(!navigator.onLine);
     window.addEventListener('beforeinstallprompt',offer);
@@ -152,37 +176,40 @@ export function Frame({transit=false,points=EMPTY,segments=EMPTY,places=EMPTY,st
   useEffect(()=>{if(!notice)return;const id=setTimeout(()=>setNotice(''),6500);return ()=>clearTimeout(id);},[notice]);
   useEffect(()=>{if(!mapPick)return;const esc=e=>{if(e.key==='Escape')cancelPick();};document.addEventListener('keydown',esc);return ()=>document.removeEventListener('keydown',esc);},[mapPick,cancelPick]);
   function locate(){
-    if(!navigator.geolocation){setNotice('Localisation indisponible.');return;}
-    setNotice('Recherche de position…');
+    if(!navigator.geolocation){setNotice(tr("Localisation indisponible.","Location unavailable."));return;}
+    setNotice(tr("Recherche de position…","Finding your location…"));
     navigator.geolocation.getCurrentPosition(({coords:c})=>{
-      setNotice('');onFocus({lat:c.latitude,lon:c.longitude,title:'Ma position',detail:'Précision estimée à '+Math.round(c.accuracy)+' m'});
-    },()=>setNotice('Position inaccessible. Vérifiez les autorisations du navigateur.'),{timeout:12000,enableHighAccuracy:true});
+      setNotice('');onFocus({lat:c.latitude,lon:c.longitude,title:tr("Ma position","My location"),detail:tr("Précision estimée à ","Estimated accuracy ")+Math.round(c.accuracy)+' m'});
+    },()=>setNotice(tr("Position inaccessible. Vérifiez les autorisations du navigateur.","Location unavailable. Check browser permissions.")),{timeout:12000,enableHighAccuracy:true});
   }
-  const go=mode=>{close();setCollapsed(false);if(route)g.start(mode);else setNotice('Ce tracé ne permet pas le guidage.');};
+  const go=mode=>{close();setCollapsed(false);if(route)g.start(mode);else setNotice(tr("Ce tracé ne permet pas le guidage.","Guidance is unavailable for this route."));};
   const profile=<Profile vehicle={vehicle} open={open}/>;
   const ctx={open,close,onFocus,profile,traffic,route,preview:()=>go('preview'),start:()=>open('start'),notify:setNotice};
-  const traffName=transit?'Perturbations':'Info trafic';
+  const traffName=transit?'Perturbations':tr("Info trafic","Traffic");
   const home=()=>{setFocus(null);setCollapsed(false);setFitId(n=>n+1);};
-  const tabs=transit?[[BusFront,'Lignes',()=>open('lines')],[Warehouse,'Dépôts',()=>open('depots')]]:[[Route,'Itinéraire',home],[Bookmark,'Mes trajets',()=>open('saved')]];
-  const title={...coreTitles,...titles,limits:'Gabarits proches du trajet',traffic:traffName}[dialog];
+  const tabs=transit?[[BusFront,'Lignes',()=>open('lines')],[Warehouse,'Dépôts',()=>open('depots')]]:[[Route,tr("Itinéraire","Route"),home],[Bookmark,tr("Mes trajets","My trips"),()=>open('saved')]];
+  const title={...coreTitles,...titles,limits:tr("Gabarits proches du trajet","Restrictions near the route"),traffic:traffName}[dialog];
   const content=()=>{
     switch(dialog){
       case 'vehicle':return <VehicleEditor vehicle={vehicle} transit={transit} onSave={v=>{saveVehicle(v);close();}}/>;
-      case 'settings':return <Settings {...{transit,dark,setDark,voice,setVoice,open,install,setInstall}}/>;
+      case 'settings':return <Settings {...{setLanguage,transit,dark,setDark,voice,setVoice,open,install,setInstall}}/>;
       case 'about':return <About transit={transit}/>;
-      case 'layers':return <div className="stack"><div className="switcher">{[['plan','Plan clair'],['osm','Plan classique']].map(([key,label])=><button key={key} aria-pressed={key===tiles} onClick={()=>setTiles(key)}>{label}</button>)}</div>
-        <p className="hint">Le plan classique est utilisé automatiquement quand le rendu vectoriel est indisponible.</p>
-        {Object.entries({incidents:'Événements proches du trajet',limit:'Gabarits · Lyon',parking:'Parkings poids lourds · Lyon',...(transit?{depot:'Dépôts lyonnais'}:{})}).map(([key,label])=><Toggle key={key} label={label} checked={!!layers[key]} onChange={v=>setLayers({...layers,[key]:v})}/>)}
-        <p className="hint">Les repères rapprochés sont espacés à l’écran. Zoomez ou ouvrez le panneau de trafic pour les consulter.</p>
+      case 'layers':return <div className="stack"><div className="switcher">{[['plan',tr("Plan clair","Light map")],['osm',tr("Plan classique","Classic map")]].map(([key,label])=><button key={key} aria-pressed={key===tiles} onClick={()=>setTiles(key)}>{label}</button>)}</div>
+        <p className="hint">{tr("Le plan classique est utilisé automatiquement quand le rendu vectoriel est indisponible.","Classic maps are used automatically if vector rendering is unavailable.")}</p>
+        {Object.entries({incidents:tr("Événements proches du trajet","Events near the route"),limit:tr("Gabarits · Lyon","Restrictions · Lyon"),parking:tr("Parkings poids lourds · Lyon","Truck parking · Lyon"),...(transit?{depot:'Dépôts lyonnais'}:{})}).map(([key,label])=><Toggle key={key} label={label} checked={!!layers[key]} onChange={v=>setLayers({...layers,[key]:v})}/>)}
+        <p className="hint">{tr("Les repères rapprochés sont espacés à l’écran. Zoomez ou ouvrez le panneau de trafic pour les consulter.","Nearby markers are grouped. Zoom in or open Traffic to see more.")}</p>
       </div>;
       case 'limits':return <TrafficPanel traffic={traffic} onFocus={onFocus} restrictions/>;
-      case 'traffic':return <>{alerts}<TrafficPanel traffic={traffic} transit={transit} onFocus={onFocus}/></>;
+      case 'traffic':return <>{alerts}{!transit&&<ExternalTraffic route={route} places={places}/>}<TrafficPanel traffic={traffic} transit={transit} onFocus={onFocus}/></>;
       case 'start':return <div className="stack copy">{profile}
-        <p><strong>Confirmez votre véhicule et votre parcours à l’arrêt.</strong> Le suivi est indicatif. Respectez la signalisation, les restrictions locales et les consignes de votre exploitation.</p>
+        <p><strong>{tr("Confirmez votre véhicule et votre parcours à l’arrêt.","Check your vehicle and route while stationary.")}</strong>{tr(" Le suivi est indicatif. Respectez la signalisation, les restrictions locales et les consignes de votre exploitation."," Guidance is approximate. Follow road signs, local restrictions and your operator’s instructions.")}</p>
         {transit&&<p>Le tracé publié ne s’adapte pas au véhicule. Les arrêts sont estimés. Vérifiez le service, les déviations et le sens sur les outils officiels.</p>}
+        {traffic.near.some(e=>e.exceeded?.length>0)&&<button className="notice" onClick={()=>open('limits')}>
+          {tr('Des seuils de gabarit proches du tracé sont atteints ou dépassés. Vérifier les points et le sens concerné.','Nearby mapped limits match or fall below your vehicle dimensions or weight. Check the locations and direction.')} <ChevronRight size={17}/>
+        </button>}
         {warnings.map((w,i)=><p key={i} className="notice">{w}</p>)}
-        <p className="hint">Votre position est suivie sur cet appareil. Le fond de carte est chargé en ligne. Aucun recalcul automatique.</p>
-        <button className="primary" onClick={()=>go('gps')}><Navigation size={19}/>Activer le GPS</button>
+        <p className="hint">{tr("Votre position est suivie sur cet appareil. Le fond de carte est chargé en ligne. Aucun recalcul automatique.","This device tracks your position. The map is loaded online. Routes are not recalculated automatically.")}</p>
+        <button className="primary" onClick={()=>go('gps')}><Navigation size={19}/>{tr("Activer le GPS","Start GPS")}</button>
       </div>;
       default:return modal?.(ctx);
     }
@@ -190,21 +217,21 @@ export function Frame({transit=false,points=EMPTY,segments=EMPTY,places=EMPTY,st
   return <div className={'app '+(transit?'transit':'road')+(guiding?' active-guide':'')+(collapsed?' reduced':'')+(mapPick?' picking':'')}>
     <header className="top">
       <button className="brand" onClick={home}><img src={base+(transit?'tcl/':'')+'logo.svg'} width="42" height="42" alt=""/>{transit?'LignePilote':'CapRoute'}</button>
-      {!guiding&&!mapPick&&<nav aria-label="Navigation principale">
+      {!guiding&&!mapPick&&<nav aria-label={tr("Navigation principale","Main navigation")}>
         {[...tabs,[TrafficCone,traffName,()=>open('traffic')]].map(([Icon,name,fn],i)=><button onClick={fn} key={name} disabled={busy} className={!i?'selected':''}><Icon size={19}/>{name}</button>)}
       </nav>}
       <div className="end-tools">
-        {offline&&<span className="badge">Hors ligne</span>}
-        {!transit&&!guiding&&<button className="fleet-link" onClick={()=>open('fleet')}><BriefcaseBusiness size={18}/> Flottes</button>}
-        <Icon label={dark?'Mode jour':'Mode nuit'} onClick={()=>setDark(!dark)}>{dark?<Sun/>:<Moon/>}</Icon>
-        {!guiding&&<Icon label="Réglages" onClick={()=>open('settings')}><Settings2/></Icon>}
+        {offline&&<span className="badge">{tr("Hors ligne","Offline")}</span>}
+        {!transit&&!guiding&&<button className="fleet-link" onClick={()=>open('fleet')}><BriefcaseBusiness size={18}/>{tr(" Flottes"," Fleets")}</button>}
+        <Icon label={dark?tr("Mode jour","Day mode"):tr("Mode nuit","Night mode")} onClick={()=>setDark(!dark)}>{dark?<Sun/>:<Moon/>}</Icon>
+        {!guiding&&<Icon label={tr("Réglages","Settings")} onClick={()=>open('settings')}><Settings2/></Icon>}
       </div>
     </header>
     <main>
       <MapCanvas {...{points,segments,stops,places,transit,events,badge,focus,locate,tiles,fitId}} onPick={mapPick} openLayers={()=>open('layers')} progress={g.progress}/>
-      {mapPick?<div className="pick-banner">Choisissez un point sur la carte <Icon label="Annuler" onClick={cancelPick}><X/></Icon></div>:
-        <section className="sheet" aria-label={guiding?'Navigation':transit?'Ma ligne':'Mon itinéraire'}>
-          <button className="handle" aria-expanded={!collapsed} onClick={()=>setCollapsed(v=>!v)}>{collapsed?<ChevronUp/>:<ChevronDown/>}{collapsed?'Afficher les détails':'Agrandir la carte'}</button>
+      {mapPick?<div className="pick-banner">{tr("Choisissez un point sur la carte ","Pick a point on the map ")}<Icon label={tr("Annuler","Cancel")} onClick={cancelPick}><X/></Icon></div>:
+        <section className="sheet" aria-label={guiding?'Navigation':transit?'Ma ligne':tr("Mon itinéraire","My route")}>
+          <button className="handle" aria-expanded={!collapsed} onClick={()=>setCollapsed(v=>!v)}>{collapsed?<ChevronUp/>:<ChevronDown/>}{collapsed?tr("Afficher les détails","Show details"):tr("Agrandir la carte","Expand map")}</button>
           <div className="sheet-in" key={guiding?'guide':'plan'}>
             {guiding?<Guide {...{g,route,transit,voice,setVoice,resetOrigin,seconds}}/>:<>
               {(error||g.message)&&<p role="alert" className="notice">{error||g.message}</p>}

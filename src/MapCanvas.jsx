@@ -1,3 +1,4 @@
+import {english,t as tr,locale} from './i18n.js';
 import {useEffect,useRef,useState} from 'react';
 import {Layers,LocateFixed,Plus,Minus,Maximize,Navigation} from 'lucide-react';
 import L from 'leaflet';
@@ -13,7 +14,7 @@ function details(p) {
   el.append(node('b',p.title||p.name));
   if (p.detail || p.address) el.append(node('p',p.detail||p.address));
   if (p.url?.startsWith('https://www.openstreetmap.org/')) {
-    const link=node('a','Voir sur OpenStreetMap'); link.href=p.url;link.target='_blank';link.rel='noreferrer';el.append(link);
+    const link=node('a',tr("Voir sur OpenStreetMap","View on OpenStreetMap")); link.href=p.url;link.target='_blank';link.rel='noreferrer';el.append(link);
   }
   return el;
 }
@@ -170,15 +171,15 @@ export function MapCanvas({points,segments=EMPTY,places=EMPTY,stops=EMPTY,transi
     if(follow.current) centered(map,p,map.getZoom());
   },[progress]);
   const btn=(name,Icon,fn)=><button type="button" className="icon" title={name} aria-label={name} onClick={fn}><Icon size={21}/></button>;
-  return <section className={'map-area'+(onPick?' pick':'')} aria-label="Carte interactive">
-    <div className="map-host" ref={host} aria-label="Carte, utilisez les flèches pour vous déplacer" role="region"/>
+  return <section className={'map-area'+(onPick?' pick':'')} aria-label={tr("Carte interactive","Interactive map")}>
+    <div className="map-host" ref={host} aria-label={tr("Carte, utilisez les flèches pour vous déplacer","Map, use arrow keys to pan")} role="region"/>
     <div className="map-tools">
-      <div>{btn('Fond et calques de carte',Layers,()=>{openLayers();})}</div>
-      <div className="zoom-tools">{btn('Zoom avant',Plus,()=>mapRef.current.zoomIn())}{btn('Zoom arrière',Minus,()=>mapRef.current.zoomOut())}</div>
-      <div>{btn('Cadrer le parcours',Maximize,()=>{mapRef.current.closePopup();fit.current?.();follow.current=false;})}
-      {btn(progress?'Suivre le véhicule':'Me localiser',progress?Navigation:LocateFixed,()=>{if(progress){follow.current=true;centered(mapRef.current,progress.raw);}else locate();})}</div>
+      <div>{btn(tr("Fond et calques de carte","Map style and layers"),Layers,()=>{openLayers();})}</div>
+      <div className="zoom-tools">{btn(tr("Zoom avant","Zoom in"),Plus,()=>mapRef.current.zoomIn())}{btn(tr("Zoom arrière","Zoom out"),Minus,()=>mapRef.current.zoomOut())}</div>
+      <div>{btn(tr("Cadrer le parcours","Fit route"),Maximize,()=>{mapRef.current.closePopup();fit.current?.();follow.current=false;})}
+      {btn(progress?tr("Suivre le véhicule","Follow vehicle"):tr("Me localiser","My location"),progress?Navigation:LocateFixed,()=>{if(progress){follow.current=true;centered(mapRef.current,progress.raw);}else locate();})}</div>
     </div>
-    {unavailable&&<button className="map-retry" onClick={()=>{setUnavailable(false);setForce(v=>v+1);}}>Carte indisponible · Réessayer</button>}
+    {unavailable&&<button className="map-retry" onClick={()=>{setUnavailable(false);setForce(v=>v+1);}}>{tr("Carte indisponible · Réessayer","Map unavailable · Retry")}</button>}
     <div className="credits">
       {!tileOSM&&<><a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">OpenMapTiles</a> · </>}
       <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a>

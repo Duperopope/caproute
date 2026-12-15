@@ -4,20 +4,23 @@ import { vehicleError } from './routing.js';
 import { VehicleArt } from './VehicleArt.jsx';
 import { vehicles } from './vehicles.js';
 import './VehicleEditor.css';
+import { english, t } from './i18n.js';
 import { displayValue, siValue, unitLabel } from './units.js';
+const englishNames = {"car": "Car", "van": "Van", "camper": "Motorhome", "motorcycle": "Motorcycle", "truck": "Articulated truck", "rigid": "Rigid truck", "bus": "City bus", "articulated": "Articulated bus", "coach": "Coach"};
+const preset = type => ({...vehicles[type], name:english ? englishNames[type] : vehicles[type].name});
 const garageKey = 'caproute-vehicle-garage-v1';
 function readGarage() {
   const raw = localStorage.getItem(garageKey);
   if (!raw) return [];
   const entries = JSON.parse(raw);
-  if (!Array.isArray(entries) || entries.some(e => !e || typeof e.id !== 'string' || !['road','transit'].includes(e.mode) || !e.vehicle || typeof e.vehicle.name !== 'string' || vehicleError(e.vehicle))) throw new Error('Garage illisible. Les données existantes sont conservées.');
+  if (!Array.isArray(entries) || entries.some(e => !e || typeof e.id !== 'string' || !['road','transit'].includes(e.mode) || !e.vehicle || typeof e.vehicle.name !== 'string' || vehicleError(e.vehicle))) throw new Error(t("Garage illisible. Les données existantes sont conservées.","The garage could not be read. Existing data has been preserved."));
   return entries;
 }
 
 export function VehicleEditor({ vehicle, onSave, transit = false }) {
   const uid = useId();
   const allowed = transit ? ['bus','articulated','coach'] : Object.keys(vehicles);
-  const initial = vehicle && allowed.includes(vehicle.type) ? { ...vehicles[vehicle.type], ...vehicle } : { ...vehicles[allowed[0]] };
+  const initial = vehicle && allowed.includes(vehicle.type) ? { ...vehicles[vehicle.type], ...vehicle } : preset(allowed[0]);
   const [draft, setDraft] = useState(initial);
   const [error, setError] = useState('');
   const [system, setSystem] = useState('metric');
@@ -28,7 +31,7 @@ export function VehicleEditor({ vehicle, onSave, transit = false }) {
   const mode = transit ? 'transit' : 'road';
   const reset = value => { setDraft(value); setEditing({}); setError(''); };
   const cleanVehicle = () => ({ ...draft, name:draft.name.trim(), hazmat:['truck','rigid'].includes(draft.type) ? draft.hazmat : false });
-  const validation = value => !value.name ? 'Donnez un nom au véhicule.' : vehicleError(value);
+  const validation = value => !value.name ? t("Donnez un nom au véhicule.","Enter a vehicle name.") : vehicleError(value);
   const saveGarage = () => {
     const next = cleanVehicle();
     const message = validation(next);
@@ -39,16 +42,16 @@ export function VehicleEditor({ vehicle, onSave, transit = false }) {
       const entries = [...current, entry];
       localStorage.setItem(garageKey, JSON.stringify(entries));
       setGarage(entries); setGarageId(entry.id); setSelectedExample(false);
-      setNotice('Profil ajouté au garage de cet appareil.');
-    } catch (e) { setError(e.message || 'Impossible d’enregistrer le garage sur cet appareil.'); }
+      setNotice(t("Profil ajouté au garage de cet appareil.","Profile added to the garage on this device."));
+    } catch (e) { setError(e.message || t("Impossible d’enregistrer le garage sur cet appareil.","The garage could not be saved on this device.")); }
   };
   const removeGarage = () => {
     try {
       const current = readGarage();
       const entries = current.filter(e => !(e.id === garageId && e.mode === mode));
       localStorage.setItem(garageKey, JSON.stringify(entries));
-      setGarage(entries); setGarageId(''); setNotice('Profil retiré du garage. Le véhicule en cours reste affiché.');
-    } catch (e) { setError(e.message || 'Impossible de modifier le garage.'); }
+      setGarage(entries); setGarageId(''); setNotice(t("Profil retiré du garage. Le véhicule en cours reste affiché.","Profile removed from the garage. The current vehicle remains displayed."));
+    } catch (e) { setError(e.message || t("Impossible de modifier le garage.","The garage could not be updated.")); }
   };
   const [selectedExample, setSelectedExample] = useState(!vehicle || !allowed.includes(vehicle.type));
   const isTruck = ['truck','rigid'].includes(draft.type);
@@ -67,39 +70,39 @@ export function VehicleEditor({ vehicle, onSave, transit = false }) {
     onSave(next);
   };
   return <form className="ve-editor" onSubmit={submit}>
-    <section className="ve-garage" aria-label="Garage local">
-      <label className="ve-field" htmlFor={uid+'garage'}><span>Mon garage · {transit ? 'TCL' : 'Routier'}</span>
+    <section className="ve-garage" aria-label={t("Garage local","Local garage")}>
+      <label className="ve-field" htmlFor={uid+'garage'}><span>{t("Mon garage · ","My garage \u00b7 ")}{transit ? 'TCL' : t("Routier","Road")}</span>
       <select id={uid+'garage'} value={garageId} onChange={event=>{
         const entry=garage.find(e=>e.id===event.target.value && e.mode===mode);
         setGarageId(event.target.value);
-        if(entry){reset({...entry.vehicle});setSelectedExample(false);setNotice('Profil chargé depuis cet appareil.');}
-      }}><option value="">Choisir un profil enregistré</option>{garage.filter(e=>e.mode===mode && allowed.includes(e.vehicle.type)).map(e=><option key={e.id} value={e.id}>{e.vehicle.name}</option>)}</select></label>
-      <div className="ve-garage-actions"><button type="button" onClick={saveGarage}>Ajouter au garage</button><button type="button" disabled={!garageId} onClick={removeGarage}>Retirer ce profil</button></div>
-      <p className="ve-caption">Profils personnels sur ce navigateur. Aucun catalogue homologué, aucune synchronisation cloud. Ajouter crée une nouvelle entrée et conserve les autres.</p>
+        if(entry){reset({...entry.vehicle});setSelectedExample(false);setNotice(t("Profil chargé depuis cet appareil.","Profile loaded from this device."));}
+      }}><option value="">{t("Choisir un profil enregistré","Choose a saved profile")}</option>{garage.filter(e=>e.mode===mode && allowed.includes(e.vehicle.type)).map(e=><option key={e.id} value={e.id}>{e.vehicle.name}</option>)}</select></label>
+      <div className="ve-garage-actions"><button type="button" onClick={saveGarage}>{t("Ajouter au garage","Add to garage")}</button><button type="button" disabled={!garageId} onClick={removeGarage}>{t("Retirer ce profil","Remove this profile")}</button></div>
+      <p className="ve-caption">{t("Profils personnels sur ce navigateur. Aucun catalogue homologué, aucune synchronisation cloud. Ajouter crée une nouvelle entrée et conserve les autres.","Personal profiles in this browser. No certified model catalogue or cloud sync. Adding creates a new entry and preserves the others.")}</p>
     </section>
-    <label className="ve-field" htmlFor={uid+'units'}><span>Unités de saisie</span><select id={uid+'units'} value={system} onChange={event=>{setSystem(event.target.value);setEditing({});}}><option value="metric">Métrique · m, t, km/h</option><option value="imperial">Impérial · ft, lb, mph</option></select></label>
-    <fieldset className="ve-types"><legend>Type de véhicule</legend><div className="ve-options">
-      {allowed.map(type => <button key={type} type="button" className={'ve-option'+(draft.type === type ? ' ve-selected' : '')} aria-pressed={draft.type === type} onClick={() => {reset({...vehicles[type]});setGarageId('');setSelectedExample(true);}}>
-        <VehicleArt type={type}/><span>{vehicles[type].name}</span>{draft.type === type && <Check size={16} className="ve-check" aria-hidden="true"/>}
+    <label className="ve-field" htmlFor={uid+'units'}><span>{t("Unités de saisie","Input units")}</span><select id={uid+'units'} value={system} onChange={event=>{setSystem(event.target.value);setEditing({});}}><option value="metric">{t("Métrique · m, t, km/h","Metric \u00b7 m, t, km/h")}</option><option value="imperial">{t("Impérial · ft, lb, mph","Imperial \u00b7 ft, lb, mph")}</option></select></label>
+    <fieldset className="ve-types"><legend>{t("Type de véhicule","Vehicle type")}</legend><div className="ve-options">
+      {allowed.map(type => <button key={type} type="button" className={'ve-option'+(draft.type === type ? ' ve-selected' : '')} aria-pressed={draft.type === type} onClick={() => {reset(preset(type));setGarageId('');setSelectedExample(true);}}>
+        <VehicleArt type={type}/><span>{preset(type).name}</span>{draft.type === type && <Check size={16} className="ve-check" aria-hidden="true"/>}
       </button>)}
     </div></fieldset>
-    <label className="ve-field" htmlFor={uid+'name'}><span>Nom de votre véhicule</span><div className="ve-input"><input id={uid+'name'} type="text" required value={draft.name} onChange={event=>update('name',event.target.value)}/></div></label>
-    <p className="ve-note"><Info size={17} aria-hidden="true"/><span>{selectedExample ? 'Gabarit d’exemple. Vérifiez chaque valeur sur les documents de votre véhicule et selon son chargement.' : 'Vérifiez le gabarit et la masse réelle en charge avant le calcul.'}</span></p>
-    {transit && <p className="ve-transit">Ces valeurs décrivent votre véhicule. Elles ne modifient ni les lignes, ni les horaires, ni les véhicules du réseau.</p>}
-    <fieldset className="ve-section"><legend><Ruler size={17} aria-hidden="true"/>Dimensions</legend><div className="ve-fields">
-      {field('height','Hauteur','m')}{field('width','Largeur','m')}{field('length','Longueur','m')}
+    <label className="ve-field" htmlFor={uid+'name'}><span>{t("Nom de votre véhicule","Your vehicle name")}</span><div className="ve-input"><input id={uid+'name'} type="text" maxLength={60} required value={draft.name} onChange={event=>update('name',event.target.value)}/></div></label>
+    <p className="ve-note"><Info size={17} aria-hidden="true"/><span>{selectedExample ? t("Gabarit d’exemple. Vérifiez chaque valeur sur les documents de votre véhicule et selon son chargement.","Example dimensions. Check every value against your vehicle documents and actual load.") : t("Vérifiez le gabarit et la masse réelle en charge avant le calcul.","Check the dimensions and actual loaded weight before calculating a route.")}</span></p>
+    {transit && <p className="ve-transit">{t("Ces valeurs décrivent votre véhicule. Elles ne modifient ni les lignes, ni les horaires, ni les véhicules du réseau.","These values describe your vehicle. They do not change the network routes, timetables or vehicles.")}</p>}
+    <fieldset className="ve-section"><legend><Ruler size={17} aria-hidden="true"/>{t("Dimensions","Dimensions")}</legend><div className="ve-fields">
+      {field('height',t("Hauteur","Height"),'m')}{field('width',t("Largeur","Width"),'m')}{field('length',t("Longueur","Length"),'m')}
     </div></fieldset>
-    <fieldset className="ve-section"><legend><Weight size={17} aria-hidden="true"/>Masse en charge</legend><div className="ve-fields">
-      {field('weight','Masse totale','t')}
-      {usesAxles && field('axle','Charge maximale d’un essieu','t')}
-      {usesAxles && field('axles','Nombre d’essieux','essieux','1')}
+    <fieldset className="ve-section"><legend><Weight size={17} aria-hidden="true"/>{t("Masse en charge","Loaded weight")}</legend><div className="ve-fields">
+      {field('weight',t("Masse totale","Total weight"),'t')}
+      {usesAxles && field('axle',t("Charge maximale d’un essieu","Maximum axle load"),'t')}
+      {usesAxles && field('axles',t("Nombre d’essieux","Number of axles"),t("essieux","axles"),'1')}
     </div></fieldset>
-    <fieldset className="ve-section"><legend><Gauge size={17} aria-hidden="true"/>Vitesse</legend><div className="ve-fields">{field('speed','Vitesse maximale du véhicule','km/h','1')}</div></fieldset>
-    {isTruck && <label className="ve-hazmat"><input type="checkbox" checked={draft.hazmat} onChange={event=>update('hazmat',event.target.checked)}/><ShieldAlert size={20} aria-hidden="true"/><span>Matières dangereuses</span></label>}
-    {!transit && <p className="ve-caption">{isBus ? 'Le profil bus utilise les dimensions et la masse totale. La charge par essieu et le nombre d’essieux ne sont pas pris en compte.' : draft.type === 'coach' ? 'Le calcul autocar utilise le profil poids lourd, sans accès privilégié aux voies bus.' : 'Les valeurs sont conservées en mètres, tonnes et kilomètres par heure pour le calcul.'}</p>}
-    {system === 'imperial' && <p className="ve-caption">Pieds décimaux et livres. Les conversions de dimensions et de masses ne sont pas arrondies. Vitesse retenue pour le calcul, arrondie vers le bas après saisie en mph, {draft.speed === '' ? '—' : draft.speed} km/h.</p>}
+    <fieldset className="ve-section"><legend><Gauge size={17} aria-hidden="true"/>{t("Vitesse","Speed")}</legend><div className="ve-fields">{field('speed',t("Vitesse maximale du véhicule","Maximum vehicle speed"),'km/h','1')}</div></fieldset>
+    {isTruck && <label className="ve-hazmat"><input type="checkbox" checked={draft.hazmat} onChange={event=>update('hazmat',event.target.checked)}/><ShieldAlert size={20} aria-hidden="true"/><span>{t("Matières dangereuses","Hazardous materials")}</span></label>}
+    {!transit && <p className="ve-caption">{isBus ? t("Le profil bus utilise les dimensions et la masse totale. La charge par essieu et le nombre d’essieux ne sont pas pris en compte.","The bus profile uses dimensions and total weight. Axle load and axle count are not taken into account.") : draft.type === 'coach' ? t("Le calcul autocar utilise le profil poids lourd, sans accès privilégié aux voies bus.","Coach routing uses the truck profile, without privileged access to bus lanes.") : t("Les valeurs sont conservées en mètres, tonnes et kilomètres par heure pour le calcul.","Values are stored in metres, tonnes and kilometres per hour for route calculation.")}</p>}
+    {system === 'imperial' && <p className="ve-caption">{t("Pieds décimaux et livres. Les conversions de dimensions et de masses ne sont pas arrondies. Vitesse retenue pour le calcul, arrondie vers le bas après saisie en mph, ","Decimal feet and pounds. Dimensions and weight conversions are not rounded. Routing speed, rounded down after input in mph, ")}{draft.speed === '' ? '—' : draft.speed} km/h.</p>}
     {notice && <p className="ve-caption" role="status">{notice}</p>}
     {error && <p id={uid+'error'} className="ve-error" role="alert">{error}</p>}
-    <button className="ve-save" type="submit"><Check size={18} aria-hidden="true"/>Enregistrer le véhicule</button>
+    <button className="ve-save" type="submit"><Check size={18} aria-hidden="true"/>{t("Enregistrer le véhicule","Save vehicle")}</button>
   </form>;
 }
