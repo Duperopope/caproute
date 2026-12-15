@@ -51,6 +51,7 @@ class Services(unittest.TestCase):
             self.assertNotIn('apikey',raw.lower());self.assertNotIn('apigee.net',raw.lower())
             for k in ('days','updatedAt','licenseUrl','sourceUrl','producerUrls'):self.assertEqual(data[k],index[k])
             self.assertEqual(data['code'],code)
+            self.assertEqual(index['stopNames'][code],builder.stop_index(data['patterns']))
             ids=set()
             for pattern in data['patterns']:
                 patterns+=1;self.assertNotIn(pattern['id'],ids);ids.add(pattern['id'])

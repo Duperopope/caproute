@@ -1,5 +1,6 @@
 import { useId, useMemo, useState, useRef, useEffect } from 'react';
 import { Search, Star, ArrowRight, X } from 'lucide-react';
+import {mismatched} from './lineGuide';
 import './LinePicker.css';
 
 const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('fr').replace(/\s+/g, ' ').trim();
@@ -13,9 +14,10 @@ function badgeColor(value) {
 }
 function endpoints(line) {
   const variant = line.variants?.find(v => v.type === 'NOM' && v.direction === 'Aller') || line.variants?.[0];
+  if(mismatched(variant))return ['Sélectionnez une course pour voir les arrêts'];
   return variant?.from && variant?.to ? [variant.from, variant.to] : [line.name || 'Parcours disponible'];
 }
-export function LinePicker({ catalog, legacyLines = {}, lines = [], selectedId, onPick, saved = [], onToggle }) {
+export function LinePicker({ catalog, serviceStops, legacyLines = {}, lines = [], selectedId, onPick, saved = [], onToggle }) {
   const inputId = useId();
   const listRef = useRef(null);
   const [query, setQuery] = useState('');
@@ -25,10 +27,10 @@ export function LinePicker({ catalog, legacyLines = {}, lines = [], selectedId, 
   const currentCodes = useMemo(() => new Set(lines.map(line => normalize(line.code))), [lines]);
   const index = useMemo(() => lines.map(line => ({
     line, code:normalize(line.code),
-    text:normalize([line.code,line.name,...(legacyLines[line.code] || []).filter(code => !currentCodes.has(normalize(code))),...(line.variants || []).flatMap(v => [
+    text:normalize([line.code,...(serviceStops?.[line.code]||[]),line.variants.every(mismatched)?'':line.name,...(legacyLines[line.code] || []).filter(code => !currentCodes.has(normalize(code))),...(line.variants || []).filter(v=>!mismatched(v)).flatMap(v => [
       v.from,v.to,v.name,...(v.stops || []).flatMap(s => [s.name,s.commune]),
     ])].join(' ')),
-  })), [lines, legacyLines, currentCodes]);
+  })), [lines, legacyLines, currentCodes,serviceStops]);
   const familyOf = code => /^JD/i.test(code) ? 'school' : /^C\d/i.test(code) ? 'chrono' : /^TB/i.test(code) ? 'trambus' : /^BR/i.test(code) ? 'replacement' : /^(PL|N)/i.test(code) ? 'night' : 'bus';
   const search = normalize(query).replace(/\b(junior direct|scolaires?|lignes?|bus|cars?|autobus)\b/g, ' ').replace(/\b(jd|c|tb|pl|br)\s+(?=\d)/g,'$1').replace(/\s+/g,' ').trim();
   const inferredSchool = /scolaire|junior direct/.test(normalize(query));

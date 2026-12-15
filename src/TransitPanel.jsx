@@ -34,7 +34,8 @@ export function TransitPanel({line,variant,parts,part,chooseView,reverse,endpoin
       </button>
     </div>
     <button className="tp-service" type="button" onClick={onServices}><CalendarClock size={19}/><span>{ride?'Départ '+dayLabel(ride.day)+' · '+ride.label:'Choisir ma course'}</span><ChevronRight size={17}/></button>
-    {variant && <>
+    {variant?.conflict&&<p role="status" className="tp-notice">Le tracé général ne correspond pas aux arrêts de cette ligne. Sélectionnez une course ou consultez {official?<a href={official.url} rel="noreferrer" target="_blank">la fiche TCL</a>:'TCL'}.</p>}
+    {variant && !variant.conflict && <>
       <div className="tp-endpoints">
         <div className="tp-endpoint-column">
           <button type="button" onClick={()=>focusEndpoint(false)} className="tp-endpoint">
@@ -63,7 +64,7 @@ export function TransitPanel({line,variant,parts,part,chooseView,reverse,endpoin
         <span>{variant.partial?'Tronçon seul. ':''}Sens à vérifier sur la carte.</span>
         <button type="button" onClick={()=>chooseView(part,!reverse)} aria-pressed={!!reverse}><ArrowDownUp size={16}/>Inverser le tracé</button>
       </div>}
-      {variant.outsideValidity&&<p className="tp-notice">Tracé daté hors période. Vérifiez le plan actuel {official&&<a href={official.url} rel="noreferrer" target="_blank">sur TCL</a>} avant le départ.</p>}
+      {variant.outsideValidity&&<p className="tp-notice">Tracé hors période, en aperçu uniquement. Choisissez une course ou vérifiez le plan {official&&<a href={official.url} rel="noreferrer" target="_blank">sur TCL</a>} avant le départ.</p>}
     </>}
     {ride&&variant.guidanceIssue&&<p role="status" className="tp-notice">{variant.guidanceIssue}</p>}
     {vehicleCard}
@@ -76,11 +77,11 @@ export function TransitPanel({line,variant,parts,part,chooseView,reverse,endpoin
     <button type="button" className="tp-alerts" onClick={onAlerts}><TrafficCone size={19} aria-hidden="true"/>
       <span>{trafficLabel?<strong>{trafficLabel} · {line.code}</strong>:"Perturbations et travaux"}</span><ChevronRight size={17} aria-hidden="true"/>
     </button>
-    {!ride && variant && !variant.continuous && <p className="tp-notice">Sélectionnez un tronçon pour le suivre. Les tronçons séparés ne sont jamais reliés automatiquement.</p>}
-    <div className="tp-actions">
+    {!ride && variant && !variant.conflict && !variant.continuous && <p className="tp-notice">Sélectionnez un tronçon pour le suivre. Les tronçons séparés ne sont jamais reliés automatiquement.</p>}
+    {!variant?.conflict&&<div className="tp-actions">
       <button type="button" className="secondary tp-preview" onClick={onPreview} disabled={!variant?.continuous}><Play size={17} aria-hidden="true"/>Aperçu</button>
-      {variant?.continuous && <button type="button" className="primary" onClick={onStart}>Démarrer<ChevronRight size={19} aria-hidden="true"/></button>}
-    </div>
+      {variant?.continuous && !variant.outsideValidity && <button type="button" className="primary" onClick={onStart}>Démarrer<ChevronRight size={19} aria-hidden="true"/></button>}
+    </div>}
     <p className="tp-note">Vérifiez votre feuille de service et les déviations TCL.</p>
   </section>;
 }

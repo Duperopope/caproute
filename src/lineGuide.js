@@ -61,3 +61,13 @@ export function lineBends(route){
 export function selectVariant(line,id){
   return line?.variants.find(v=>v.id===id)??line?.variants.find(v=>v.continuous&&!v.outsideValidity)??line?.variants[0];
 }
+
+// A reused public number can refer to an unrelated geometry in the WFS.
+// Do not display endpoints or start guidance if none of its stops match.
+export function mismatched(variant){
+  return variant?.stopDiagnostics?.candidateCount>0&&variant.stopDiagnostics.matchedCount===0;
+}
+export function displayVariant(variant,part,reverse){
+  if(mismatched(variant))return {...variant,from:null,to:null,continuous:false,segments:[],points:[],stops:[],conflict:true};
+  return lineView(variant,part,reverse);
+}

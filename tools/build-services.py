@@ -103,6 +103,9 @@ def download(cache):
     tmp=target.with_suffix('.tmp');tmp.write_bytes(payload);tmp.replace(target)
     return target
 
+def stop_index(patterns):
+    return sorted({stop['name'] for p in patterns for stop in p['stops'] if stop.get('name')})
+
 def build(input_path, output, start):
     dates=[start+dt.timedelta(days=i) for i in range(8)]
     days=[d.isoformat() for d in dates]
@@ -183,6 +186,7 @@ def build(input_path, output, start):
             payload=json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()
             (staging/f'{code}.json').write_bytes(payload);sizes[code]=len(payload)
         index={**metadata,'codes':sorted(lines),'diagnostics':dict(diag),'missingShapeTripsByCode':dict(sorted(exclusions.items())),'trolleybusCodes':trolleyCodes,'patternCount':len(grouped),'totalBytes':sum(sizes.values()),'largestFileBytes':max(sizes.values(),default=0),'fileBytes':sizes,'coverage':'Courses bus et cars actives dans les huit dates ; horaires théoriques, sans temps réel. Les courses sans tracé restent consultables sans guidage ; les courses sans données exploitables sont exclues et comptées.'}
+        index['stopNames']={code:stop_index(lines[code]) for code in sorted(lines)}
         (staging/'index.json').write_text(json.dumps(index,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
         for p in staging.glob('*.json'):
             if p.name!='index.json':p.replace(output/p.name)

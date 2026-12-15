@@ -46,6 +46,14 @@ try{
   await page.locator('.tp-service').click();await btn('Revenir aux tracés du réseau').click();
   await pick('bus 66','66');
   await page.locator('.tp-notice').waitFor();
+  assert.equal(await btn('Démarrer').count(),0);
+  await pick('Malataverne','JD501');
+  assert.match(await page.locator('.tp-notice').innerText(),/ne correspond pas/);
+  assert.equal(await btn('Démarrer').count(),0);
+  assert.equal(await page.locator('.endpoint').count(),0);
+  await page.locator('.tp-service').click();await page.locator('.service-list button').first().click();
+  assert.match(await page.locator('.tp-endpoints').innerText(),/Malataverne/);
+  await btn('Démarrer').waitFor();
   await pick('JD 661','JD661');
   await page.locator('.tp-service').click();await page.locator('.service-list button').first().click();
   const service=await get('services/JD661');

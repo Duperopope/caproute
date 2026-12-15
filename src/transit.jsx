@@ -9,7 +9,7 @@ import {LinePicker} from './LinePicker';
 import {loadAlerts,bulletinFor,isFreshBulletin} from './alerts';
 
 import {LineAlerts} from './LineAlerts';
-import {lineView,selectVariant,endpointNames,segmentChoices} from './lineGuide.js';
+import {displayVariant,selectVariant,endpointNames,segmentChoices} from './lineGuide.js';
 import {Credits,ServicePicker,useServices} from './ServicePicker';
 import {dayLabel,parisDate} from './serviceTimes.js';
 import {serviceView} from './serviceShape.js';
@@ -63,7 +63,7 @@ function Transit(){
   const active=view.code===line?.code&&view.id===raw?.id;
   const part=active?view.part:null,reverse=active&&view.reverse;
   const chooseView=(part,reverse)=>setView({part,reverse,code:line.code,id:raw.id});
-  const variant=useMemo(()=>ride?serviceView(ride.pattern):lineView(raw,part,reverse),[raw,part,reverse,ride]);
+  const variant=useMemo(()=>ride?serviceView(ride.pattern):displayVariant(raw,part,reverse),[raw,part,reverse,ride]);
   const endpoints=useMemo(()=>endpointNames(variant),[variant]);
   const parts=useMemo(()=>segmentChoices(raw),[raw]);
   const official=catalog?.lines.find(l=>l.code===line?.code);
@@ -74,7 +74,6 @@ function Transit(){
   const guidanceWarnings=[];
   if(ride)guidanceWarnings.push('Course théorique du '+dayLabel(ride.day)+' à '+ride.label+' · Vérifiez le service prévu.');
   if(ride&&ride.day!==parisDate(now))guidanceWarnings.push('La date choisie diffère de la date du jour à Lyon.');
-  if(variant?.outsideValidity)guidanceWarnings.push('Les dates du tracé sont hors période. Vérifiez le plan TCL en vigueur.');
   if(variant?.partial)guidanceWarnings.push('Suivi limité au tronçon choisi. Aucun raccordement aux autres tronçons.');
   if(!variant?.orientation?.verified&&variant?.continuous)guidanceWarnings.push('Sens à vérifier. Le marqueur A est le départ du tracé affiché.');
   if(variant&&!variant.stops.length)guidanceWarnings.push('Aucun arrêt confirmé sur ce tracé.');
@@ -88,7 +87,7 @@ function Transit(){
   const places=useMemo(()=>points.length?[{name:endpoints[0],lat:points[0][0],lon:points[0][1]},{name:endpoints[1],lat:points.at(-1)[0],lon:points.at(-1)[1]}]:EMPTY,[points,endpoints]);
   function modal({close,onFocus}){
     if(dialog==='services')return <ServicePicker {...{services,now,ride,official}} code={line.code} onPick={entry=>{setView({});setRide(entry);close();}}/>;
-    if(dialog==='lines')return network?<LinePicker legacyLines={legacyLines} catalog={catalog} lines={network.lines} selectedId={line.id} saved={favorites} onToggle={toggle}
+    if(dialog==='lines')return network?<LinePicker serviceStops={serviceIndex?.stopNames} legacyLines={legacyLines} catalog={catalog} lines={network.lines} selectedId={line.id} saved={favorites} onToggle={toggle}
       onPick={l=>{setRide(null);setView({});select({id:l.id,variant:selectVariant(l).id});close();}}/>:status;
     if(dialog==='stops')return <StopList variant={variant} onFocus={onFocus}/>;
     if(dialog==='depots')return depData?<div className="stack">
