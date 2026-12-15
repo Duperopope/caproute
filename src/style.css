@@ -156,3 +156,19 @@ dialog::backdrop{background:#07173172;backdrop-filter:blur(4px)}
   .transit .tp-actions{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom));background:var(--paper);padding:10px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -7px 8px var(--paper);z-index:1}
   .transit .sheet-in{scroll-padding-bottom:86px}
 }
+.guide-header .eyebrow,.guide-badge,.bend{display:flex;align-items:center;gap:9px}
+.guide-badge{padding:7px 10px;background:var(--ink);color:var(--paper);border-radius:8px;font-size:1.04rem}
+.guide-alert{color:var(--danger);background:var(--warning)}
+.transit .next-card>div{justify-content:space-between}
+.guide-label{font-size:.84rem;font-weight:600}
+.bend{border-top:1px solid #ffffff47;padding-top:12px;margin-top:12px;font-size:.95rem;font-weight:600}
+.bend svg{flex:none;color:#b1d6ff}
+.next-card h1{overflow-wrap:anywhere}
+@media(max-width:800px){
+ .active-guide .handle{height:27px}
+ .active-guide .sheet-in{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ .transit.active-guide .guidance{gap:7px}
+ .bend{font-size:.86rem;padding-top:8px;margin-top:8px}
+ .guide-header .row{gap:4px}
+ .guide-header .eyebrow{font-size:.82rem}
+}

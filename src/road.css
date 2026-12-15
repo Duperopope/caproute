@@ -31,7 +31,7 @@
 .summary .icon[aria-pressed=true]{color:var(--blue)}
 .summary-status{font-size:.77rem;line-height:1.55;color:var(--muted);margin-top:3px;gap:8px}
 .example-tag{background:var(--soft);border-radius:6px;padding:2px 7px;font-size:.72rem;font-weight:610;color:var(--muted)}
-.summary-links{gap:24px;padding-top:9px}
+.summary-links{gap:8px 20px;flex-wrap:wrap;padding-top:9px}
 .summary-links button{padding:0}
 .cta-row{gap:7px;margin-top:12px}
 .cta-row .primary{min-height:54px;font-size:1rem}
@@ -61,3 +61,5 @@
   .planner .legal{margin-top:0}
   .sheet-in{scroll-padding-bottom:84px}
 }
+
+.calculation-date{margin:8px 0 0;font-size:.73rem;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}

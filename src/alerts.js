@@ -44,3 +44,21 @@ export async function loadAlerts(signal, { endpoint, fetchImpl = globalThis.fetc
     return unavailable('service-unavailable');
   }
 }
+
+export function isOfficialUrl(url){
+  try{
+    const u=new URL(url);
+    return u.origin==='https://www.tcl.fr'&&!u.username&&!u.password;
+  }catch{return false;}
+}
+const parisDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'});
+export function isFreshBulletin(data,now=Date.now()){
+  const age=now-Date.parse(data?.observedAt);
+  return age>=-60000&&age<=7200000&&data?.serviceDate===parisDay.format(now);
+}
+export function bulletinFor(data,line){
+  if(!line||data?.kind!=='official-card-summaries')return null;
+  const ids=new Set([line.code,...line.variants.map(v=>v.internalCode)]);
+  return data.lines.find(card=>ids.has(card.code)&&isOfficialUrl(card.trafficUrl)
+    &&typeof card.label==='string'&&typeof card.statement==='string'&&typeof card.severity==='string')||null;
+}

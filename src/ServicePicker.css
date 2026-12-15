@@ -1,0 +1,21 @@
+.services{gap:13px}
+.services>.between strong,.tp-service,.service-list button{display:flex;align-items:center;gap:10px}
+.services small,.service-list small{display:block;color:var(--muted);font-size:.77rem;line-height:1.45}
+.service-fields{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:10px}
+.services label,.service-time{display:grid;gap:6px;min-width:0;font-size:.81rem;font-weight:650}
+.services select,.services input{color:var(--ink);background:var(--paper);border:1px solid var(--line);font-size:.9rem;min-height:44px;width:100%;min-width:0;padding:7px;border-radius:10px}
+.service-list{position:relative;max-height:clamp(170px,35dvh,370px);overflow:auto;border:1px solid var(--line);border-radius:14px;overscroll-behavior:contain}
+.service-list button{width:100%;padding:13px 10px;text-align:left;font-size:.88rem}
+.service-list button+button{border-top:1px solid var(--line)}
+.service-list button:hover,.service-list button.nearest{background:var(--tint)}
+.service-list button:focus-visible{outline-offset:-3px}
+.service-list button>b{font-variant-numeric:tabular-nums;color:var(--blue);font-size:1rem;max-width:5.2em}
+.service-list button span{flex:1;overflow-wrap:anywhere}
+.service-list small{margin-top:5px}
+.tp-panel .tp-service{min-height:46px;color:var(--blue);font-size:.85rem;font-weight:700;width:100%;padding:10px 12px;border-radius:12px;background:var(--tint);margin:10px 0}
+.tp-service span{flex:1;text-align:left}
+.tp-service svg,.service-list button svg{flex:none}
+
+.service-time>div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:3px}
+.service-time select{padding-inline:6px 0;font-variant-numeric:tabular-nums}
+@media(max-width:355px){.service-fields{grid-template-columns:minmax(0,1fr) 112px;gap:6px}.service-fields select{font-size:.8rem;padding-inline:3px 0}}

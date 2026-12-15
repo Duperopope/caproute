@@ -2,7 +2,7 @@ import React, { useId, useRef, useState } from 'react';
 import './Fleet.css';
 import { english, t } from './i18n.js';
 
-const needs = [t('Adapter CapRoute à nos usages', 'Adapt CapRoute to our needs'), t('Préparer un déploiement pour notre équipe', 'Plan a rollout for our team'), t('Étudier une intégration avec nos outils', 'Explore integration with our tools'), t('Être accompagné dans la prise en main', 'Get help getting started')];
+const needs = [t('Configuration des profils et gabarits', 'Profile and vehicle dimension configuration'), t('Accompagnement au déploiement', 'Deployment support'), t('Intégration des outils métier', 'Business tool integration'), t('Formation conducteurs', 'Driver training')];
 const contactUrl = 'https://duperopope.github.io/SamirMedjaher/contact.html';
 
 export function Fleet() {
@@ -13,14 +13,15 @@ export function Fleet() {
   const [count, setCount] = useState('');
   const [selected, setSelected] = useState([]);
   const [brief, setBrief] = useState('');
+  const [requestUrl, setRequestUrl] = useState('');
   const [error, setError] = useState('');
   const [status, setStatus] = useState('');
-  function clearResult() { setBrief(''); setError(''); setStatus(''); }
+  function clearResult() { setRequestUrl(''); setBrief(''); setError(''); setStatus(''); }
   function prepare(event) {
     event.preventDefault();
     const number = Number(count);
-    if (!Number.isSafeInteger(number) || number < 1) {
-      setError(t('Indiquez un nombre entier de véhicules supérieur à zéro.', 'Enter a whole number of vehicles greater than zero.'));
+    if (!/^[1-9][0-9]{0,5}$/.test(count) || !Number.isSafeInteger(number) || number < 1 || number > 999999) {
+      setError(t('Indiquez un nombre entier de conducteurs entre 1 et 999999.', 'Enter a whole number of drivers from 1 to 999999.'));
       countInput.current?.focus();
       return;
     }
@@ -30,8 +31,10 @@ export function Fleet() {
       return;
     }
     setError('');
-    setBrief(english ? `Hello,\n\nI would like to discuss tailored support for a fleet of ${number} vehicle${number > 1 ? 's' : ''}.\n\nMy needs for CapRoute\n${needs.filter(need => selected.includes(need)).map(need => '• ' + need).join('\n')}\n\nCould we discuss the scope and an appropriate quote?` : `Bonjour,\n\nJe souhaite étudier un accompagnement personnalisé pour une flotte de ${number} véhicule${number > 1 ? 's' : ''}.\n\nMes besoins pour CapRoute\n${needs.filter(need => selected.includes(need)).map(need => '• ' + need).join('\n')}\n\nPourrions-nous préciser le périmètre et établir un devis adapté ?`);
-    setStatus(t('Votre résumé est prêt. Copiez-le puis ouvrez le formulaire de contact.', 'Your summary is ready. Copy it, then open the contact form.'));
+    const mask = needs.reduce((value, need, index) => value | (selected.includes(need) ? 1 << index : 0), 0);
+    setRequestUrl(contactUrl + (english ? '?lang=en' : '') + '#caproute=' + number + '.' + mask);
+    setBrief(english ? `Hello,\n\nI would like to discuss tailored support for a team of ${number} driver${number > 1 ? 's' : ''}.\n\nMy needs for CapRoute\n${needs.filter(need => selected.includes(need)).map(need => '• ' + need).join('\n')}\n\nCould we discuss the scope and an appropriate quote?` : `Bonjour,\n\nJe souhaite étudier un accompagnement personnalisé pour une équipe de ${number} conducteur${number > 1 ? 's' : ''}.\n\nMes besoins pour CapRoute\n${needs.filter(need => selected.includes(need)).map(need => '• ' + need).join('\n')}\n\nPourrions-nous préciser le périmètre et établir un devis adapté ?`);
+    setStatus(t('Votre demande est prête. Ouvrez le formulaire prérempli pour la compléter.', 'Your request is ready. Open the prefilled form to complete it.'));
   }
   async function copy() {
     try {
@@ -56,8 +59,8 @@ export function Fleet() {
     </div>
     <form className="fleet-form" onSubmit={prepare} onReset={reset}>
       <label className="fleet-field" htmlFor={id+'count'}>
-        <span>{t('Nombre de véhicules', 'Number of vehicles')}</span>
-        <input ref={countInput} id={id+'count'} name="vehicleCount" type="number" min="1" step="1" inputMode="numeric" required value={count} placeholder={t('Ex. 12', 'e.g. 12')} onChange={event => {setCount(event.target.value); clearResult();}} />
+        <span>{t('Nombre de conducteurs', 'Number of drivers')}</span>
+        <input ref={countInput} id={id+'count'} name="driverCount" type="number" min="1" max="999999" step="1" inputMode="numeric" required value={count} placeholder={t('Ex. 12', 'e.g. 12')} onChange={event => {setCount(event.target.value); clearResult();}} />
       </label>
       <fieldset aria-describedby={error ? id+'error' : undefined}>
         <legend>{t('Vos besoins ', 'Your needs ')}<span>{t('Au moins un choix', 'Select at least one')}</span></legend>
@@ -80,10 +83,10 @@ export function Fleet() {
       <label className="fleet-sr" htmlFor={id+'brief'}>{t('Résumé à copier dans le formulaire de contact', 'Summary to copy into the contact form')}</label>
       <textarea id={id+'brief'} ref={output} readOnly value={brief} rows="9" spellCheck={false}/>
       <div className="fleet-actions">
-        <button type="button" className="fleet-button fleet-primary" onClick={copy}>{t('Copier le résumé', 'Copy summary')}</button>
-        <a className="fleet-button" href={contactUrl} target="_blank" rel="noopener noreferrer">{t('Ouvrir le formulaire ', 'Open contact form ')}<span className="fleet-sr">{t('dans un nouvel onglet', 'in a new tab')}</span><span aria-hidden="true">↗</span></a>
+        <button type="button" className="fleet-button" onClick={copy}>{t('Copier le résumé', 'Copy summary')}</button>
+        <a className="fleet-button fleet-primary" href={requestUrl} target="_blank" rel="noopener noreferrer">{t('Compléter ma demande ', 'Complete my request ')}<span className="fleet-sr">{t('dans un nouvel onglet', 'in a new tab')}</span><span aria-hidden="true">↗</span></a>
       </div>
-      <p className="fleet-local">{t('Le formulaire s’ouvre dans un nouvel onglet. Vous pourrez y ajouter vos coordonnées et envoyer votre demande.', 'The contact form is in French and opens in a new tab. You can add your contact details and send your request there.')}</p>
+      <p className="fleet-local">{t('Le formulaire prérempli s’ouvre dans un nouvel onglet. Vérifiez le message, ajoutez vos coordonnées puis choisissez de l’envoyer. Un brouillon existant sera conservé.', 'The prefilled form opens in a new tab. Check the message, add your contact details and choose whether to send it. An existing draft will be preserved.')}</p>
     </section>}
     <p className="fleet-status" role="status">{status}</p>
   </div>;

@@ -41,3 +41,6 @@
  .trip-label{font-size:12px}
 }
 @media(max-width:800px) and (max-height:735px){.map-tools>.zoom-tools{display:none}.pin-tag{display:none}}
+.event.europe{background:#a93718;color:#fff}
+.pointer.uncertain{background:#687283}
+.pointer.uncertain i{width:12px;height:12px;clip-path:none;border-radius:50%}

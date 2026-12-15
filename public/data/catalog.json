@@ -1,0 +1,5677 @@
+{
+  "updatedAt": "2026-12-15T14:07:26.995339+00:00",
+  "source": "https://www.tcl.fr/lignes",
+  "description": "Identifiants et liens de fiches publiés dans le catalogue TCL. La présence ne garantit pas un service à une date donnée.",
+  "lines": [
+    {
+      "code": "A",
+      "url": "https://www.tcl.fr/lignes/metro-a",
+      "category": "Métro",
+      "name": "A",
+      "deprecated": false
+    },
+    {
+      "code": "B",
+      "url": "https://www.tcl.fr/lignes/metro-b",
+      "category": "Métro",
+      "name": "B",
+      "deprecated": false
+    },
+    {
+      "code": "C",
+      "url": "https://www.tcl.fr/lignes/metro-c",
+      "category": "Métro",
+      "name": "C",
+      "deprecated": false
+    },
+    {
+      "code": "D",
+      "url": "https://www.tcl.fr/lignes/metro-d",
+      "category": "Métro",
+      "name": "D",
+      "deprecated": false
+    },
+    {
+      "code": "F1",
+      "url": "https://www.tcl.fr/lignes/funiculaire-f1",
+      "category": "Funiculaire",
+      "name": "F1",
+      "deprecated": false
+    },
+    {
+      "code": "F2",
+      "url": "https://www.tcl.fr/lignes/funiculaire-f2",
+      "category": "Funiculaire",
+      "name": "F2",
+      "deprecated": false
+    },
+    {
+      "code": "T1",
+      "url": "https://www.tcl.fr/lignes/tramway-t1",
+      "category": "Tramway",
+      "name": "T1",
+      "deprecated": false
+    },
+    {
+      "code": "T2",
+      "url": "https://www.tcl.fr/lignes/tramway-t2",
+      "category": "Tramway",
+      "name": "T2",
+      "deprecated": false
+    },
+    {
+      "code": "T3",
+      "url": "https://www.tcl.fr/lignes/tramway-t3",
+      "category": "Tramway",
+      "name": "T3",
+      "deprecated": false
+    },
+    {
+      "code": "T4",
+      "url": "https://www.tcl.fr/lignes/tramway-t4",
+      "category": "Tramway",
+      "name": "T4",
+      "deprecated": false
+    },
+    {
+      "code": "T5",
+      "url": "https://www.tcl.fr/lignes/tramway-t5",
+      "category": "Tramway",
+      "name": "T5",
+      "deprecated": false
+    },
+    {
+      "code": "T6",
+      "url": "https://www.tcl.fr/lignes/tramway-t6",
+      "category": "Tramway",
+      "name": "T6",
+      "deprecated": false
+    },
+    {
+      "code": "T7",
+      "url": "https://www.tcl.fr/lignes/tramway-t7",
+      "category": "Tramway",
+      "name": "T7",
+      "deprecated": false
+    },
+    {
+      "code": "RX",
+      "url": "https://www.tcl.fr/lignes/tramway-rx",
+      "category": "Tramway",
+      "name": "RX",
+      "deprecated": false
+    },
+    {
+      "code": "TS",
+      "url": "https://www.tcl.fr/lignes/navette-tramway-stadium-ts",
+      "category": "Navette tramway stadium",
+      "name": "TS",
+      "deprecated": false
+    },
+    {
+      "code": "TB11",
+      "url": "https://www.tcl.fr/lignes/trambus-tb11",
+      "category": "Trambus",
+      "name": "TB11",
+      "deprecated": false
+    },
+    {
+      "code": "TB12",
+      "url": "https://www.tcl.fr/lignes/trambus-tb12",
+      "category": "Trambus",
+      "name": "TB12",
+      "deprecated": false
+    },
+    {
+      "code": "NAVI1",
+      "url": "https://www.tcl.fr/lignes/navigone-navi1",
+      "category": "Navigône",
+      "name": "NAVI1",
+      "deprecated": false
+    },
+    {
+      "code": "C1",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c1",
+      "category": "Bus Chrono",
+      "name": "C1",
+      "deprecated": false
+    },
+    {
+      "code": "C2",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c2",
+      "category": "Bus Chrono",
+      "name": "C2",
+      "deprecated": false
+    },
+    {
+      "code": "C5",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c5",
+      "category": "Bus Chrono",
+      "name": "C5",
+      "deprecated": false
+    },
+    {
+      "code": "C6",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c6",
+      "category": "Bus Chrono",
+      "name": "C6",
+      "deprecated": false
+    },
+    {
+      "code": "C8",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c8",
+      "category": "Bus Chrono",
+      "name": "C8",
+      "deprecated": false
+    },
+    {
+      "code": "C9",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c9",
+      "category": "Bus Chrono",
+      "name": "C9",
+      "deprecated": false
+    },
+    {
+      "code": "C10",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c10",
+      "category": "Bus Chrono",
+      "name": "C10",
+      "deprecated": false
+    },
+    {
+      "code": "C12",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c12",
+      "category": "Bus Chrono",
+      "name": "C12",
+      "deprecated": false
+    },
+    {
+      "code": "C13",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c13",
+      "category": "Bus Chrono",
+      "name": "C13",
+      "deprecated": false
+    },
+    {
+      "code": "C14",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c14",
+      "category": "Bus Chrono",
+      "name": "C14",
+      "deprecated": false
+    },
+    {
+      "code": "C15",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c15",
+      "category": "Bus Chrono",
+      "name": "C15",
+      "deprecated": false
+    },
+    {
+      "code": "C16",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c16",
+      "category": "Bus Chrono",
+      "name": "C16",
+      "deprecated": false
+    },
+    {
+      "code": "C17",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c17",
+      "category": "Bus Chrono",
+      "name": "C17",
+      "deprecated": false
+    },
+    {
+      "code": "C18",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c18",
+      "category": "Bus Chrono",
+      "name": "C18",
+      "deprecated": false
+    },
+    {
+      "code": "C20",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c20",
+      "category": "Bus Chrono",
+      "name": "C20",
+      "deprecated": false
+    },
+    {
+      "code": "C20EX",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c20ex",
+      "category": "Bus Chrono",
+      "name": "C20EX",
+      "deprecated": false
+    },
+    {
+      "code": "C21",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c21",
+      "category": "Bus Chrono",
+      "name": "C21",
+      "deprecated": false
+    },
+    {
+      "code": "C22",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c22",
+      "category": "Bus Chrono",
+      "name": "C22",
+      "deprecated": false
+    },
+    {
+      "code": "C22EX",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c22ex",
+      "category": "Bus Chrono",
+      "name": "C22EX",
+      "deprecated": false
+    },
+    {
+      "code": "C23",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c23",
+      "category": "Bus Chrono",
+      "name": "C23",
+      "deprecated": false
+    },
+    {
+      "code": "C24",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c24",
+      "category": "Bus Chrono",
+      "name": "C24",
+      "deprecated": false
+    },
+    {
+      "code": "C25",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c25",
+      "category": "Bus Chrono",
+      "name": "C25",
+      "deprecated": false
+    },
+    {
+      "code": "C26",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c26",
+      "category": "Bus Chrono",
+      "name": "C26",
+      "deprecated": false
+    },
+    {
+      "code": "C27",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c27",
+      "category": "Bus Chrono",
+      "name": "C27",
+      "deprecated": false
+    },
+    {
+      "code": "C200",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c200",
+      "category": "Bus Chrono",
+      "name": "C200",
+      "deprecated": false
+    },
+    {
+      "code": "C201",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c201",
+      "category": "Bus Chrono",
+      "name": "C201",
+      "deprecated": false
+    },
+    {
+      "code": "C202",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c202",
+      "category": "Bus Chrono",
+      "name": "C202",
+      "deprecated": false
+    },
+    {
+      "code": "C203",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c203",
+      "category": "Bus Chrono",
+      "name": "C203",
+      "deprecated": false
+    },
+    {
+      "code": "C204",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c204",
+      "category": "Bus Chrono",
+      "name": "C204",
+      "deprecated": false
+    },
+    {
+      "code": "C205",
+      "url": "https://www.tcl.fr/lignes/bus-chrono-c205",
+      "category": "Bus Chrono",
+      "name": "C205",
+      "deprecated": false
+    },
+    {
+      "code": "31",
+      "url": "https://www.tcl.fr/lignes/bus-31",
+      "category": "Bus",
+      "name": "31",
+      "deprecated": false
+    },
+    {
+      "code": "32",
+      "url": "https://www.tcl.fr/lignes/bus-32",
+      "category": "Bus",
+      "name": "32",
+      "deprecated": false
+    },
+    {
+      "code": "33",
+      "url": "https://www.tcl.fr/lignes/bus-33",
+      "category": "Bus",
+      "name": "33",
+      "deprecated": false
+    },
+    {
+      "code": "34",
+      "url": "https://www.tcl.fr/lignes/bus-34",
+      "category": "Bus",
+      "name": "34",
+      "deprecated": false
+    },
+    {
+      "code": "35",
+      "url": "https://www.tcl.fr/lignes/bus-35",
+      "category": "Bus",
+      "name": "35",
+      "deprecated": false
+    },
+    {
+      "code": "36",
+      "url": "https://www.tcl.fr/lignes/bus-36",
+      "category": "Bus",
+      "name": "36",
+      "deprecated": false
+    },
+    {
+      "code": "37",
+      "url": "https://www.tcl.fr/lignes/bus-37",
+      "category": "Bus",
+      "name": "37",
+      "deprecated": false
+    },
+    {
+      "code": "38",
+      "url": "https://www.tcl.fr/lignes/bus-38",
+      "category": "Bus",
+      "name": "38",
+      "deprecated": false
+    },
+    {
+      "code": "39",
+      "url": "https://www.tcl.fr/lignes/bus-39",
+      "category": "Bus",
+      "name": "39",
+      "deprecated": false
+    },
+    {
+      "code": "40",
+      "url": "https://www.tcl.fr/lignes/bus-40",
+      "category": "Bus",
+      "name": "40",
+      "deprecated": false
+    },
+    {
+      "code": "41",
+      "url": "https://www.tcl.fr/lignes/bus-41",
+      "category": "Bus",
+      "name": "41",
+      "deprecated": false
+    },
+    {
+      "code": "43",
+      "url": "https://www.tcl.fr/lignes/bus-43",
+      "category": "Bus",
+      "name": "43",
+      "deprecated": false
+    },
+    {
+      "code": "44",
+      "url": "https://www.tcl.fr/lignes/bus-44",
+      "category": "Bus",
+      "name": "44",
+      "deprecated": false
+    },
+    {
+      "code": "45",
+      "url": "https://www.tcl.fr/lignes/bus-45",
+      "category": "Bus",
+      "name": "45",
+      "deprecated": false
+    },
+    {
+      "code": "46",
+      "url": "https://www.tcl.fr/lignes/bus-46",
+      "category": "Bus",
+      "name": "46",
+      "deprecated": false
+    },
+    {
+      "code": "49",
+      "url": "https://www.tcl.fr/lignes/bus-49",
+      "category": "Bus",
+      "name": "49",
+      "deprecated": false
+    },
+    {
+      "code": "50",
+      "url": "https://www.tcl.fr/lignes/bus-50",
+      "category": "Bus",
+      "name": "50",
+      "deprecated": false
+    },
+    {
+      "code": "52",
+      "url": "https://www.tcl.fr/lignes/bus-52",
+      "category": "Bus",
+      "name": "52",
+      "deprecated": false
+    },
+    {
+      "code": "52EX",
+      "url": "https://www.tcl.fr/lignes/bus-52ex",
+      "category": "Bus",
+      "name": "52EX",
+      "deprecated": false
+    },
+    {
+      "code": "54",
+      "url": "https://www.tcl.fr/lignes/bus-54",
+      "category": "Bus",
+      "name": "54",
+      "deprecated": false
+    },
+    {
+      "code": "55",
+      "url": "https://www.tcl.fr/lignes/bus-55",
+      "category": "Bus",
+      "name": "55",
+      "deprecated": false
+    },
+    {
+      "code": "57",
+      "url": "https://www.tcl.fr/lignes/bus-57",
+      "category": "Bus",
+      "name": "57",
+      "deprecated": false
+    },
+    {
+      "code": "59",
+      "url": "https://www.tcl.fr/lignes/bus-59",
+      "category": "Bus",
+      "name": "59",
+      "deprecated": false
+    },
+    {
+      "code": "60",
+      "url": "https://www.tcl.fr/lignes/bus-60",
+      "category": "Bus",
+      "name": "60",
+      "deprecated": false
+    },
+    {
+      "code": "61",
+      "url": "https://www.tcl.fr/lignes/bus-61",
+      "category": "Bus",
+      "name": "61",
+      "deprecated": false
+    },
+    {
+      "code": "62",
+      "url": "https://www.tcl.fr/lignes/bus-62",
+      "category": "Bus",
+      "name": "62",
+      "deprecated": false
+    },
+    {
+      "code": "63",
+      "url": "https://www.tcl.fr/lignes/bus-63",
+      "category": "Bus",
+      "name": "63",
+      "deprecated": false
+    },
+    {
+      "code": "64",
+      "url": "https://www.tcl.fr/lignes/bus-64",
+      "category": "Bus",
+      "name": "64",
+      "deprecated": false
+    },
+    {
+      "code": "65",
+      "url": "https://www.tcl.fr/lignes/bus-65",
+      "category": "Bus",
+      "name": "65",
+      "deprecated": false
+    },
+    {
+      "code": "66",
+      "url": "https://www.tcl.fr/lignes/bus-66",
+      "category": "Bus",
+      "name": "66",
+      "deprecated": false
+    },
+    {
+      "code": "67",
+      "url": "https://www.tcl.fr/lignes/bus-67",
+      "category": "Bus",
+      "name": "67",
+      "deprecated": false
+    },
+    {
+      "code": "68",
+      "url": "https://www.tcl.fr/lignes/bus-68",
+      "category": "Bus",
+      "name": "68",
+      "deprecated": false
+    },
+    {
+      "code": "69",
+      "url": "https://www.tcl.fr/lignes/bus-69",
+      "category": "Bus",
+      "name": "69",
+      "deprecated": false
+    },
+    {
+      "code": "70",
+      "url": "https://www.tcl.fr/lignes/bus-70",
+      "category": "Bus",
+      "name": "70",
+      "deprecated": false
+    },
+    {
+      "code": "71",
+      "url": "https://www.tcl.fr/lignes/bus-71",
+      "category": "Bus",
+      "name": "71",
+      "deprecated": false
+    },
+    {
+      "code": "72",
+      "url": "https://www.tcl.fr/lignes/bus-72",
+      "category": "Bus",
+      "name": "72",
+      "deprecated": false
+    },
+    {
+      "code": "76",
+      "url": "https://www.tcl.fr/lignes/bus-76",
+      "category": "Bus",
+      "name": "76",
+      "deprecated": false
+    },
+    {
+      "code": "77",
+      "url": "https://www.tcl.fr/lignes/bus-77",
+      "category": "Bus",
+      "name": "77",
+      "deprecated": false
+    },
+    {
+      "code": "78",
+      "url": "https://www.tcl.fr/lignes/bus-78",
+      "category": "Bus",
+      "name": "78",
+      "deprecated": false
+    },
+    {
+      "code": "79",
+      "url": "https://www.tcl.fr/lignes/bus-79",
+      "category": "Bus",
+      "name": "79",
+      "deprecated": false
+    },
+    {
+      "code": "80",
+      "url": "https://www.tcl.fr/lignes/bus-80",
+      "category": "Bus",
+      "name": "80",
+      "deprecated": false
+    },
+    {
+      "code": "81",
+      "url": "https://www.tcl.fr/lignes/bus-81",
+      "category": "Bus",
+      "name": "81",
+      "deprecated": false
+    },
+    {
+      "code": "82",
+      "url": "https://www.tcl.fr/lignes/bus-82",
+      "category": "Bus",
+      "name": "82",
+      "deprecated": false
+    },
+    {
+      "code": "84",
+      "url": "https://www.tcl.fr/lignes/bus-84",
+      "category": "Bus",
+      "name": "84",
+      "deprecated": false
+    },
+    {
+      "code": "85",
+      "url": "https://www.tcl.fr/lignes/bus-85",
+      "category": "Bus",
+      "name": "85",
+      "deprecated": false
+    },
+    {
+      "code": "86",
+      "url": "https://www.tcl.fr/lignes/bus-86",
+      "category": "Bus",
+      "name": "86",
+      "deprecated": false
+    },
+    {
+      "code": "87",
+      "url": "https://www.tcl.fr/lignes/bus-87",
+      "category": "Bus",
+      "name": "87",
+      "deprecated": false
+    },
+    {
+      "code": "88",
+      "url": "https://www.tcl.fr/lignes/bus-88",
+      "category": "Bus",
+      "name": "88",
+      "deprecated": false
+    },
+    {
+      "code": "89",
+      "url": "https://www.tcl.fr/lignes/bus-89",
+      "category": "Bus",
+      "name": "89",
+      "deprecated": false
+    },
+    {
+      "code": "89EX",
+      "url": "https://www.tcl.fr/lignes/bus-89ex",
+      "category": "Bus",
+      "name": "89EX",
+      "deprecated": false
+    },
+    {
+      "code": "90",
+      "url": "https://www.tcl.fr/lignes/bus-90",
+      "category": "Bus",
+      "name": "90",
+      "deprecated": false
+    },
+    {
+      "code": "93",
+      "url": "https://www.tcl.fr/lignes/bus-93",
+      "category": "Bus",
+      "name": "93",
+      "deprecated": false
+    },
+    {
+      "code": "95",
+      "url": "https://www.tcl.fr/lignes/bus-95",
+      "category": "Bus",
+      "name": "95",
+      "deprecated": false
+    },
+    {
+      "code": "96",
+      "url": "https://www.tcl.fr/lignes/bus-96",
+      "category": "Bus",
+      "name": "96",
+      "deprecated": false
+    },
+    {
+      "code": "97",
+      "url": "https://www.tcl.fr/lignes/bus-97",
+      "category": "Bus",
+      "name": "97",
+      "deprecated": false
+    },
+    {
+      "code": "98",
+      "url": "https://www.tcl.fr/lignes/bus-98",
+      "category": "Bus",
+      "name": "98",
+      "deprecated": false
+    },
+    {
+      "code": "98EX",
+      "url": "https://www.tcl.fr/lignes/bus-98ex",
+      "category": "Bus",
+      "name": "98EX",
+      "deprecated": false
+    },
+    {
+      "code": "99EX",
+      "url": "https://www.tcl.fr/lignes/bus-99ex",
+      "category": "Bus",
+      "name": "99EX",
+      "deprecated": false
+    },
+    {
+      "code": "102",
+      "url": "https://www.tcl.fr/lignes/bus-102",
+      "category": "Bus",
+      "name": "102",
+      "deprecated": false
+    },
+    {
+      "code": "103",
+      "url": "https://www.tcl.fr/lignes/bus-103",
+      "category": "Bus",
+      "name": "103",
+      "deprecated": false
+    },
+    {
+      "code": "104A",
+      "url": "https://www.tcl.fr/lignes/bus-104a",
+      "category": "Bus",
+      "name": "104A",
+      "deprecated": false
+    },
+    {
+      "code": "104B",
+      "url": "https://www.tcl.fr/lignes/bus-104b",
+      "category": "Bus",
+      "name": "104B",
+      "deprecated": false
+    },
+    {
+      "code": "105",
+      "url": "https://www.tcl.fr/lignes/bus-105",
+      "category": "Bus",
+      "name": "105",
+      "deprecated": false
+    },
+    {
+      "code": "106",
+      "url": "https://www.tcl.fr/lignes/bus-106",
+      "category": "Bus",
+      "name": "106",
+      "deprecated": false
+    },
+    {
+      "code": "106EX",
+      "url": "https://www.tcl.fr/lignes/bus-106ex",
+      "category": "Bus",
+      "name": "106EX",
+      "deprecated": false
+    },
+    {
+      "code": "107",
+      "url": "https://www.tcl.fr/lignes/bus-107",
+      "category": "Bus",
+      "name": "107",
+      "deprecated": false
+    },
+    {
+      "code": "108",
+      "url": "https://www.tcl.fr/lignes/bus-108",
+      "category": "Bus",
+      "name": "108",
+      "deprecated": false
+    },
+    {
+      "code": "109",
+      "url": "https://www.tcl.fr/lignes/bus-109",
+      "category": "Bus",
+      "name": "109",
+      "deprecated": false
+    },
+    {
+      "code": "110",
+      "url": "https://www.tcl.fr/lignes/bus-110",
+      "category": "Bus",
+      "name": "110",
+      "deprecated": false
+    },
+    {
+      "code": "110EX",
+      "url": "https://www.tcl.fr/lignes/bus-110ex",
+      "category": "Bus",
+      "name": "110EX",
+      "deprecated": false
+    },
+    {
+      "code": "111",
+      "url": "https://www.tcl.fr/lignes/bus-111",
+      "category": "Bus",
+      "name": "111",
+      "deprecated": false
+    },
+    {
+      "code": "112",
+      "url": "https://www.tcl.fr/lignes/bus-112",
+      "category": "Bus",
+      "name": "112",
+      "deprecated": false
+    },
+    {
+      "code": "113",
+      "url": "https://www.tcl.fr/lignes/bus-113",
+      "category": "Bus",
+      "name": "113",
+      "deprecated": false
+    },
+    {
+      "code": "114",
+      "url": "https://www.tcl.fr/lignes/bus-114",
+      "category": "Bus",
+      "name": "114",
+      "deprecated": false
+    },
+    {
+      "code": "115",
+      "url": "https://www.tcl.fr/lignes/bus-115",
+      "category": "Bus",
+      "name": "115",
+      "deprecated": false
+    },
+    {
+      "code": "116",
+      "url": "https://www.tcl.fr/lignes/bus-116",
+      "category": "Bus",
+      "name": "116",
+      "deprecated": false
+    },
+    {
+      "code": "117",
+      "url": "https://www.tcl.fr/lignes/bus-117",
+      "category": "Bus",
+      "name": "117",
+      "deprecated": false
+    },
+    {
+      "code": "118",
+      "url": "https://www.tcl.fr/lignes/bus-118",
+      "category": "Bus",
+      "name": "118",
+      "deprecated": false
+    },
+    {
+      "code": "119",
+      "url": "https://www.tcl.fr/lignes/bus-119",
+      "category": "Bus",
+      "name": "119",
+      "deprecated": false
+    },
+    {
+      "code": "120",
+      "url": "https://www.tcl.fr/lignes/bus-120",
+      "category": "Bus",
+      "name": "120",
+      "deprecated": false
+    },
+    {
+      "code": "121",
+      "url": "https://www.tcl.fr/lignes/bus-121",
+      "category": "Bus",
+      "name": "121",
+      "deprecated": false
+    },
+    {
+      "code": "122",
+      "url": "https://www.tcl.fr/lignes/bus-122",
+      "category": "Bus",
+      "name": "122",
+      "deprecated": false
+    },
+    {
+      "code": "123",
+      "url": "https://www.tcl.fr/lignes/bus-123",
+      "category": "Bus",
+      "name": "123",
+      "deprecated": false
+    },
+    {
+      "code": "124",
+      "url": "https://www.tcl.fr/lignes/bus-124",
+      "category": "Bus",
+      "name": "124",
+      "deprecated": false
+    },
+    {
+      "code": "125",
+      "url": "https://www.tcl.fr/lignes/bus-125",
+      "category": "Bus",
+      "name": "125",
+      "deprecated": false
+    },
+    {
+      "code": "126",
+      "url": "https://www.tcl.fr/lignes/bus-126",
+      "category": "Bus",
+      "name": "126",
+      "deprecated": false
+    },
+    {
+      "code": "127",
+      "url": "https://www.tcl.fr/lignes/bus-127",
+      "category": "Bus",
+      "name": "127",
+      "deprecated": false
+    },
+    {
+      "code": "128",
+      "url": "https://www.tcl.fr/lignes/bus-128",
+      "category": "Bus",
+      "name": "128",
+      "deprecated": false
+    },
+    {
+      "code": "130",
+      "url": "https://www.tcl.fr/lignes/bus-130",
+      "category": "Bus",
+      "name": "130",
+      "deprecated": false
+    },
+    {
+      "code": "131",
+      "url": "https://www.tcl.fr/lignes/bus-131",
+      "category": "Bus",
+      "name": "131",
+      "deprecated": false
+    },
+    {
+      "code": "132",
+      "url": "https://www.tcl.fr/lignes/bus-132",
+      "category": "Bus",
+      "name": "132",
+      "deprecated": false
+    },
+    {
+      "code": "133",
+      "url": "https://www.tcl.fr/lignes/bus-133",
+      "category": "Bus",
+      "name": "133",
+      "deprecated": false
+    },
+    {
+      "code": "134",
+      "url": "https://www.tcl.fr/lignes/bus-134",
+      "category": "Bus",
+      "name": "134",
+      "deprecated": false
+    },
+    {
+      "code": "135",
+      "url": "https://www.tcl.fr/lignes/bus-135",
+      "category": "Bus",
+      "name": "135",
+      "deprecated": false
+    },
+    {
+      "code": "136",
+      "url": "https://www.tcl.fr/lignes/bus-136",
+      "category": "Bus",
+      "name": "136",
+      "deprecated": false
+    },
+    {
+      "code": "137",
+      "url": "https://www.tcl.fr/lignes/bus-137",
+      "category": "Bus",
+      "name": "137",
+      "deprecated": false
+    },
+    {
+      "code": "138",
+      "url": "https://www.tcl.fr/lignes/bus-138",
+      "category": "Bus",
+      "name": "138",
+      "deprecated": false
+    },
+    {
+      "code": "139",
+      "url": "https://www.tcl.fr/lignes/bus-139",
+      "category": "Bus",
+      "name": "139",
+      "deprecated": false
+    },
+    {
+      "code": "140",
+      "url": "https://www.tcl.fr/lignes/bus-140",
+      "category": "Bus",
+      "name": "140",
+      "deprecated": false
+    },
+    {
+      "code": "141",
+      "url": "https://www.tcl.fr/lignes/bus-141",
+      "category": "Bus",
+      "name": "141",
+      "deprecated": false
+    },
+    {
+      "code": "142",
+      "url": "https://www.tcl.fr/lignes/bus-142",
+      "category": "Bus",
+      "name": "142",
+      "deprecated": false
+    },
+    {
+      "code": "143",
+      "url": "https://www.tcl.fr/lignes/bus-143",
+      "category": "Bus",
+      "name": "143",
+      "deprecated": false
+    },
+    {
+      "code": "144",
+      "url": "https://www.tcl.fr/lignes/bus-144",
+      "category": "Bus",
+      "name": "144",
+      "deprecated": false
+    },
+    {
+      "code": "145",
+      "url": "https://www.tcl.fr/lignes/bus-145",
+      "category": "Bus",
+      "name": "145",
+      "deprecated": false
+    },
+    {
+      "code": "146",
+      "url": "https://www.tcl.fr/lignes/bus-146",
+      "category": "Bus",
+      "name": "146",
+      "deprecated": false
+    },
+    {
+      "code": "147",
+      "url": "https://www.tcl.fr/lignes/bus-147",
+      "category": "Bus",
+      "name": "147",
+      "deprecated": false
+    },
+    {
+      "code": "148",
+      "url": "https://www.tcl.fr/lignes/bus-148",
+      "category": "Bus",
+      "name": "148",
+      "deprecated": false
+    },
+    {
+      "code": "149",
+      "url": "https://www.tcl.fr/lignes/bus-149",
+      "category": "Bus",
+      "name": "149",
+      "deprecated": false
+    },
+    {
+      "code": "150",
+      "url": "https://www.tcl.fr/lignes/bus-150",
+      "category": "Bus",
+      "name": "150",
+      "deprecated": false
+    },
+    {
+      "code": "151",
+      "url": "https://www.tcl.fr/lignes/bus-151",
+      "category": "Bus",
+      "name": "151",
+      "deprecated": false
+    },
+    {
+      "code": "152",
+      "url": "https://www.tcl.fr/lignes/bus-152",
+      "category": "Bus",
+      "name": "152",
+      "deprecated": false
+    },
+    {
+      "code": "153",
+      "url": "https://www.tcl.fr/lignes/bus-153",
+      "category": "Bus",
+      "name": "153",
+      "deprecated": false
+    },
+    {
+      "code": "154",
+      "url": "https://www.tcl.fr/lignes/bus-154",
+      "category": "Bus",
+      "name": "154",
+      "deprecated": false
+    },
+    {
+      "code": "155",
+      "url": "https://www.tcl.fr/lignes/bus-155",
+      "category": "Bus",
+      "name": "155",
+      "deprecated": false
+    },
+    {
+      "code": "156",
+      "url": "https://www.tcl.fr/lignes/bus-156",
+      "category": "Bus",
+      "name": "156",
+      "deprecated": false
+    },
+    {
+      "code": "161",
+      "url": "https://www.tcl.fr/lignes/bus-161",
+      "category": "Bus",
+      "name": "161",
+      "deprecated": false
+    },
+    {
+      "code": "164",
+      "url": "https://www.tcl.fr/lignes/bus-164",
+      "category": "Bus",
+      "name": "164",
+      "deprecated": false
+    },
+    {
+      "code": "165",
+      "url": "https://www.tcl.fr/lignes/bus-165",
+      "category": "Bus",
+      "name": "165",
+      "deprecated": false
+    },
+    {
+      "code": "211",
+      "url": "https://www.tcl.fr/lignes/bus-211",
+      "category": "Bus",
+      "name": "211",
+      "deprecated": false
+    },
+    {
+      "code": "212",
+      "url": "https://www.tcl.fr/lignes/bus-212",
+      "category": "Bus",
+      "name": "212",
+      "deprecated": false
+    },
+    {
+      "code": "213",
+      "url": "https://www.tcl.fr/lignes/bus-213",
+      "category": "Bus",
+      "name": "213",
+      "deprecated": false
+    },
+    {
+      "code": "214",
+      "url": "https://www.tcl.fr/lignes/bus-214",
+      "category": "Bus",
+      "name": "214",
+      "deprecated": false
+    },
+    {
+      "code": "215",
+      "url": "https://www.tcl.fr/lignes/bus-215",
+      "category": "Bus",
+      "name": "215",
+      "deprecated": false
+    },
+    {
+      "code": "216",
+      "url": "https://www.tcl.fr/lignes/bus-216",
+      "category": "Bus",
+      "name": "216",
+      "deprecated": false
+    },
+    {
+      "code": "217",
+      "url": "https://www.tcl.fr/lignes/bus-217",
+      "category": "Bus",
+      "name": "217",
+      "deprecated": false
+    },
+    {
+      "code": "218",
+      "url": "https://www.tcl.fr/lignes/bus-218",
+      "category": "Bus",
+      "name": "218",
+      "deprecated": false
+    },
+    {
+      "code": "219",
+      "url": "https://www.tcl.fr/lignes/bus-219",
+      "category": "Bus",
+      "name": "219",
+      "deprecated": false
+    },
+    {
+      "code": "220",
+      "url": "https://www.tcl.fr/lignes/bus-220",
+      "category": "Bus",
+      "name": "220",
+      "deprecated": false
+    },
+    {
+      "code": "222",
+      "url": "https://www.tcl.fr/lignes/bus-222",
+      "category": "Bus",
+      "name": "222",
+      "deprecated": false
+    },
+    {
+      "code": "230",
+      "url": "https://www.tcl.fr/lignes/bus-230",
+      "category": "Bus",
+      "name": "230",
+      "deprecated": false
+    },
+    {
+      "code": "231",
+      "url": "https://www.tcl.fr/lignes/bus-231",
+      "category": "Bus",
+      "name": "231",
+      "deprecated": false
+    },
+    {
+      "code": "232",
+      "url": "https://www.tcl.fr/lignes/bus-232",
+      "category": "Bus",
+      "name": "232",
+      "deprecated": false
+    },
+    {
+      "code": "235",
+      "url": "https://www.tcl.fr/lignes/bus-235",
+      "category": "Bus",
+      "name": "235",
+      "deprecated": false
+    },
+    {
+      "code": "236",
+      "url": "https://www.tcl.fr/lignes/bus-236",
+      "category": "Bus",
+      "name": "236",
+      "deprecated": false
+    },
+    {
+      "code": "237",
+      "url": "https://www.tcl.fr/lignes/bus-237",
+      "category": "Bus",
+      "name": "237",
+      "deprecated": false
+    },
+    {
+      "code": "238",
+      "url": "https://www.tcl.fr/lignes/bus-238",
+      "category": "Bus",
+      "name": "238",
+      "deprecated": false
+    },
+    {
+      "code": "239",
+      "url": "https://www.tcl.fr/lignes/bus-239",
+      "category": "Bus",
+      "name": "239",
+      "deprecated": false
+    },
+    {
+      "code": "240",
+      "url": "https://www.tcl.fr/lignes/bus-240",
+      "category": "Bus",
+      "name": "240",
+      "deprecated": false
+    },
+    {
+      "code": "241",
+      "url": "https://www.tcl.fr/lignes/bus-241",
+      "category": "Bus",
+      "name": "241",
+      "deprecated": false
+    },
+    {
+      "code": "243",
+      "url": "https://www.tcl.fr/lignes/bus-243",
+      "category": "Bus",
+      "name": "243",
+      "deprecated": false
+    },
+    {
+      "code": "245",
+      "url": "https://www.tcl.fr/lignes/bus-245",
+      "category": "Bus",
+      "name": "245",
+      "deprecated": false
+    },
+    {
+      "code": "247",
+      "url": "https://www.tcl.fr/lignes/bus-247",
+      "category": "Bus",
+      "name": "247",
+      "deprecated": false
+    },
+    {
+      "code": "248",
+      "url": "https://www.tcl.fr/lignes/bus-248",
+      "category": "Bus",
+      "name": "248",
+      "deprecated": false
+    },
+    {
+      "code": "265",
+      "url": "https://www.tcl.fr/lignes/bus-265",
+      "category": "Bus",
+      "name": "265",
+      "deprecated": false
+    },
+    {
+      "code": "285",
+      "url": "https://www.tcl.fr/lignes/bus-285",
+      "category": "Bus",
+      "name": "285",
+      "deprecated": false
+    },
+    {
+      "code": "BRMB",
+      "url": "https://www.tcl.fr/lignes/relais-metro-brmb",
+      "category": "Relais Métro",
+      "name": "BRMB",
+      "deprecated": false
+    },
+    {
+      "code": "BRMC",
+      "url": "https://www.tcl.fr/lignes/relais-metro-brmc",
+      "category": "Relais Métro",
+      "name": "BRMC",
+      "deprecated": false
+    },
+    {
+      "code": "BRMD",
+      "url": "https://www.tcl.fr/lignes/relais-metro-brmd",
+      "category": "Relais Métro",
+      "name": "BRMD",
+      "deprecated": false
+    },
+    {
+      "code": "BRF1",
+      "url": "https://www.tcl.fr/lignes/relais-funiculaire-brf1",
+      "category": "Relais Funiculaire",
+      "name": "BRF1",
+      "deprecated": false
+    },
+    {
+      "code": "BRF2",
+      "url": "https://www.tcl.fr/lignes/relais-funiculaire-brf2",
+      "category": "Relais Funiculaire",
+      "name": "BRF2",
+      "deprecated": false
+    },
+    {
+      "code": "BRT1",
+      "url": "https://www.tcl.fr/lignes/relais-tramway-brt1",
+      "category": "Relais Tramway",
+      "name": "BRT1",
+      "deprecated": false
+    },
+    {
+      "code": "BRT3",
+      "url": "https://www.tcl.fr/lignes/relais-tramway-brt3",
+      "category": "Relais Tramway",
+      "name": "BRT3",
+      "deprecated": false
+    },
+    {
+      "code": "BRRX",
+      "url": "https://www.tcl.fr/lignes/relais-tramway-brrx",
+      "category": "Relais Tramway",
+      "name": "BRRX",
+      "deprecated": false
+    },
+    {
+      "code": "BR60",
+      "url": "https://www.tcl.fr/lignes/relais-bus-br60",
+      "category": "Relais Bus",
+      "name": "BR60",
+      "deprecated": false
+    },
+    {
+      "code": "N186",
+      "url": "https://www.tcl.fr/lignes/navette-n186",
+      "category": "Navette",
+      "name": "N186",
+      "deprecated": false
+    },
+    {
+      "code": "A32",
+      "url": "https://www.tcl.fr/lignes/bus-a32",
+      "category": "Bus",
+      "name": "A32",
+      "deprecated": false
+    },
+    {
+      "code": "A71",
+      "url": "https://www.tcl.fr/lignes/bus-a71",
+      "category": "Bus",
+      "name": "A71",
+      "deprecated": false
+    },
+    {
+      "code": "T36",
+      "url": "https://www.tcl.fr/lignes/bus-t36",
+      "category": "Bus",
+      "name": "T36",
+      "deprecated": false
+    },
+    {
+      "code": "JD300",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd300",
+      "category": "Junior Direct",
+      "name": "JD300",
+      "deprecated": false
+    },
+    {
+      "code": "JD301",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd301",
+      "category": "Junior Direct",
+      "name": "JD301",
+      "deprecated": false
+    },
+    {
+      "code": "JD302",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd302",
+      "category": "Junior Direct",
+      "name": "JD302",
+      "deprecated": false
+    },
+    {
+      "code": "JD304",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd304",
+      "category": "Junior Direct",
+      "name": "JD304",
+      "deprecated": false
+    },
+    {
+      "code": "JD305",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd305",
+      "category": "Junior Direct",
+      "name": "JD305",
+      "deprecated": false
+    },
+    {
+      "code": "JD306",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd306",
+      "category": "Junior Direct",
+      "name": "JD306",
+      "deprecated": false
+    },
+    {
+      "code": "JD308",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd308",
+      "category": "Junior Direct",
+      "name": "JD308",
+      "deprecated": false
+    },
+    {
+      "code": "JD311",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd311",
+      "category": "Junior Direct",
+      "name": "JD311",
+      "deprecated": false
+    },
+    {
+      "code": "JD312",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd312",
+      "category": "Junior Direct",
+      "name": "JD312",
+      "deprecated": false
+    },
+    {
+      "code": "JD313",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd313",
+      "category": "Junior Direct",
+      "name": "JD313",
+      "deprecated": false
+    },
+    {
+      "code": "JD314",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd314",
+      "category": "Junior Direct",
+      "name": "JD314",
+      "deprecated": false
+    },
+    {
+      "code": "JD315",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd315",
+      "category": "Junior Direct",
+      "name": "JD315",
+      "deprecated": false
+    },
+    {
+      "code": "JD316",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd316",
+      "category": "Junior Direct",
+      "name": "JD316",
+      "deprecated": false
+    },
+    {
+      "code": "JD317",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd317",
+      "category": "Junior Direct",
+      "name": "JD317",
+      "deprecated": false
+    },
+    {
+      "code": "JD320",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd320",
+      "category": "Junior Direct",
+      "name": "JD320",
+      "deprecated": false
+    },
+    {
+      "code": "JD321",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd321",
+      "category": "Junior Direct",
+      "name": "JD321",
+      "deprecated": false
+    },
+    {
+      "code": "JD322",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd322",
+      "category": "Junior Direct",
+      "name": "JD322",
+      "deprecated": false
+    },
+    {
+      "code": "JD323",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd323",
+      "category": "Junior Direct",
+      "name": "JD323",
+      "deprecated": false
+    },
+    {
+      "code": "JD324",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd324",
+      "category": "Junior Direct",
+      "name": "JD324",
+      "deprecated": false
+    },
+    {
+      "code": "JD325",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd325",
+      "category": "Junior Direct",
+      "name": "JD325",
+      "deprecated": false
+    },
+    {
+      "code": "JD326",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd326",
+      "category": "Junior Direct",
+      "name": "JD326",
+      "deprecated": false
+    },
+    {
+      "code": "JD327",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd327",
+      "category": "Junior Direct",
+      "name": "JD327",
+      "deprecated": false
+    },
+    {
+      "code": "JD328",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd328",
+      "category": "Junior Direct",
+      "name": "JD328",
+      "deprecated": false
+    },
+    {
+      "code": "JD329",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd329",
+      "category": "Junior Direct",
+      "name": "JD329",
+      "deprecated": false
+    },
+    {
+      "code": "JD330",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd330",
+      "category": "Junior Direct",
+      "name": "JD330",
+      "deprecated": false
+    },
+    {
+      "code": "JD331",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd331",
+      "category": "Junior Direct",
+      "name": "JD331",
+      "deprecated": false
+    },
+    {
+      "code": "JD332",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd332",
+      "category": "Junior Direct",
+      "name": "JD332",
+      "deprecated": false
+    },
+    {
+      "code": "JD333",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd333",
+      "category": "Junior Direct",
+      "name": "JD333",
+      "deprecated": false
+    },
+    {
+      "code": "JD334",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd334",
+      "category": "Junior Direct",
+      "name": "JD334",
+      "deprecated": false
+    },
+    {
+      "code": "JD336",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd336",
+      "category": "Junior Direct",
+      "name": "JD336",
+      "deprecated": false
+    },
+    {
+      "code": "JD337",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd337",
+      "category": "Junior Direct",
+      "name": "JD337",
+      "deprecated": false
+    },
+    {
+      "code": "JD338",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd338",
+      "category": "Junior Direct",
+      "name": "JD338",
+      "deprecated": false
+    },
+    {
+      "code": "JD342",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd342",
+      "category": "Junior Direct",
+      "name": "JD342",
+      "deprecated": false
+    },
+    {
+      "code": "JD343",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd343",
+      "category": "Junior Direct",
+      "name": "JD343",
+      "deprecated": false
+    },
+    {
+      "code": "JD344",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd344",
+      "category": "Junior Direct",
+      "name": "JD344",
+      "deprecated": false
+    },
+    {
+      "code": "JD345",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd345",
+      "category": "Junior Direct",
+      "name": "JD345",
+      "deprecated": false
+    },
+    {
+      "code": "JD346",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd346",
+      "category": "Junior Direct",
+      "name": "JD346",
+      "deprecated": false
+    },
+    {
+      "code": "JD347",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd347",
+      "category": "Junior Direct",
+      "name": "JD347",
+      "deprecated": false
+    },
+    {
+      "code": "JD348",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd348",
+      "category": "Junior Direct",
+      "name": "JD348",
+      "deprecated": false
+    },
+    {
+      "code": "JD349",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd349",
+      "category": "Junior Direct",
+      "name": "JD349",
+      "deprecated": false
+    },
+    {
+      "code": "JD350",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd350",
+      "category": "Junior Direct",
+      "name": "JD350",
+      "deprecated": false
+    },
+    {
+      "code": "JD351",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd351",
+      "category": "Junior Direct",
+      "name": "JD351",
+      "deprecated": false
+    },
+    {
+      "code": "JD352",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd352",
+      "category": "Junior Direct",
+      "name": "JD352",
+      "deprecated": false
+    },
+    {
+      "code": "JD353",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd353",
+      "category": "Junior Direct",
+      "name": "JD353",
+      "deprecated": false
+    },
+    {
+      "code": "JD354",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd354",
+      "category": "Junior Direct",
+      "name": "JD354",
+      "deprecated": false
+    },
+    {
+      "code": "JD358",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd358",
+      "category": "Junior Direct",
+      "name": "JD358",
+      "deprecated": false
+    },
+    {
+      "code": "JD359",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd359",
+      "category": "Junior Direct",
+      "name": "JD359",
+      "deprecated": false
+    },
+    {
+      "code": "JD360",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd360",
+      "category": "Junior Direct",
+      "name": "JD360",
+      "deprecated": false
+    },
+    {
+      "code": "JD361",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd361",
+      "category": "Junior Direct",
+      "name": "JD361",
+      "deprecated": false
+    },
+    {
+      "code": "JD362",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd362",
+      "category": "Junior Direct",
+      "name": "JD362",
+      "deprecated": false
+    },
+    {
+      "code": "JD363",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd363",
+      "category": "Junior Direct",
+      "name": "JD363",
+      "deprecated": false
+    },
+    {
+      "code": "JD365",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd365",
+      "category": "Junior Direct",
+      "name": "JD365",
+      "deprecated": false
+    },
+    {
+      "code": "JD366",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd366",
+      "category": "Junior Direct",
+      "name": "JD366",
+      "deprecated": false
+    },
+    {
+      "code": "JD367",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd367",
+      "category": "Junior Direct",
+      "name": "JD367",
+      "deprecated": false
+    },
+    {
+      "code": "JD368",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd368",
+      "category": "Junior Direct",
+      "name": "JD368",
+      "deprecated": false
+    },
+    {
+      "code": "JD369",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd369",
+      "category": "Junior Direct",
+      "name": "JD369",
+      "deprecated": false
+    },
+    {
+      "code": "JD371",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd371",
+      "category": "Junior Direct",
+      "name": "JD371",
+      "deprecated": false
+    },
+    {
+      "code": "JD372",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd372",
+      "category": "Junior Direct",
+      "name": "JD372",
+      "deprecated": false
+    },
+    {
+      "code": "JD373",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd373",
+      "category": "Junior Direct",
+      "name": "JD373",
+      "deprecated": false
+    },
+    {
+      "code": "JD374",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd374",
+      "category": "Junior Direct",
+      "name": "JD374",
+      "deprecated": false
+    },
+    {
+      "code": "JD375",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd375",
+      "category": "Junior Direct",
+      "name": "JD375",
+      "deprecated": false
+    },
+    {
+      "code": "JD376",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd376",
+      "category": "Junior Direct",
+      "name": "JD376",
+      "deprecated": false
+    },
+    {
+      "code": "JD377",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd377",
+      "category": "Junior Direct",
+      "name": "JD377",
+      "deprecated": false
+    },
+    {
+      "code": "JD378",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd378",
+      "category": "Junior Direct",
+      "name": "JD378",
+      "deprecated": false
+    },
+    {
+      "code": "JD379",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd379",
+      "category": "Junior Direct",
+      "name": "JD379",
+      "deprecated": false
+    },
+    {
+      "code": "JD381",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd381",
+      "category": "Junior Direct",
+      "name": "JD381",
+      "deprecated": false
+    },
+    {
+      "code": "JD382",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd382",
+      "category": "Junior Direct",
+      "name": "JD382",
+      "deprecated": false
+    },
+    {
+      "code": "JD383",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd383",
+      "category": "Junior Direct",
+      "name": "JD383",
+      "deprecated": false
+    },
+    {
+      "code": "JD385",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd385",
+      "category": "Junior Direct",
+      "name": "JD385",
+      "deprecated": false
+    },
+    {
+      "code": "JD386",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd386",
+      "category": "Junior Direct",
+      "name": "JD386",
+      "deprecated": false
+    },
+    {
+      "code": "JD387",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd387",
+      "category": "Junior Direct",
+      "name": "JD387",
+      "deprecated": false
+    },
+    {
+      "code": "JD388",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd388",
+      "category": "Junior Direct",
+      "name": "JD388",
+      "deprecated": false
+    },
+    {
+      "code": "JD389",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd389",
+      "category": "Junior Direct",
+      "name": "JD389",
+      "deprecated": false
+    },
+    {
+      "code": "JD391",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd391",
+      "category": "Junior Direct",
+      "name": "JD391",
+      "deprecated": false
+    },
+    {
+      "code": "JD392",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd392",
+      "category": "Junior Direct",
+      "name": "JD392",
+      "deprecated": false
+    },
+    {
+      "code": "JD393",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd393",
+      "category": "Junior Direct",
+      "name": "JD393",
+      "deprecated": false
+    },
+    {
+      "code": "JD394",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd394",
+      "category": "Junior Direct",
+      "name": "JD394",
+      "deprecated": false
+    },
+    {
+      "code": "JD395",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd395",
+      "category": "Junior Direct",
+      "name": "JD395",
+      "deprecated": false
+    },
+    {
+      "code": "JD397",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd397",
+      "category": "Junior Direct",
+      "name": "JD397",
+      "deprecated": false
+    },
+    {
+      "code": "JD398",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd398",
+      "category": "Junior Direct",
+      "name": "JD398",
+      "deprecated": false
+    },
+    {
+      "code": "JD399",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd399",
+      "category": "Junior Direct",
+      "name": "JD399",
+      "deprecated": false
+    },
+    {
+      "code": "JD400",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd400",
+      "category": "Junior Direct",
+      "name": "JD400",
+      "deprecated": false
+    },
+    {
+      "code": "JD402",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd402",
+      "category": "Junior Direct",
+      "name": "JD402",
+      "deprecated": false
+    },
+    {
+      "code": "JD403",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd403",
+      "category": "Junior Direct",
+      "name": "JD403",
+      "deprecated": false
+    },
+    {
+      "code": "JD404",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd404",
+      "category": "Junior Direct",
+      "name": "JD404",
+      "deprecated": false
+    },
+    {
+      "code": "JD405",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd405",
+      "category": "Junior Direct",
+      "name": "JD405",
+      "deprecated": false
+    },
+    {
+      "code": "JD406",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd406",
+      "category": "Junior Direct",
+      "name": "JD406",
+      "deprecated": false
+    },
+    {
+      "code": "JD407",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd407",
+      "category": "Junior Direct",
+      "name": "JD407",
+      "deprecated": false
+    },
+    {
+      "code": "JD408",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd408",
+      "category": "Junior Direct",
+      "name": "JD408",
+      "deprecated": false
+    },
+    {
+      "code": "JD409",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd409",
+      "category": "Junior Direct",
+      "name": "JD409",
+      "deprecated": false
+    },
+    {
+      "code": "JD410",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd410",
+      "category": "Junior Direct",
+      "name": "JD410",
+      "deprecated": false
+    },
+    {
+      "code": "JD411",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd411",
+      "category": "Junior Direct",
+      "name": "JD411",
+      "deprecated": false
+    },
+    {
+      "code": "JD412",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd412",
+      "category": "Junior Direct",
+      "name": "JD412",
+      "deprecated": false
+    },
+    {
+      "code": "JD413",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd413",
+      "category": "Junior Direct",
+      "name": "JD413",
+      "deprecated": false
+    },
+    {
+      "code": "JD414",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd414",
+      "category": "Junior Direct",
+      "name": "JD414",
+      "deprecated": false
+    },
+    {
+      "code": "JD415",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd415",
+      "category": "Junior Direct",
+      "name": "JD415",
+      "deprecated": false
+    },
+    {
+      "code": "JD416",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd416",
+      "category": "Junior Direct",
+      "name": "JD416",
+      "deprecated": false
+    },
+    {
+      "code": "JD417",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd417",
+      "category": "Junior Direct",
+      "name": "JD417",
+      "deprecated": false
+    },
+    {
+      "code": "JD418",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd418",
+      "category": "Junior Direct",
+      "name": "JD418",
+      "deprecated": false
+    },
+    {
+      "code": "JD419",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd419",
+      "category": "Junior Direct",
+      "name": "JD419",
+      "deprecated": false
+    },
+    {
+      "code": "JD420",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd420",
+      "category": "Junior Direct",
+      "name": "JD420",
+      "deprecated": false
+    },
+    {
+      "code": "JD421",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd421",
+      "category": "Junior Direct",
+      "name": "JD421",
+      "deprecated": false
+    },
+    {
+      "code": "JD422",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd422",
+      "category": "Junior Direct",
+      "name": "JD422",
+      "deprecated": false
+    },
+    {
+      "code": "JD423",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd423",
+      "category": "Junior Direct",
+      "name": "JD423",
+      "deprecated": false
+    },
+    {
+      "code": "JD424",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd424",
+      "category": "Junior Direct",
+      "name": "JD424",
+      "deprecated": false
+    },
+    {
+      "code": "JD425",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd425",
+      "category": "Junior Direct",
+      "name": "JD425",
+      "deprecated": false
+    },
+    {
+      "code": "JD426",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd426",
+      "category": "Junior Direct",
+      "name": "JD426",
+      "deprecated": false
+    },
+    {
+      "code": "JD427",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd427",
+      "category": "Junior Direct",
+      "name": "JD427",
+      "deprecated": false
+    },
+    {
+      "code": "JD428",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd428",
+      "category": "Junior Direct",
+      "name": "JD428",
+      "deprecated": false
+    },
+    {
+      "code": "JD429",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd429",
+      "category": "Junior Direct",
+      "name": "JD429",
+      "deprecated": false
+    },
+    {
+      "code": "JD430",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd430",
+      "category": "Junior Direct",
+      "name": "JD430",
+      "deprecated": false
+    },
+    {
+      "code": "JD434",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd434",
+      "category": "Junior Direct",
+      "name": "JD434",
+      "deprecated": false
+    },
+    {
+      "code": "JD435",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd435",
+      "category": "Junior Direct",
+      "name": "JD435",
+      "deprecated": false
+    },
+    {
+      "code": "JD436",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd436",
+      "category": "Junior Direct",
+      "name": "JD436",
+      "deprecated": false
+    },
+    {
+      "code": "JD437",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd437",
+      "category": "Junior Direct",
+      "name": "JD437",
+      "deprecated": false
+    },
+    {
+      "code": "JD438",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd438",
+      "category": "Junior Direct",
+      "name": "JD438",
+      "deprecated": false
+    },
+    {
+      "code": "JD439",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd439",
+      "category": "Junior Direct",
+      "name": "JD439",
+      "deprecated": false
+    },
+    {
+      "code": "JD441",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd441",
+      "category": "Junior Direct",
+      "name": "JD441",
+      "deprecated": false
+    },
+    {
+      "code": "JD442",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd442",
+      "category": "Junior Direct",
+      "name": "JD442",
+      "deprecated": false
+    },
+    {
+      "code": "JD443",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd443",
+      "category": "Junior Direct",
+      "name": "JD443",
+      "deprecated": false
+    },
+    {
+      "code": "JD444",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd444",
+      "category": "Junior Direct",
+      "name": "JD444",
+      "deprecated": false
+    },
+    {
+      "code": "JD445",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd445",
+      "category": "Junior Direct",
+      "name": "JD445",
+      "deprecated": false
+    },
+    {
+      "code": "JD446",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd446",
+      "category": "Junior Direct",
+      "name": "JD446",
+      "deprecated": false
+    },
+    {
+      "code": "JD447",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd447",
+      "category": "Junior Direct",
+      "name": "JD447",
+      "deprecated": false
+    },
+    {
+      "code": "JD448",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd448",
+      "category": "Junior Direct",
+      "name": "JD448",
+      "deprecated": false
+    },
+    {
+      "code": "JD449",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd449",
+      "category": "Junior Direct",
+      "name": "JD449",
+      "deprecated": false
+    },
+    {
+      "code": "JD450",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd450",
+      "category": "Junior Direct",
+      "name": "JD450",
+      "deprecated": false
+    },
+    {
+      "code": "JD451",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd451",
+      "category": "Junior Direct",
+      "name": "JD451",
+      "deprecated": false
+    },
+    {
+      "code": "JD452",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd452",
+      "category": "Junior Direct",
+      "name": "JD452",
+      "deprecated": false
+    },
+    {
+      "code": "JD453",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd453",
+      "category": "Junior Direct",
+      "name": "JD453",
+      "deprecated": false
+    },
+    {
+      "code": "JD454",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd454",
+      "category": "Junior Direct",
+      "name": "JD454",
+      "deprecated": false
+    },
+    {
+      "code": "JD455",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd455",
+      "category": "Junior Direct",
+      "name": "JD455",
+      "deprecated": false
+    },
+    {
+      "code": "JD456",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd456",
+      "category": "Junior Direct",
+      "name": "JD456",
+      "deprecated": false
+    },
+    {
+      "code": "JD457",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd457",
+      "category": "Junior Direct",
+      "name": "JD457",
+      "deprecated": false
+    },
+    {
+      "code": "JD458",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd458",
+      "category": "Junior Direct",
+      "name": "JD458",
+      "deprecated": false
+    },
+    {
+      "code": "JD459",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd459",
+      "category": "Junior Direct",
+      "name": "JD459",
+      "deprecated": false
+    },
+    {
+      "code": "JD460",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd460",
+      "category": "Junior Direct",
+      "name": "JD460",
+      "deprecated": false
+    },
+    {
+      "code": "JD461",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd461",
+      "category": "Junior Direct",
+      "name": "JD461",
+      "deprecated": false
+    },
+    {
+      "code": "JD462",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd462",
+      "category": "Junior Direct",
+      "name": "JD462",
+      "deprecated": false
+    },
+    {
+      "code": "JD464",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd464",
+      "category": "Junior Direct",
+      "name": "JD464",
+      "deprecated": false
+    },
+    {
+      "code": "JD465",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd465",
+      "category": "Junior Direct",
+      "name": "JD465",
+      "deprecated": false
+    },
+    {
+      "code": "JD466",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd466",
+      "category": "Junior Direct",
+      "name": "JD466",
+      "deprecated": false
+    },
+    {
+      "code": "JD467",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd467",
+      "category": "Junior Direct",
+      "name": "JD467",
+      "deprecated": false
+    },
+    {
+      "code": "JD469",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd469",
+      "category": "Junior Direct",
+      "name": "JD469",
+      "deprecated": false
+    },
+    {
+      "code": "JD470",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd470",
+      "category": "Junior Direct",
+      "name": "JD470",
+      "deprecated": false
+    },
+    {
+      "code": "JD471",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd471",
+      "category": "Junior Direct",
+      "name": "JD471",
+      "deprecated": false
+    },
+    {
+      "code": "JD473",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd473",
+      "category": "Junior Direct",
+      "name": "JD473",
+      "deprecated": false
+    },
+    {
+      "code": "JD474",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd474",
+      "category": "Junior Direct",
+      "name": "JD474",
+      "deprecated": false
+    },
+    {
+      "code": "JD476",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd476",
+      "category": "Junior Direct",
+      "name": "JD476",
+      "deprecated": false
+    },
+    {
+      "code": "JD477",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd477",
+      "category": "Junior Direct",
+      "name": "JD477",
+      "deprecated": false
+    },
+    {
+      "code": "JD478",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd478",
+      "category": "Junior Direct",
+      "name": "JD478",
+      "deprecated": false
+    },
+    {
+      "code": "JD479",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd479",
+      "category": "Junior Direct",
+      "name": "JD479",
+      "deprecated": false
+    },
+    {
+      "code": "JD480",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd480",
+      "category": "Junior Direct",
+      "name": "JD480",
+      "deprecated": false
+    },
+    {
+      "code": "JD481",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd481",
+      "category": "Junior Direct",
+      "name": "JD481",
+      "deprecated": false
+    },
+    {
+      "code": "JD482",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd482",
+      "category": "Junior Direct",
+      "name": "JD482",
+      "deprecated": false
+    },
+    {
+      "code": "JD483",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd483",
+      "category": "Junior Direct",
+      "name": "JD483",
+      "deprecated": false
+    },
+    {
+      "code": "JD489",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd489",
+      "category": "Junior Direct",
+      "name": "JD489",
+      "deprecated": false
+    },
+    {
+      "code": "JD490",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd490",
+      "category": "Junior Direct",
+      "name": "JD490",
+      "deprecated": false
+    },
+    {
+      "code": "JD491",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd491",
+      "category": "Junior Direct",
+      "name": "JD491",
+      "deprecated": false
+    },
+    {
+      "code": "JD492",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd492",
+      "category": "Junior Direct",
+      "name": "JD492",
+      "deprecated": false
+    },
+    {
+      "code": "JD493",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd493",
+      "category": "Junior Direct",
+      "name": "JD493",
+      "deprecated": false
+    },
+    {
+      "code": "JD494",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd494",
+      "category": "Junior Direct",
+      "name": "JD494",
+      "deprecated": false
+    },
+    {
+      "code": "JD495",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd495",
+      "category": "Junior Direct",
+      "name": "JD495",
+      "deprecated": false
+    },
+    {
+      "code": "JD496",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd496",
+      "category": "Junior Direct",
+      "name": "JD496",
+      "deprecated": false
+    },
+    {
+      "code": "JD497",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd497",
+      "category": "Junior Direct",
+      "name": "JD497",
+      "deprecated": false
+    },
+    {
+      "code": "JD498",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd498",
+      "category": "Junior Direct",
+      "name": "JD498",
+      "deprecated": false
+    },
+    {
+      "code": "JD499",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd499",
+      "category": "Junior Direct",
+      "name": "JD499",
+      "deprecated": false
+    },
+    {
+      "code": "JD500",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd500",
+      "category": "Junior Direct",
+      "name": "JD500",
+      "deprecated": false
+    },
+    {
+      "code": "JD501",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd501",
+      "category": "Junior Direct",
+      "name": "JD501",
+      "deprecated": false
+    },
+    {
+      "code": "JD502",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd502",
+      "category": "Junior Direct",
+      "name": "JD502",
+      "deprecated": false
+    },
+    {
+      "code": "JD503",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd503",
+      "category": "Junior Direct",
+      "name": "JD503",
+      "deprecated": false
+    },
+    {
+      "code": "JD504",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd504",
+      "category": "Junior Direct",
+      "name": "JD504",
+      "deprecated": false
+    },
+    {
+      "code": "JD505",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd505",
+      "category": "Junior Direct",
+      "name": "JD505",
+      "deprecated": false
+    },
+    {
+      "code": "JD506",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd506",
+      "category": "Junior Direct",
+      "name": "JD506",
+      "deprecated": false
+    },
+    {
+      "code": "JD507",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd507",
+      "category": "Junior Direct",
+      "name": "JD507",
+      "deprecated": false
+    },
+    {
+      "code": "JD508",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd508",
+      "category": "Junior Direct",
+      "name": "JD508",
+      "deprecated": false
+    },
+    {
+      "code": "JD509",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd509",
+      "category": "Junior Direct",
+      "name": "JD509",
+      "deprecated": false
+    },
+    {
+      "code": "JD510",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd510",
+      "category": "Junior Direct",
+      "name": "JD510",
+      "deprecated": false
+    },
+    {
+      "code": "JD511",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd511",
+      "category": "Junior Direct",
+      "name": "JD511",
+      "deprecated": false
+    },
+    {
+      "code": "JD512",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd512",
+      "category": "Junior Direct",
+      "name": "JD512",
+      "deprecated": false
+    },
+    {
+      "code": "JD513",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd513",
+      "category": "Junior Direct",
+      "name": "JD513",
+      "deprecated": false
+    },
+    {
+      "code": "JD514",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd514",
+      "category": "Junior Direct",
+      "name": "JD514",
+      "deprecated": false
+    },
+    {
+      "code": "JD515",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd515",
+      "category": "Junior Direct",
+      "name": "JD515",
+      "deprecated": false
+    },
+    {
+      "code": "JD517",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd517",
+      "category": "Junior Direct",
+      "name": "JD517",
+      "deprecated": false
+    },
+    {
+      "code": "JD518",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd518",
+      "category": "Junior Direct",
+      "name": "JD518",
+      "deprecated": false
+    },
+    {
+      "code": "JD519",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd519",
+      "category": "Junior Direct",
+      "name": "JD519",
+      "deprecated": false
+    },
+    {
+      "code": "JD520",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd520",
+      "category": "Junior Direct",
+      "name": "JD520",
+      "deprecated": false
+    },
+    {
+      "code": "JD522",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd522",
+      "category": "Junior Direct",
+      "name": "JD522",
+      "deprecated": false
+    },
+    {
+      "code": "JD523",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd523",
+      "category": "Junior Direct",
+      "name": "JD523",
+      "deprecated": false
+    },
+    {
+      "code": "JD524",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd524",
+      "category": "Junior Direct",
+      "name": "JD524",
+      "deprecated": false
+    },
+    {
+      "code": "JD525",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd525",
+      "category": "Junior Direct",
+      "name": "JD525",
+      "deprecated": false
+    },
+    {
+      "code": "JD526",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd526",
+      "category": "Junior Direct",
+      "name": "JD526",
+      "deprecated": false
+    },
+    {
+      "code": "JD527",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd527",
+      "category": "Junior Direct",
+      "name": "JD527",
+      "deprecated": false
+    },
+    {
+      "code": "JD528",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd528",
+      "category": "Junior Direct",
+      "name": "JD528",
+      "deprecated": false
+    },
+    {
+      "code": "JD529",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd529",
+      "category": "Junior Direct",
+      "name": "JD529",
+      "deprecated": false
+    },
+    {
+      "code": "JD530",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd530",
+      "category": "Junior Direct",
+      "name": "JD530",
+      "deprecated": false
+    },
+    {
+      "code": "JD531",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd531",
+      "category": "Junior Direct",
+      "name": "JD531",
+      "deprecated": false
+    },
+    {
+      "code": "JD532",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd532",
+      "category": "Junior Direct",
+      "name": "JD532",
+      "deprecated": false
+    },
+    {
+      "code": "JD533",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd533",
+      "category": "Junior Direct",
+      "name": "JD533",
+      "deprecated": false
+    },
+    {
+      "code": "JD534",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd534",
+      "category": "Junior Direct",
+      "name": "JD534",
+      "deprecated": false
+    },
+    {
+      "code": "JD537",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd537",
+      "category": "Junior Direct",
+      "name": "JD537",
+      "deprecated": false
+    },
+    {
+      "code": "JD538",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd538",
+      "category": "Junior Direct",
+      "name": "JD538",
+      "deprecated": false
+    },
+    {
+      "code": "JD539",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd539",
+      "category": "Junior Direct",
+      "name": "JD539",
+      "deprecated": false
+    },
+    {
+      "code": "JD540",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd540",
+      "category": "Junior Direct",
+      "name": "JD540",
+      "deprecated": false
+    },
+    {
+      "code": "JD541",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd541",
+      "category": "Junior Direct",
+      "name": "JD541",
+      "deprecated": false
+    },
+    {
+      "code": "JD542",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd542",
+      "category": "Junior Direct",
+      "name": "JD542",
+      "deprecated": false
+    },
+    {
+      "code": "JD543",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd543",
+      "category": "Junior Direct",
+      "name": "JD543",
+      "deprecated": false
+    },
+    {
+      "code": "JD544",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd544",
+      "category": "Junior Direct",
+      "name": "JD544",
+      "deprecated": false
+    },
+    {
+      "code": "JD545",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd545",
+      "category": "Junior Direct",
+      "name": "JD545",
+      "deprecated": false
+    },
+    {
+      "code": "JD546",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd546",
+      "category": "Junior Direct",
+      "name": "JD546",
+      "deprecated": false
+    },
+    {
+      "code": "JD547",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd547",
+      "category": "Junior Direct",
+      "name": "JD547",
+      "deprecated": false
+    },
+    {
+      "code": "JD548",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd548",
+      "category": "Junior Direct",
+      "name": "JD548",
+      "deprecated": false
+    },
+    {
+      "code": "JD549",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd549",
+      "category": "Junior Direct",
+      "name": "JD549",
+      "deprecated": false
+    },
+    {
+      "code": "JD550",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd550",
+      "category": "Junior Direct",
+      "name": "JD550",
+      "deprecated": false
+    },
+    {
+      "code": "JD551",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd551",
+      "category": "Junior Direct",
+      "name": "JD551",
+      "deprecated": false
+    },
+    {
+      "code": "JD552",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd552",
+      "category": "Junior Direct",
+      "name": "JD552",
+      "deprecated": false
+    },
+    {
+      "code": "JD554",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd554",
+      "category": "Junior Direct",
+      "name": "JD554",
+      "deprecated": false
+    },
+    {
+      "code": "JD555",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd555",
+      "category": "Junior Direct",
+      "name": "JD555",
+      "deprecated": false
+    },
+    {
+      "code": "JD556",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd556",
+      "category": "Junior Direct",
+      "name": "JD556",
+      "deprecated": false
+    },
+    {
+      "code": "JD557",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd557",
+      "category": "Junior Direct",
+      "name": "JD557",
+      "deprecated": false
+    },
+    {
+      "code": "JD558",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd558",
+      "category": "Junior Direct",
+      "name": "JD558",
+      "deprecated": false
+    },
+    {
+      "code": "JD559",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd559",
+      "category": "Junior Direct",
+      "name": "JD559",
+      "deprecated": false
+    },
+    {
+      "code": "JD560",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd560",
+      "category": "Junior Direct",
+      "name": "JD560",
+      "deprecated": false
+    },
+    {
+      "code": "JD561",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd561",
+      "category": "Junior Direct",
+      "name": "JD561",
+      "deprecated": false
+    },
+    {
+      "code": "JD562",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd562",
+      "category": "Junior Direct",
+      "name": "JD562",
+      "deprecated": false
+    },
+    {
+      "code": "JD563",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd563",
+      "category": "Junior Direct",
+      "name": "JD563",
+      "deprecated": false
+    },
+    {
+      "code": "JD564",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd564",
+      "category": "Junior Direct",
+      "name": "JD564",
+      "deprecated": false
+    },
+    {
+      "code": "JD565",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd565",
+      "category": "Junior Direct",
+      "name": "JD565",
+      "deprecated": false
+    },
+    {
+      "code": "JD566",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd566",
+      "category": "Junior Direct",
+      "name": "JD566",
+      "deprecated": false
+    },
+    {
+      "code": "JD567",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd567",
+      "category": "Junior Direct",
+      "name": "JD567",
+      "deprecated": false
+    },
+    {
+      "code": "JD568",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd568",
+      "category": "Junior Direct",
+      "name": "JD568",
+      "deprecated": false
+    },
+    {
+      "code": "JD569",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd569",
+      "category": "Junior Direct",
+      "name": "JD569",
+      "deprecated": false
+    },
+    {
+      "code": "JD573",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd573",
+      "category": "Junior Direct",
+      "name": "JD573",
+      "deprecated": false
+    },
+    {
+      "code": "JD574",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd574",
+      "category": "Junior Direct",
+      "name": "JD574",
+      "deprecated": false
+    },
+    {
+      "code": "JD575",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd575",
+      "category": "Junior Direct",
+      "name": "JD575",
+      "deprecated": false
+    },
+    {
+      "code": "JD576",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd576",
+      "category": "Junior Direct",
+      "name": "JD576",
+      "deprecated": false
+    },
+    {
+      "code": "JD577",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd577",
+      "category": "Junior Direct",
+      "name": "JD577",
+      "deprecated": false
+    },
+    {
+      "code": "JD578",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd578",
+      "category": "Junior Direct",
+      "name": "JD578",
+      "deprecated": false
+    },
+    {
+      "code": "JD579",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd579",
+      "category": "Junior Direct",
+      "name": "JD579",
+      "deprecated": false
+    },
+    {
+      "code": "JD580",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd580",
+      "category": "Junior Direct",
+      "name": "JD580",
+      "deprecated": false
+    },
+    {
+      "code": "JD581",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd581",
+      "category": "Junior Direct",
+      "name": "JD581",
+      "deprecated": false
+    },
+    {
+      "code": "JD582",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd582",
+      "category": "Junior Direct",
+      "name": "JD582",
+      "deprecated": false
+    },
+    {
+      "code": "JD583",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd583",
+      "category": "Junior Direct",
+      "name": "JD583",
+      "deprecated": false
+    },
+    {
+      "code": "JD586",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd586",
+      "category": "Junior Direct",
+      "name": "JD586",
+      "deprecated": false
+    },
+    {
+      "code": "JD587",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd587",
+      "category": "Junior Direct",
+      "name": "JD587",
+      "deprecated": false
+    },
+    {
+      "code": "JD588",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd588",
+      "category": "Junior Direct",
+      "name": "JD588",
+      "deprecated": false
+    },
+    {
+      "code": "JD589",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd589",
+      "category": "Junior Direct",
+      "name": "JD589",
+      "deprecated": false
+    },
+    {
+      "code": "JD590",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd590",
+      "category": "Junior Direct",
+      "name": "JD590",
+      "deprecated": false
+    },
+    {
+      "code": "JD591",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd591",
+      "category": "Junior Direct",
+      "name": "JD591",
+      "deprecated": false
+    },
+    {
+      "code": "JD592",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd592",
+      "category": "Junior Direct",
+      "name": "JD592",
+      "deprecated": false
+    },
+    {
+      "code": "JD593",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd593",
+      "category": "Junior Direct",
+      "name": "JD593",
+      "deprecated": false
+    },
+    {
+      "code": "JD594",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd594",
+      "category": "Junior Direct",
+      "name": "JD594",
+      "deprecated": false
+    },
+    {
+      "code": "JD595",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd595",
+      "category": "Junior Direct",
+      "name": "JD595",
+      "deprecated": false
+    },
+    {
+      "code": "JD596",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd596",
+      "category": "Junior Direct",
+      "name": "JD596",
+      "deprecated": false
+    },
+    {
+      "code": "JD597",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd597",
+      "category": "Junior Direct",
+      "name": "JD597",
+      "deprecated": false
+    },
+    {
+      "code": "JD598",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd598",
+      "category": "Junior Direct",
+      "name": "JD598",
+      "deprecated": false
+    },
+    {
+      "code": "JD600",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd600",
+      "category": "Junior Direct",
+      "name": "JD600",
+      "deprecated": false
+    },
+    {
+      "code": "JD601",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd601",
+      "category": "Junior Direct",
+      "name": "JD601",
+      "deprecated": false
+    },
+    {
+      "code": "JD602",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd602",
+      "category": "Junior Direct",
+      "name": "JD602",
+      "deprecated": false
+    },
+    {
+      "code": "JD603",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd603",
+      "category": "Junior Direct",
+      "name": "JD603",
+      "deprecated": false
+    },
+    {
+      "code": "JD604",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd604",
+      "category": "Junior Direct",
+      "name": "JD604",
+      "deprecated": false
+    },
+    {
+      "code": "JD605",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd605",
+      "category": "Junior Direct",
+      "name": "JD605",
+      "deprecated": false
+    },
+    {
+      "code": "JD606",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd606",
+      "category": "Junior Direct",
+      "name": "JD606",
+      "deprecated": false
+    },
+    {
+      "code": "JD607",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd607",
+      "category": "Junior Direct",
+      "name": "JD607",
+      "deprecated": false
+    },
+    {
+      "code": "JD608",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd608",
+      "category": "Junior Direct",
+      "name": "JD608",
+      "deprecated": false
+    },
+    {
+      "code": "JD609",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd609",
+      "category": "Junior Direct",
+      "name": "JD609",
+      "deprecated": false
+    },
+    {
+      "code": "JD610",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd610",
+      "category": "Junior Direct",
+      "name": "JD610",
+      "deprecated": false
+    },
+    {
+      "code": "JD613",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd613",
+      "category": "Junior Direct",
+      "name": "JD613",
+      "deprecated": false
+    },
+    {
+      "code": "JD615",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd615",
+      "category": "Junior Direct",
+      "name": "JD615",
+      "deprecated": false
+    },
+    {
+      "code": "JD616",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd616",
+      "category": "Junior Direct",
+      "name": "JD616",
+      "deprecated": false
+    },
+    {
+      "code": "JD617",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd617",
+      "category": "Junior Direct",
+      "name": "JD617",
+      "deprecated": false
+    },
+    {
+      "code": "JD618",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd618",
+      "category": "Junior Direct",
+      "name": "JD618",
+      "deprecated": false
+    },
+    {
+      "code": "JD620",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd620",
+      "category": "Junior Direct",
+      "name": "JD620",
+      "deprecated": false
+    },
+    {
+      "code": "JD621",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd621",
+      "category": "Junior Direct",
+      "name": "JD621",
+      "deprecated": false
+    },
+    {
+      "code": "JD622",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd622",
+      "category": "Junior Direct",
+      "name": "JD622",
+      "deprecated": false
+    },
+    {
+      "code": "JD623",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd623",
+      "category": "Junior Direct",
+      "name": "JD623",
+      "deprecated": false
+    },
+    {
+      "code": "JD624",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd624",
+      "category": "Junior Direct",
+      "name": "JD624",
+      "deprecated": false
+    },
+    {
+      "code": "JD626",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd626",
+      "category": "Junior Direct",
+      "name": "JD626",
+      "deprecated": false
+    },
+    {
+      "code": "JD627",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd627",
+      "category": "Junior Direct",
+      "name": "JD627",
+      "deprecated": false
+    },
+    {
+      "code": "JD628",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd628",
+      "category": "Junior Direct",
+      "name": "JD628",
+      "deprecated": false
+    },
+    {
+      "code": "JD629",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd629",
+      "category": "Junior Direct",
+      "name": "JD629",
+      "deprecated": false
+    },
+    {
+      "code": "JD630",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd630",
+      "category": "Junior Direct",
+      "name": "JD630",
+      "deprecated": false
+    },
+    {
+      "code": "JD631",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd631",
+      "category": "Junior Direct",
+      "name": "JD631",
+      "deprecated": false
+    },
+    {
+      "code": "JD632",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd632",
+      "category": "Junior Direct",
+      "name": "JD632",
+      "deprecated": false
+    },
+    {
+      "code": "JD636",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd636",
+      "category": "Junior Direct",
+      "name": "JD636",
+      "deprecated": false
+    },
+    {
+      "code": "JD637",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd637",
+      "category": "Junior Direct",
+      "name": "JD637",
+      "deprecated": false
+    },
+    {
+      "code": "JD638",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd638",
+      "category": "Junior Direct",
+      "name": "JD638",
+      "deprecated": false
+    },
+    {
+      "code": "JD639",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd639",
+      "category": "Junior Direct",
+      "name": "JD639",
+      "deprecated": false
+    },
+    {
+      "code": "JD640",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd640",
+      "category": "Junior Direct",
+      "name": "JD640",
+      "deprecated": false
+    },
+    {
+      "code": "JD642",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd642",
+      "category": "Junior Direct",
+      "name": "JD642",
+      "deprecated": false
+    },
+    {
+      "code": "JD643",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd643",
+      "category": "Junior Direct",
+      "name": "JD643",
+      "deprecated": false
+    },
+    {
+      "code": "JD644",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd644",
+      "category": "Junior Direct",
+      "name": "JD644",
+      "deprecated": false
+    },
+    {
+      "code": "JD645",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd645",
+      "category": "Junior Direct",
+      "name": "JD645",
+      "deprecated": false
+    },
+    {
+      "code": "JD646",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd646",
+      "category": "Junior Direct",
+      "name": "JD646",
+      "deprecated": false
+    },
+    {
+      "code": "JD647",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd647",
+      "category": "Junior Direct",
+      "name": "JD647",
+      "deprecated": false
+    },
+    {
+      "code": "JD648",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd648",
+      "category": "Junior Direct",
+      "name": "JD648",
+      "deprecated": false
+    },
+    {
+      "code": "JD649",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd649",
+      "category": "Junior Direct",
+      "name": "JD649",
+      "deprecated": false
+    },
+    {
+      "code": "JD651",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd651",
+      "category": "Junior Direct",
+      "name": "JD651",
+      "deprecated": false
+    },
+    {
+      "code": "JD652",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd652",
+      "category": "Junior Direct",
+      "name": "JD652",
+      "deprecated": false
+    },
+    {
+      "code": "JD653",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd653",
+      "category": "Junior Direct",
+      "name": "JD653",
+      "deprecated": false
+    },
+    {
+      "code": "JD654",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd654",
+      "category": "Junior Direct",
+      "name": "JD654",
+      "deprecated": false
+    },
+    {
+      "code": "JD655",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd655",
+      "category": "Junior Direct",
+      "name": "JD655",
+      "deprecated": false
+    },
+    {
+      "code": "JD656",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd656",
+      "category": "Junior Direct",
+      "name": "JD656",
+      "deprecated": false
+    },
+    {
+      "code": "JD657",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd657",
+      "category": "Junior Direct",
+      "name": "JD657",
+      "deprecated": false
+    },
+    {
+      "code": "JD658",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd658",
+      "category": "Junior Direct",
+      "name": "JD658",
+      "deprecated": false
+    },
+    {
+      "code": "JD659",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd659",
+      "category": "Junior Direct",
+      "name": "JD659",
+      "deprecated": false
+    },
+    {
+      "code": "JD660",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd660",
+      "category": "Junior Direct",
+      "name": "JD660",
+      "deprecated": false
+    },
+    {
+      "code": "JD661",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd661",
+      "category": "Junior Direct",
+      "name": "JD661",
+      "deprecated": false
+    },
+    {
+      "code": "JD662",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd662",
+      "category": "Junior Direct",
+      "name": "JD662",
+      "deprecated": false
+    },
+    {
+      "code": "JD663",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd663",
+      "category": "Junior Direct",
+      "name": "JD663",
+      "deprecated": false
+    },
+    {
+      "code": "JD664",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd664",
+      "category": "Junior Direct",
+      "name": "JD664",
+      "deprecated": false
+    },
+    {
+      "code": "JD665",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd665",
+      "category": "Junior Direct",
+      "name": "JD665",
+      "deprecated": false
+    },
+    {
+      "code": "JD668",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd668",
+      "category": "Junior Direct",
+      "name": "JD668",
+      "deprecated": false
+    },
+    {
+      "code": "JD669",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd669",
+      "category": "Junior Direct",
+      "name": "JD669",
+      "deprecated": false
+    },
+    {
+      "code": "JD671",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd671",
+      "category": "Junior Direct",
+      "name": "JD671",
+      "deprecated": false
+    },
+    {
+      "code": "JD672",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd672",
+      "category": "Junior Direct",
+      "name": "JD672",
+      "deprecated": false
+    },
+    {
+      "code": "JD673",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd673",
+      "category": "Junior Direct",
+      "name": "JD673",
+      "deprecated": false
+    },
+    {
+      "code": "JD674",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd674",
+      "category": "Junior Direct",
+      "name": "JD674",
+      "deprecated": false
+    },
+    {
+      "code": "JD675",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd675",
+      "category": "Junior Direct",
+      "name": "JD675",
+      "deprecated": false
+    },
+    {
+      "code": "JD676",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd676",
+      "category": "Junior Direct",
+      "name": "JD676",
+      "deprecated": false
+    },
+    {
+      "code": "JD677",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd677",
+      "category": "Junior Direct",
+      "name": "JD677",
+      "deprecated": false
+    },
+    {
+      "code": "JD678",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd678",
+      "category": "Junior Direct",
+      "name": "JD678",
+      "deprecated": false
+    },
+    {
+      "code": "JD679",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd679",
+      "category": "Junior Direct",
+      "name": "JD679",
+      "deprecated": false
+    },
+    {
+      "code": "JD680",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd680",
+      "category": "Junior Direct",
+      "name": "JD680",
+      "deprecated": false
+    },
+    {
+      "code": "JD681",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd681",
+      "category": "Junior Direct",
+      "name": "JD681",
+      "deprecated": false
+    },
+    {
+      "code": "JD682",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd682",
+      "category": "Junior Direct",
+      "name": "JD682",
+      "deprecated": false
+    },
+    {
+      "code": "JD683",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd683",
+      "category": "Junior Direct",
+      "name": "JD683",
+      "deprecated": false
+    },
+    {
+      "code": "JD684",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd684",
+      "category": "Junior Direct",
+      "name": "JD684",
+      "deprecated": false
+    },
+    {
+      "code": "JD685",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd685",
+      "category": "Junior Direct",
+      "name": "JD685",
+      "deprecated": false
+    },
+    {
+      "code": "JD686",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd686",
+      "category": "Junior Direct",
+      "name": "JD686",
+      "deprecated": false
+    },
+    {
+      "code": "JD687",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd687",
+      "category": "Junior Direct",
+      "name": "JD687",
+      "deprecated": false
+    },
+    {
+      "code": "JD688",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd688",
+      "category": "Junior Direct",
+      "name": "JD688",
+      "deprecated": false
+    },
+    {
+      "code": "JD689",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd689",
+      "category": "Junior Direct",
+      "name": "JD689",
+      "deprecated": false
+    },
+    {
+      "code": "JD690",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd690",
+      "category": "Junior Direct",
+      "name": "JD690",
+      "deprecated": false
+    },
+    {
+      "code": "JD691",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd691",
+      "category": "Junior Direct",
+      "name": "JD691",
+      "deprecated": false
+    },
+    {
+      "code": "JD692",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd692",
+      "category": "Junior Direct",
+      "name": "JD692",
+      "deprecated": false
+    },
+    {
+      "code": "JD694",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd694",
+      "category": "Junior Direct",
+      "name": "JD694",
+      "deprecated": false
+    },
+    {
+      "code": "JD695",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd695",
+      "category": "Junior Direct",
+      "name": "JD695",
+      "deprecated": false
+    },
+    {
+      "code": "JD696",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd696",
+      "category": "Junior Direct",
+      "name": "JD696",
+      "deprecated": false
+    },
+    {
+      "code": "JD697",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd697",
+      "category": "Junior Direct",
+      "name": "JD697",
+      "deprecated": false
+    },
+    {
+      "code": "JD698",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd698",
+      "category": "Junior Direct",
+      "name": "JD698",
+      "deprecated": false
+    },
+    {
+      "code": "JD699",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd699",
+      "category": "Junior Direct",
+      "name": "JD699",
+      "deprecated": false
+    },
+    {
+      "code": "JD700",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd700",
+      "category": "Junior Direct",
+      "name": "JD700",
+      "deprecated": false
+    },
+    {
+      "code": "JD701",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd701",
+      "category": "Junior Direct",
+      "name": "JD701",
+      "deprecated": false
+    },
+    {
+      "code": "JD702",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd702",
+      "category": "Junior Direct",
+      "name": "JD702",
+      "deprecated": false
+    },
+    {
+      "code": "JD703",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd703",
+      "category": "Junior Direct",
+      "name": "JD703",
+      "deprecated": false
+    },
+    {
+      "code": "JD704",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd704",
+      "category": "Junior Direct",
+      "name": "JD704",
+      "deprecated": false
+    },
+    {
+      "code": "JD705",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd705",
+      "category": "Junior Direct",
+      "name": "JD705",
+      "deprecated": false
+    },
+    {
+      "code": "JD706",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd706",
+      "category": "Junior Direct",
+      "name": "JD706",
+      "deprecated": false
+    },
+    {
+      "code": "JD708",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd708",
+      "category": "Junior Direct",
+      "name": "JD708",
+      "deprecated": false
+    },
+    {
+      "code": "JD709",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd709",
+      "category": "Junior Direct",
+      "name": "JD709",
+      "deprecated": false
+    },
+    {
+      "code": "JD710",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd710",
+      "category": "Junior Direct",
+      "name": "JD710",
+      "deprecated": false
+    },
+    {
+      "code": "JD711",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd711",
+      "category": "Junior Direct",
+      "name": "JD711",
+      "deprecated": false
+    },
+    {
+      "code": "JD712",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd712",
+      "category": "Junior Direct",
+      "name": "JD712",
+      "deprecated": false
+    },
+    {
+      "code": "JD713",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd713",
+      "category": "Junior Direct",
+      "name": "JD713",
+      "deprecated": false
+    },
+    {
+      "code": "JD714",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd714",
+      "category": "Junior Direct",
+      "name": "JD714",
+      "deprecated": false
+    },
+    {
+      "code": "JD719",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd719",
+      "category": "Junior Direct",
+      "name": "JD719",
+      "deprecated": false
+    },
+    {
+      "code": "JD720",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd720",
+      "category": "Junior Direct",
+      "name": "JD720",
+      "deprecated": false
+    },
+    {
+      "code": "JD721",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd721",
+      "category": "Junior Direct",
+      "name": "JD721",
+      "deprecated": false
+    },
+    {
+      "code": "JD722",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd722",
+      "category": "Junior Direct",
+      "name": "JD722",
+      "deprecated": false
+    },
+    {
+      "code": "JD723",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd723",
+      "category": "Junior Direct",
+      "name": "JD723",
+      "deprecated": false
+    },
+    {
+      "code": "JD724",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd724",
+      "category": "Junior Direct",
+      "name": "JD724",
+      "deprecated": false
+    },
+    {
+      "code": "JD725",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd725",
+      "category": "Junior Direct",
+      "name": "JD725",
+      "deprecated": false
+    },
+    {
+      "code": "JD726",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd726",
+      "category": "Junior Direct",
+      "name": "JD726",
+      "deprecated": false
+    },
+    {
+      "code": "JD727",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd727",
+      "category": "Junior Direct",
+      "name": "JD727",
+      "deprecated": false
+    },
+    {
+      "code": "JD728",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd728",
+      "category": "Junior Direct",
+      "name": "JD728",
+      "deprecated": false
+    },
+    {
+      "code": "JD729",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd729",
+      "category": "Junior Direct",
+      "name": "JD729",
+      "deprecated": false
+    },
+    {
+      "code": "JD734",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd734",
+      "category": "Junior Direct",
+      "name": "JD734",
+      "deprecated": false
+    },
+    {
+      "code": "JD735",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd735",
+      "category": "Junior Direct",
+      "name": "JD735",
+      "deprecated": false
+    },
+    {
+      "code": "JD736",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd736",
+      "category": "Junior Direct",
+      "name": "JD736",
+      "deprecated": false
+    },
+    {
+      "code": "JD737",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd737",
+      "category": "Junior Direct",
+      "name": "JD737",
+      "deprecated": false
+    },
+    {
+      "code": "JD738",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd738",
+      "category": "Junior Direct",
+      "name": "JD738",
+      "deprecated": false
+    },
+    {
+      "code": "JD739",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd739",
+      "category": "Junior Direct",
+      "name": "JD739",
+      "deprecated": false
+    },
+    {
+      "code": "JD741",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd741",
+      "category": "Junior Direct",
+      "name": "JD741",
+      "deprecated": false
+    },
+    {
+      "code": "JD742",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd742",
+      "category": "Junior Direct",
+      "name": "JD742",
+      "deprecated": false
+    },
+    {
+      "code": "JD743",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd743",
+      "category": "Junior Direct",
+      "name": "JD743",
+      "deprecated": false
+    },
+    {
+      "code": "JD744",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd744",
+      "category": "Junior Direct",
+      "name": "JD744",
+      "deprecated": false
+    },
+    {
+      "code": "JD745",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd745",
+      "category": "Junior Direct",
+      "name": "JD745",
+      "deprecated": false
+    },
+    {
+      "code": "JD746",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd746",
+      "category": "Junior Direct",
+      "name": "JD746",
+      "deprecated": false
+    },
+    {
+      "code": "JD750",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd750",
+      "category": "Junior Direct",
+      "name": "JD750",
+      "deprecated": false
+    },
+    {
+      "code": "JD751",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd751",
+      "category": "Junior Direct",
+      "name": "JD751",
+      "deprecated": false
+    },
+    {
+      "code": "JD752",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd752",
+      "category": "Junior Direct",
+      "name": "JD752",
+      "deprecated": false
+    },
+    {
+      "code": "JD753",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd753",
+      "category": "Junior Direct",
+      "name": "JD753",
+      "deprecated": false
+    },
+    {
+      "code": "JD754",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd754",
+      "category": "Junior Direct",
+      "name": "JD754",
+      "deprecated": false
+    },
+    {
+      "code": "JD755",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd755",
+      "category": "Junior Direct",
+      "name": "JD755",
+      "deprecated": false
+    },
+    {
+      "code": "JD756",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd756",
+      "category": "Junior Direct",
+      "name": "JD756",
+      "deprecated": false
+    },
+    {
+      "code": "JD757",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd757",
+      "category": "Junior Direct",
+      "name": "JD757",
+      "deprecated": false
+    },
+    {
+      "code": "JD758",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd758",
+      "category": "Junior Direct",
+      "name": "JD758",
+      "deprecated": false
+    },
+    {
+      "code": "JD759",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd759",
+      "category": "Junior Direct",
+      "name": "JD759",
+      "deprecated": false
+    },
+    {
+      "code": "JD760",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd760",
+      "category": "Junior Direct",
+      "name": "JD760",
+      "deprecated": false
+    },
+    {
+      "code": "JD761",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd761",
+      "category": "Junior Direct",
+      "name": "JD761",
+      "deprecated": false
+    },
+    {
+      "code": "JD762",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd762",
+      "category": "Junior Direct",
+      "name": "JD762",
+      "deprecated": false
+    },
+    {
+      "code": "JD763",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd763",
+      "category": "Junior Direct",
+      "name": "JD763",
+      "deprecated": false
+    },
+    {
+      "code": "JD764",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd764",
+      "category": "Junior Direct",
+      "name": "JD764",
+      "deprecated": false
+    },
+    {
+      "code": "JD765",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd765",
+      "category": "Junior Direct",
+      "name": "JD765",
+      "deprecated": false
+    },
+    {
+      "code": "JD766",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd766",
+      "category": "Junior Direct",
+      "name": "JD766",
+      "deprecated": false
+    },
+    {
+      "code": "JD767",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd767",
+      "category": "Junior Direct",
+      "name": "JD767",
+      "deprecated": false
+    },
+    {
+      "code": "JD768",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd768",
+      "category": "Junior Direct",
+      "name": "JD768",
+      "deprecated": false
+    },
+    {
+      "code": "JD769",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd769",
+      "category": "Junior Direct",
+      "name": "JD769",
+      "deprecated": false
+    },
+    {
+      "code": "JD770",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd770",
+      "category": "Junior Direct",
+      "name": "JD770",
+      "deprecated": false
+    },
+    {
+      "code": "JD771",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd771",
+      "category": "Junior Direct",
+      "name": "JD771",
+      "deprecated": false
+    },
+    {
+      "code": "JD772",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd772",
+      "category": "Junior Direct",
+      "name": "JD772",
+      "deprecated": false
+    },
+    {
+      "code": "JD773",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd773",
+      "category": "Junior Direct",
+      "name": "JD773",
+      "deprecated": false
+    },
+    {
+      "code": "JD774",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd774",
+      "category": "Junior Direct",
+      "name": "JD774",
+      "deprecated": false
+    },
+    {
+      "code": "JD775",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd775",
+      "category": "Junior Direct",
+      "name": "JD775",
+      "deprecated": false
+    },
+    {
+      "code": "JD777",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd777",
+      "category": "Junior Direct",
+      "name": "JD777",
+      "deprecated": false
+    },
+    {
+      "code": "JD778",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd778",
+      "category": "Junior Direct",
+      "name": "JD778",
+      "deprecated": false
+    },
+    {
+      "code": "JD779",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd779",
+      "category": "Junior Direct",
+      "name": "JD779",
+      "deprecated": false
+    },
+    {
+      "code": "JD780",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd780",
+      "category": "Junior Direct",
+      "name": "JD780",
+      "deprecated": false
+    },
+    {
+      "code": "JD781",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd781",
+      "category": "Junior Direct",
+      "name": "JD781",
+      "deprecated": false
+    },
+    {
+      "code": "JD782",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd782",
+      "category": "Junior Direct",
+      "name": "JD782",
+      "deprecated": false
+    },
+    {
+      "code": "JD783",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd783",
+      "category": "Junior Direct",
+      "name": "JD783",
+      "deprecated": false
+    },
+    {
+      "code": "JD784",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd784",
+      "category": "Junior Direct",
+      "name": "JD784",
+      "deprecated": false
+    },
+    {
+      "code": "JD786",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd786",
+      "category": "Junior Direct",
+      "name": "JD786",
+      "deprecated": false
+    },
+    {
+      "code": "JD787",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd787",
+      "category": "Junior Direct",
+      "name": "JD787",
+      "deprecated": false
+    },
+    {
+      "code": "JD788",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd788",
+      "category": "Junior Direct",
+      "name": "JD788",
+      "deprecated": false
+    },
+    {
+      "code": "JD789",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd789",
+      "category": "Junior Direct",
+      "name": "JD789",
+      "deprecated": false
+    },
+    {
+      "code": "JD791",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd791",
+      "category": "Junior Direct",
+      "name": "JD791",
+      "deprecated": false
+    },
+    {
+      "code": "JD792",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd792",
+      "category": "Junior Direct",
+      "name": "JD792",
+      "deprecated": false
+    },
+    {
+      "code": "JD794",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd794",
+      "category": "Junior Direct",
+      "name": "JD794",
+      "deprecated": false
+    },
+    {
+      "code": "JD796",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd796",
+      "category": "Junior Direct",
+      "name": "JD796",
+      "deprecated": false
+    },
+    {
+      "code": "JD797",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd797",
+      "category": "Junior Direct",
+      "name": "JD797",
+      "deprecated": false
+    },
+    {
+      "code": "JD798",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd798",
+      "category": "Junior Direct",
+      "name": "JD798",
+      "deprecated": false
+    },
+    {
+      "code": "JD799",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd799",
+      "category": "Junior Direct",
+      "name": "JD799",
+      "deprecated": false
+    },
+    {
+      "code": "JD800",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd800",
+      "category": "Junior Direct",
+      "name": "JD800",
+      "deprecated": false
+    },
+    {
+      "code": "JD801",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd801",
+      "category": "Junior Direct",
+      "name": "JD801",
+      "deprecated": false
+    },
+    {
+      "code": "JD802",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd802",
+      "category": "Junior Direct",
+      "name": "JD802",
+      "deprecated": false
+    },
+    {
+      "code": "JD803",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd803",
+      "category": "Junior Direct",
+      "name": "JD803",
+      "deprecated": false
+    },
+    {
+      "code": "JD804",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd804",
+      "category": "Junior Direct",
+      "name": "JD804",
+      "deprecated": false
+    },
+    {
+      "code": "JD805",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd805",
+      "category": "Junior Direct",
+      "name": "JD805",
+      "deprecated": false
+    },
+    {
+      "code": "JD806",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd806",
+      "category": "Junior Direct",
+      "name": "JD806",
+      "deprecated": false
+    },
+    {
+      "code": "JD807",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd807",
+      "category": "Junior Direct",
+      "name": "JD807",
+      "deprecated": false
+    },
+    {
+      "code": "JD808",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd808",
+      "category": "Junior Direct",
+      "name": "JD808",
+      "deprecated": false
+    },
+    {
+      "code": "JD809",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd809",
+      "category": "Junior Direct",
+      "name": "JD809",
+      "deprecated": false
+    },
+    {
+      "code": "JD810",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd810",
+      "category": "Junior Direct",
+      "name": "JD810",
+      "deprecated": false
+    },
+    {
+      "code": "JD811",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd811",
+      "category": "Junior Direct",
+      "name": "JD811",
+      "deprecated": false
+    },
+    {
+      "code": "JD812",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd812",
+      "category": "Junior Direct",
+      "name": "JD812",
+      "deprecated": false
+    },
+    {
+      "code": "JD813",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd813",
+      "category": "Junior Direct",
+      "name": "JD813",
+      "deprecated": false
+    },
+    {
+      "code": "JD814",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd814",
+      "category": "Junior Direct",
+      "name": "JD814",
+      "deprecated": false
+    },
+    {
+      "code": "JD815",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd815",
+      "category": "Junior Direct",
+      "name": "JD815",
+      "deprecated": false
+    },
+    {
+      "code": "JD818",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd818",
+      "category": "Junior Direct",
+      "name": "JD818",
+      "deprecated": false
+    },
+    {
+      "code": "JD819",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd819",
+      "category": "Junior Direct",
+      "name": "JD819",
+      "deprecated": false
+    },
+    {
+      "code": "JD820",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd820",
+      "category": "Junior Direct",
+      "name": "JD820",
+      "deprecated": false
+    },
+    {
+      "code": "JD821",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd821",
+      "category": "Junior Direct",
+      "name": "JD821",
+      "deprecated": false
+    },
+    {
+      "code": "JD835",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd835",
+      "category": "Junior Direct",
+      "name": "JD835",
+      "deprecated": false
+    },
+    {
+      "code": "JD836",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd836",
+      "category": "Junior Direct",
+      "name": "JD836",
+      "deprecated": false
+    },
+    {
+      "code": "JD837",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd837",
+      "category": "Junior Direct",
+      "name": "JD837",
+      "deprecated": false
+    },
+    {
+      "code": "JD838",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd838",
+      "category": "Junior Direct",
+      "name": "JD838",
+      "deprecated": false
+    },
+    {
+      "code": "JD839",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd839",
+      "category": "Junior Direct",
+      "name": "JD839",
+      "deprecated": false
+    },
+    {
+      "code": "JD840",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd840",
+      "category": "Junior Direct",
+      "name": "JD840",
+      "deprecated": false
+    },
+    {
+      "code": "JD841",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd841",
+      "category": "Junior Direct",
+      "name": "JD841",
+      "deprecated": false
+    },
+    {
+      "code": "JD842",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd842",
+      "category": "Junior Direct",
+      "name": "JD842",
+      "deprecated": false
+    },
+    {
+      "code": "JD843",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd843",
+      "category": "Junior Direct",
+      "name": "JD843",
+      "deprecated": false
+    },
+    {
+      "code": "JD844",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd844",
+      "category": "Junior Direct",
+      "name": "JD844",
+      "deprecated": false
+    },
+    {
+      "code": "JD845",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd845",
+      "category": "Junior Direct",
+      "name": "JD845",
+      "deprecated": false
+    },
+    {
+      "code": "JD846",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd846",
+      "category": "Junior Direct",
+      "name": "JD846",
+      "deprecated": false
+    },
+    {
+      "code": "JD847",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd847",
+      "category": "Junior Direct",
+      "name": "JD847",
+      "deprecated": false
+    },
+    {
+      "code": "JD848",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd848",
+      "category": "Junior Direct",
+      "name": "JD848",
+      "deprecated": false
+    },
+    {
+      "code": "JD849",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd849",
+      "category": "Junior Direct",
+      "name": "JD849",
+      "deprecated": false
+    },
+    {
+      "code": "JD851",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd851",
+      "category": "Junior Direct",
+      "name": "JD851",
+      "deprecated": false
+    },
+    {
+      "code": "JD853",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd853",
+      "category": "Junior Direct",
+      "name": "JD853",
+      "deprecated": false
+    },
+    {
+      "code": "JD854",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd854",
+      "category": "Junior Direct",
+      "name": "JD854",
+      "deprecated": false
+    },
+    {
+      "code": "JD855",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd855",
+      "category": "Junior Direct",
+      "name": "JD855",
+      "deprecated": false
+    },
+    {
+      "code": "JD856",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd856",
+      "category": "Junior Direct",
+      "name": "JD856",
+      "deprecated": false
+    },
+    {
+      "code": "JD857",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd857",
+      "category": "Junior Direct",
+      "name": "JD857",
+      "deprecated": false
+    },
+    {
+      "code": "JD860",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd860",
+      "category": "Junior Direct",
+      "name": "JD860",
+      "deprecated": false
+    },
+    {
+      "code": "JD861",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd861",
+      "category": "Junior Direct",
+      "name": "JD861",
+      "deprecated": false
+    },
+    {
+      "code": "JD862",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd862",
+      "category": "Junior Direct",
+      "name": "JD862",
+      "deprecated": false
+    },
+    {
+      "code": "JD863",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd863",
+      "category": "Junior Direct",
+      "name": "JD863",
+      "deprecated": false
+    },
+    {
+      "code": "JD864",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd864",
+      "category": "Junior Direct",
+      "name": "JD864",
+      "deprecated": false
+    },
+    {
+      "code": "JD865",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd865",
+      "category": "Junior Direct",
+      "name": "JD865",
+      "deprecated": false
+    },
+    {
+      "code": "JD866",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd866",
+      "category": "Junior Direct",
+      "name": "JD866",
+      "deprecated": false
+    },
+    {
+      "code": "JD867",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd867",
+      "category": "Junior Direct",
+      "name": "JD867",
+      "deprecated": false
+    },
+    {
+      "code": "JD868",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd868",
+      "category": "Junior Direct",
+      "name": "JD868",
+      "deprecated": false
+    },
+    {
+      "code": "JD869",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd869",
+      "category": "Junior Direct",
+      "name": "JD869",
+      "deprecated": false
+    },
+    {
+      "code": "JD870",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd870",
+      "category": "Junior Direct",
+      "name": "JD870",
+      "deprecated": false
+    },
+    {
+      "code": "JD871",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd871",
+      "category": "Junior Direct",
+      "name": "JD871",
+      "deprecated": false
+    },
+    {
+      "code": "JD872",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd872",
+      "category": "Junior Direct",
+      "name": "JD872",
+      "deprecated": false
+    },
+    {
+      "code": "JD873",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd873",
+      "category": "Junior Direct",
+      "name": "JD873",
+      "deprecated": false
+    },
+    {
+      "code": "JD874",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd874",
+      "category": "Junior Direct",
+      "name": "JD874",
+      "deprecated": false
+    },
+    {
+      "code": "JD875",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd875",
+      "category": "Junior Direct",
+      "name": "JD875",
+      "deprecated": false
+    },
+    {
+      "code": "JD876",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd876",
+      "category": "Junior Direct",
+      "name": "JD876",
+      "deprecated": false
+    },
+    {
+      "code": "JD877",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd877",
+      "category": "Junior Direct",
+      "name": "JD877",
+      "deprecated": false
+    },
+    {
+      "code": "JD878",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd878",
+      "category": "Junior Direct",
+      "name": "JD878",
+      "deprecated": false
+    },
+    {
+      "code": "JD879",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd879",
+      "category": "Junior Direct",
+      "name": "JD879",
+      "deprecated": false
+    },
+    {
+      "code": "JD880",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd880",
+      "category": "Junior Direct",
+      "name": "JD880",
+      "deprecated": false
+    },
+    {
+      "code": "JD881",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd881",
+      "category": "Junior Direct",
+      "name": "JD881",
+      "deprecated": false
+    },
+    {
+      "code": "JD882",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd882",
+      "category": "Junior Direct",
+      "name": "JD882",
+      "deprecated": false
+    },
+    {
+      "code": "JD883",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd883",
+      "category": "Junior Direct",
+      "name": "JD883",
+      "deprecated": false
+    },
+    {
+      "code": "JD884",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd884",
+      "category": "Junior Direct",
+      "name": "JD884",
+      "deprecated": false
+    },
+    {
+      "code": "JD885",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd885",
+      "category": "Junior Direct",
+      "name": "JD885",
+      "deprecated": false
+    },
+    {
+      "code": "JD886",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd886",
+      "category": "Junior Direct",
+      "name": "JD886",
+      "deprecated": false
+    },
+    {
+      "code": "JD887",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd887",
+      "category": "Junior Direct",
+      "name": "JD887",
+      "deprecated": false
+    },
+    {
+      "code": "JD890",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd890",
+      "category": "Junior Direct",
+      "name": "JD890",
+      "deprecated": false
+    },
+    {
+      "code": "JD891",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd891",
+      "category": "Junior Direct",
+      "name": "JD891",
+      "deprecated": false
+    },
+    {
+      "code": "JD892",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd892",
+      "category": "Junior Direct",
+      "name": "JD892",
+      "deprecated": false
+    },
+    {
+      "code": "JD893",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd893",
+      "category": "Junior Direct",
+      "name": "JD893",
+      "deprecated": false
+    },
+    {
+      "code": "JD894",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd894",
+      "category": "Junior Direct",
+      "name": "JD894",
+      "deprecated": false
+    },
+    {
+      "code": "JD895",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd895",
+      "category": "Junior Direct",
+      "name": "JD895",
+      "deprecated": false
+    },
+    {
+      "code": "JD896",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd896",
+      "category": "Junior Direct",
+      "name": "JD896",
+      "deprecated": false
+    },
+    {
+      "code": "JD897",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd897",
+      "category": "Junior Direct",
+      "name": "JD897",
+      "deprecated": false
+    },
+    {
+      "code": "JD898",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd898",
+      "category": "Junior Direct",
+      "name": "JD898",
+      "deprecated": false
+    },
+    {
+      "code": "JD899",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd899",
+      "category": "Junior Direct",
+      "name": "JD899",
+      "deprecated": false
+    },
+    {
+      "code": "JD900",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd900",
+      "category": "Junior Direct",
+      "name": "JD900",
+      "deprecated": false
+    },
+    {
+      "code": "JD901",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd901",
+      "category": "Junior Direct",
+      "name": "JD901",
+      "deprecated": false
+    },
+    {
+      "code": "JD902",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd902",
+      "category": "Junior Direct",
+      "name": "JD902",
+      "deprecated": false
+    },
+    {
+      "code": "JD903",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd903",
+      "category": "Junior Direct",
+      "name": "JD903",
+      "deprecated": false
+    },
+    {
+      "code": "JD904",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd904",
+      "category": "Junior Direct",
+      "name": "JD904",
+      "deprecated": false
+    },
+    {
+      "code": "JD905",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd905",
+      "category": "Junior Direct",
+      "name": "JD905",
+      "deprecated": false
+    },
+    {
+      "code": "JD908",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd908",
+      "category": "Junior Direct",
+      "name": "JD908",
+      "deprecated": false
+    },
+    {
+      "code": "JD909",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd909",
+      "category": "Junior Direct",
+      "name": "JD909",
+      "deprecated": false
+    },
+    {
+      "code": "JD910",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd910",
+      "category": "Junior Direct",
+      "name": "JD910",
+      "deprecated": false
+    },
+    {
+      "code": "JD912",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd912",
+      "category": "Junior Direct",
+      "name": "JD912",
+      "deprecated": false
+    },
+    {
+      "code": "JD913",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd913",
+      "category": "Junior Direct",
+      "name": "JD913",
+      "deprecated": false
+    },
+    {
+      "code": "JD914",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd914",
+      "category": "Junior Direct",
+      "name": "JD914",
+      "deprecated": false
+    },
+    {
+      "code": "JD917",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd917",
+      "category": "Junior Direct",
+      "name": "JD917",
+      "deprecated": false
+    },
+    {
+      "code": "JD918",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd918",
+      "category": "Junior Direct",
+      "name": "JD918",
+      "deprecated": false
+    },
+    {
+      "code": "JD920",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd920",
+      "category": "Junior Direct",
+      "name": "JD920",
+      "deprecated": false
+    },
+    {
+      "code": "JD921",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd921",
+      "category": "Junior Direct",
+      "name": "JD921",
+      "deprecated": false
+    },
+    {
+      "code": "JD922",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd922",
+      "category": "Junior Direct",
+      "name": "JD922",
+      "deprecated": false
+    },
+    {
+      "code": "JD923",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd923",
+      "category": "Junior Direct",
+      "name": "JD923",
+      "deprecated": false
+    },
+    {
+      "code": "JD924",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd924",
+      "category": "Junior Direct",
+      "name": "JD924",
+      "deprecated": false
+    },
+    {
+      "code": "JD925",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd925",
+      "category": "Junior Direct",
+      "name": "JD925",
+      "deprecated": false
+    },
+    {
+      "code": "JD926",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd926",
+      "category": "Junior Direct",
+      "name": "JD926",
+      "deprecated": false
+    },
+    {
+      "code": "JD927",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd927",
+      "category": "Junior Direct",
+      "name": "JD927",
+      "deprecated": false
+    },
+    {
+      "code": "JD928",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd928",
+      "category": "Junior Direct",
+      "name": "JD928",
+      "deprecated": false
+    },
+    {
+      "code": "JD929",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd929",
+      "category": "Junior Direct",
+      "name": "JD929",
+      "deprecated": false
+    },
+    {
+      "code": "JD931",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd931",
+      "category": "Junior Direct",
+      "name": "JD931",
+      "deprecated": false
+    },
+    {
+      "code": "JD933",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd933",
+      "category": "Junior Direct",
+      "name": "JD933",
+      "deprecated": false
+    },
+    {
+      "code": "JD934",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd934",
+      "category": "Junior Direct",
+      "name": "JD934",
+      "deprecated": false
+    },
+    {
+      "code": "JD935",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd935",
+      "category": "Junior Direct",
+      "name": "JD935",
+      "deprecated": false
+    },
+    {
+      "code": "JD936",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd936",
+      "category": "Junior Direct",
+      "name": "JD936",
+      "deprecated": false
+    },
+    {
+      "code": "JD937",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd937",
+      "category": "Junior Direct",
+      "name": "JD937",
+      "deprecated": false
+    },
+    {
+      "code": "JD938",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd938",
+      "category": "Junior Direct",
+      "name": "JD938",
+      "deprecated": false
+    },
+    {
+      "code": "JD940",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd940",
+      "category": "Junior Direct",
+      "name": "JD940",
+      "deprecated": false
+    },
+    {
+      "code": "JD941",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd941",
+      "category": "Junior Direct",
+      "name": "JD941",
+      "deprecated": false
+    },
+    {
+      "code": "JD942",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd942",
+      "category": "Junior Direct",
+      "name": "JD942",
+      "deprecated": false
+    },
+    {
+      "code": "JD943",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd943",
+      "category": "Junior Direct",
+      "name": "JD943",
+      "deprecated": false
+    },
+    {
+      "code": "JD946",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd946",
+      "category": "Junior Direct",
+      "name": "JD946",
+      "deprecated": false
+    },
+    {
+      "code": "JD947",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd947",
+      "category": "Junior Direct",
+      "name": "JD947",
+      "deprecated": false
+    },
+    {
+      "code": "JD948",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd948",
+      "category": "Junior Direct",
+      "name": "JD948",
+      "deprecated": false
+    },
+    {
+      "code": "JD949",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd949",
+      "category": "Junior Direct",
+      "name": "JD949",
+      "deprecated": false
+    },
+    {
+      "code": "JD950",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd950",
+      "category": "Junior Direct",
+      "name": "JD950",
+      "deprecated": false
+    },
+    {
+      "code": "JD951",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd951",
+      "category": "Junior Direct",
+      "name": "JD951",
+      "deprecated": false
+    },
+    {
+      "code": "JD952",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd952",
+      "category": "Junior Direct",
+      "name": "JD952",
+      "deprecated": false
+    },
+    {
+      "code": "JD953",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd953",
+      "category": "Junior Direct",
+      "name": "JD953",
+      "deprecated": false
+    },
+    {
+      "code": "JD954",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd954",
+      "category": "Junior Direct",
+      "name": "JD954",
+      "deprecated": false
+    },
+    {
+      "code": "JD955",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd955",
+      "category": "Junior Direct",
+      "name": "JD955",
+      "deprecated": false
+    },
+    {
+      "code": "JD956",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd956",
+      "category": "Junior Direct",
+      "name": "JD956",
+      "deprecated": false
+    },
+    {
+      "code": "JD957",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd957",
+      "category": "Junior Direct",
+      "name": "JD957",
+      "deprecated": false
+    },
+    {
+      "code": "JD958",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd958",
+      "category": "Junior Direct",
+      "name": "JD958",
+      "deprecated": false
+    },
+    {
+      "code": "JD959",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd959",
+      "category": "Junior Direct",
+      "name": "JD959",
+      "deprecated": false
+    },
+    {
+      "code": "JD960",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd960",
+      "category": "Junior Direct",
+      "name": "JD960",
+      "deprecated": false
+    },
+    {
+      "code": "JD961",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd961",
+      "category": "Junior Direct",
+      "name": "JD961",
+      "deprecated": false
+    },
+    {
+      "code": "JD963",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd963",
+      "category": "Junior Direct",
+      "name": "JD963",
+      "deprecated": false
+    },
+    {
+      "code": "JD964",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd964",
+      "category": "Junior Direct",
+      "name": "JD964",
+      "deprecated": false
+    },
+    {
+      "code": "JD965",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd965",
+      "category": "Junior Direct",
+      "name": "JD965",
+      "deprecated": false
+    },
+    {
+      "code": "JD966",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd966",
+      "category": "Junior Direct",
+      "name": "JD966",
+      "deprecated": false
+    },
+    {
+      "code": "JD967",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd967",
+      "category": "Junior Direct",
+      "name": "JD967",
+      "deprecated": false
+    },
+    {
+      "code": "JD968",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd968",
+      "category": "Junior Direct",
+      "name": "JD968",
+      "deprecated": false
+    },
+    {
+      "code": "JD969",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd969",
+      "category": "Junior Direct",
+      "name": "JD969",
+      "deprecated": false
+    },
+    {
+      "code": "JD970",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd970",
+      "category": "Junior Direct",
+      "name": "JD970",
+      "deprecated": false
+    },
+    {
+      "code": "JD971",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd971",
+      "category": "Junior Direct",
+      "name": "JD971",
+      "deprecated": false
+    },
+    {
+      "code": "JD972",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd972",
+      "category": "Junior Direct",
+      "name": "JD972",
+      "deprecated": false
+    },
+    {
+      "code": "JD973",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd973",
+      "category": "Junior Direct",
+      "name": "JD973",
+      "deprecated": false
+    },
+    {
+      "code": "JD974",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd974",
+      "category": "Junior Direct",
+      "name": "JD974",
+      "deprecated": false
+    },
+    {
+      "code": "JD975",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd975",
+      "category": "Junior Direct",
+      "name": "JD975",
+      "deprecated": false
+    },
+    {
+      "code": "JD976",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd976",
+      "category": "Junior Direct",
+      "name": "JD976",
+      "deprecated": false
+    },
+    {
+      "code": "JD977",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd977",
+      "category": "Junior Direct",
+      "name": "JD977",
+      "deprecated": false
+    },
+    {
+      "code": "JD978",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd978",
+      "category": "Junior Direct",
+      "name": "JD978",
+      "deprecated": false
+    },
+    {
+      "code": "JD979",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd979",
+      "category": "Junior Direct",
+      "name": "JD979",
+      "deprecated": false
+    },
+    {
+      "code": "JD980",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd980",
+      "category": "Junior Direct",
+      "name": "JD980",
+      "deprecated": false
+    },
+    {
+      "code": "JD981",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd981",
+      "category": "Junior Direct",
+      "name": "JD981",
+      "deprecated": false
+    },
+    {
+      "code": "JD982",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd982",
+      "category": "Junior Direct",
+      "name": "JD982",
+      "deprecated": false
+    },
+    {
+      "code": "JD983",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd983",
+      "category": "Junior Direct",
+      "name": "JD983",
+      "deprecated": false
+    },
+    {
+      "code": "JD984",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd984",
+      "category": "Junior Direct",
+      "name": "JD984",
+      "deprecated": false
+    },
+    {
+      "code": "JD985",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd985",
+      "category": "Junior Direct",
+      "name": "JD985",
+      "deprecated": false
+    },
+    {
+      "code": "JD986",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd986",
+      "category": "Junior Direct",
+      "name": "JD986",
+      "deprecated": false
+    },
+    {
+      "code": "JD987",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd987",
+      "category": "Junior Direct",
+      "name": "JD987",
+      "deprecated": false
+    },
+    {
+      "code": "JD988",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd988",
+      "category": "Junior Direct",
+      "name": "JD988",
+      "deprecated": false
+    },
+    {
+      "code": "JD989",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd989",
+      "category": "Junior Direct",
+      "name": "JD989",
+      "deprecated": false
+    },
+    {
+      "code": "JD990",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd990",
+      "category": "Junior Direct",
+      "name": "JD990",
+      "deprecated": false
+    },
+    {
+      "code": "JD991",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd991",
+      "category": "Junior Direct",
+      "name": "JD991",
+      "deprecated": false
+    },
+    {
+      "code": "JD992",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd992",
+      "category": "Junior Direct",
+      "name": "JD992",
+      "deprecated": false
+    },
+    {
+      "code": "JD993",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd993",
+      "category": "Junior Direct",
+      "name": "JD993",
+      "deprecated": false
+    },
+    {
+      "code": "JD994",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd994",
+      "category": "Junior Direct",
+      "name": "JD994",
+      "deprecated": false
+    },
+    {
+      "code": "JD995",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd995",
+      "category": "Junior Direct",
+      "name": "JD995",
+      "deprecated": false
+    },
+    {
+      "code": "JD996",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd996",
+      "category": "Junior Direct",
+      "name": "JD996",
+      "deprecated": false
+    },
+    {
+      "code": "JD997",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd997",
+      "category": "Junior Direct",
+      "name": "JD997",
+      "deprecated": false
+    },
+    {
+      "code": "JD998",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd998",
+      "category": "Junior Direct",
+      "name": "JD998",
+      "deprecated": false
+    },
+    {
+      "code": "JD999",
+      "url": "https://www.tcl.fr/lignes/junior-direct-jd999",
+      "category": "Junior Direct",
+      "name": "JD999",
+      "deprecated": false
+    },
+    {
+      "code": "PL1",
+      "url": "https://www.tcl.fr/lignes/pleine-lune-pl1",
+      "category": "Pleine Lune",
+      "name": "PL1",
+      "deprecated": false
+    },
+    {
+      "code": "PL2",
+      "url": "https://www.tcl.fr/lignes/pleine-lune-pl2",
+      "category": "Pleine Lune",
+      "name": "PL2",
+      "deprecated": false
+    },
+    {
+      "code": "PL3",
+      "url": "https://www.tcl.fr/lignes/pleine-lune-pl3",
+      "category": "Pleine Lune",
+      "name": "PL3",
+      "deprecated": false
+    },
+    {
+      "code": "PL4",
+      "url": "https://www.tcl.fr/lignes/pleine-lune-pl4",
+      "category": "Pleine Lune",
+      "name": "PL4",
+      "deprecated": false
+    },
+    {
+      "code": null,
+      "url": "https://www.tcl.fr/lignes/tcl-a-la-demande-mi-plaine",
+      "category": "TCL à la demande",
+      "name": "MI-Plaine",
+      "deprecated": false
+    },
+    {
+      "code": null,
+      "url": "https://www.tcl.fr/lignes/tcl-a-la-demande-techlid",
+      "category": "TCL à la demande",
+      "name": "Techlid",
+      "deprecated": false
+    },
+    {
+      "code": null,
+      "url": "https://www.tcl.fr/lignes/tcl-a-la-demande-vallee-de-la-chimie-deprecated",
+      "category": "TCL à la demande",
+      "name": "Vallee de la Chimie (Deprecated)",
+      "deprecated": true
+    },
+    {
+      "code": null,
+      "url": "https://www.tcl.fr/lignes/tcl-a-la-demande-nord-ouest",
+      "category": "TCL à la demande",
+      "name": "Nord-Ouest",
+      "deprecated": false
+    },
+    {
+      "code": null,
+      "url": "https://www.tcl.fr/lignes/tcl-a-la-demande-sud-ouest",
+      "category": "TCL à la demande",
+      "name": "Sud-Ouest",
+      "deprecated": false
+    },
+    {
+      "code": null,
+      "url": "https://www.tcl.fr/lignes/tcl-a-la-demande-zones-dactivites",
+      "category": "TCL à la demande",
+      "name": "Zones d’activités",
+      "deprecated": false
+    },
+    {
+      "code": null,
+      "url": "https://www.tcl.fr/lignes/tcl-a-la-demande-soir",
+      "category": "TCL à la demande",
+      "name": "Soir",
+      "deprecated": false
+    },
+    {
+      "code": null,
+      "url": "https://www.tcl.fr/lignes/tcl-a-la-demande-dimanche-et-jours-feries",
+      "category": "TCL à la demande",
+      "name": "Dimanche et jours fériés",
+      "deprecated": false
+    },
+    {
+      "code": null,
+      "url": "https://www.tcl.fr/lignes/tcl-a-la-demande-vallee-de-la-chimie",
+      "category": "TCL à la demande",
+      "name": "Vallee de la Chimie",
+      "deprecated": false
+    }
+  ]
+}

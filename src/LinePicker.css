@@ -37,3 +37,19 @@
  .lp-description { font-size:.81rem; }
  .lp-row { padding:3px; }
 }
+
+.lp-list { max-height: min(58vh, 640px); overflow:auto; overscroll-behavior:contain; padding:4px; scrollbar-gutter:stable; }
+.lp-row { min-height:82px; }
+.lp-family { display:grid; gap:7px; color:var(--muted); font-size:.8rem; margin-bottom:13px; }
+.lp-family select { font:inherit; font-size:.86rem; padding:10px 12px; min-height:44px; border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:10px; width:100%; }
+.lp-family select:focus-visible,.lp-other a:focus-visible,.lp-other summary:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+.lp-other { margin-top:18px; border-top:1px solid var(--line); padding-top:10px; }
+.lp-other summary { font-size:.85rem; font-weight:750; padding:12px 4px; cursor:pointer; }
+.lp-other summary span { color:var(--muted); font-weight:500; margin-left:8px; }
+.lp-other p { font-size:.8rem; color:var(--muted); line-height:1.55; }
+.lp-other ul { list-style:none; padding:0; margin:0; display:grid; gap:6px; }
+.lp-other a { display:flex; align-items:center; gap:10px; padding:12px 10px; border:1px solid var(--line); border-radius:10px; font-size:.8rem; text-decoration:none; color:var(--muted); min-height:44px; }
+.lp-other a span:first-child { color:var(--ink); font-weight:750; flex:1; overflow-wrap:anywhere; }
+.lp-other a svg { flex:none; }
+.lp-other a:hover { background:var(--soft); }
+@media(max-width:420px) { .lp-list { max-height:54vh; } }

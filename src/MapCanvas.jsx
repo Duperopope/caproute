@@ -104,6 +104,10 @@ export function MapCanvas({points,segments=EMPTY,places=EMPTY,stops=EMPTY,transi
         L.polyline(path,{weight,color:stroke,opacity:1,interactive:false,smoothFactor:.45}).addTo(group);
       }
     }
+    if(transit&&route){
+      const travelled=L.polyline([],{weight:7,color:'#8494a9',opacity:1,interactive:false}).addTo(group);
+      passed.current=travelled;
+    }
     for(const p of stops) {
       L.circleMarker(coord(p),{radius:5,color:'#8d1437',weight:2,fillColor:'#fff',fillOpacity:1})
         .bindPopup(details(p)).addTo(group);
@@ -112,7 +116,7 @@ export function MapCanvas({points,segments=EMPTY,places=EMPTY,stops=EMPTY,transi
       if(!p)continue;
       const end=idx===places.length-1,letter=end?'B':idx===0?'A':String(idx);
       const label=node('div',letter,'pin-disc');
-      const name=/^-?\d+\.\d+,/.test(p.name) ? (end?tr('Arrivée','Arrival'):idx===0?tr('Départ','Start'):tr('Étape ','Stop ')+idx) : p.name.split(',')[0];
+      const name=!p.name||/^-?\d+\.\d+,/.test(p.name) ? (end?tr('Arrivée','Arrival'):idx===0?tr('Départ','Start'):tr('Étape ','Stop ')+idx) : p.name.split(',')[0];
       label.append(node('span',name,'pin-tag'));
       L.marker(coord(p),{icon:icon(label,'endpoint '+(end?'end':'start'),34),
         title:p.name,keyboard:false,zIndexOffset:1000}).bindPopup(details(p)).addTo(group);
@@ -122,14 +126,14 @@ export function MapCanvas({points,segments=EMPTY,places=EMPTY,stops=EMPTY,transi
       const p=pointAt(route,route.length/2);
       L.marker(p,{icon:icon(label,'metric',1),interactive:false,keyboard:false,zIndexOffset:500}).addTo(group);
     }
-    const bounds=L.latLngBounds(paths.length?paths.flat():targets.map(coord));
+    const bounds=L.latLngBounds(paths.length?paths.flat():(targets.length?targets:stops).map(coord));
     fit.current=()=>{
       if(bounds.isValid()) map.fitBounds(bounds,pad(map));
       else centered(map,[45.755,4.865],12);
       follow.current=true;
     };
     fit.current();
-    return ()=>group.remove();
+    return ()=>{passed.current=null;group.remove();};
   },[points,segments,places,stops,badge,transit,fitId,route]);
   useEffect(()=>{
     const map=mapRef.current, group=L.layerGroup().addTo(map);
@@ -161,6 +165,11 @@ export function MapCanvas({points,segments=EMPTY,places=EMPTY,stops=EMPTY,transi
     return ()=>marker.remove();
   },[focus]);
   const driver=useRef();
+  const passed=useRef();
+  useEffect(()=>{
+    if(!passed.current)return;
+    passed.current.setLatLngs(progress&&!progress.uncertain?[...points.slice(0,progress.index+1),progress.snapped]:[]);
+  },[progress,points,fitId,stops,places,badge,segments]);
   useEffect(()=>{
     const map=mapRef.current;
     if(!progress){if(driver.current){driver.current.remove();driver.current=null;fit.current?.();}return;}
@@ -169,7 +178,9 @@ export function MapCanvas({points,segments=EMPTY,places=EMPTY,stops=EMPTY,transi
       driver.current=L.marker(p,{icon:icon(node('i',''),'pointer',42),keyboard:false,zIndexOffset:2000}).addTo(map);
       if(preview){fit.current?.();follow.current=false;}else{follow.current=true;centered(map,p,16);}
     }
-    const arrow=driver.current.setLatLng(p).getElement().firstChild;
+    const marker=driver.current.setLatLng(p).getElement();
+    marker.classList.toggle('uncertain',progress.uncertain);
+    const arrow=marker.firstChild;
     arrow.style.transform='rotate('+progress.bearing+'deg)';
     if(follow.current&&!preview) centered(map,p,map.getZoom());
   },[progress,preview]);

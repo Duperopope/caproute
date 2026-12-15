@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
         with:
@@ -31,7 +31,26 @@ jobs:
       - run: npm test
       - run: python tests/tcl-data.py
       - run: python tests/live-data.py
+      - run: python tests/europe-data.py
+      - run: python tests/rest-data.py
+      - run: python tests/tcl-alerts.py
+      - run: python tests/refresh-public.py
+      - run: python tests/services.py
       - run: npm run build
+      - name: Vérifier les données incluses
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          for name in ('national','tcl','europe','tcl-alerts','catalog','rest'):
+              path = pathlib.Path('dist/data') / (name + '.json')
+              json.loads(path.read_text())
+              print(name, path.stat().st_size)
+          import importlib.util
+          spec = importlib.util.spec_from_file_location('refresh', 'tools/refresh-public.py')
+          refresh = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(refresh)
+          refresh.validate_services(pathlib.Path('dist/data/services'))
+          PY
       - name: Vérifier les écrans et le clavier
         if: github.event_name != 'schedule'
         run: |
@@ -45,6 +64,9 @@ jobs:
           curl --retry 5 --retry-connrefused --fail -sS -o /dev/null http://127.0.0.1:35981/caproute/
           node tests/english.mjs
           node tests/flows.mjs
+          node tests/services-ui.mjs
+          node tests/road-tools.mjs
+          node tests/fleet.mjs
       - name: Restaurer les derniers bulletins validés
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/cache/restore@v5

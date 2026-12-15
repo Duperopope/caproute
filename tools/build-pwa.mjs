@@ -17,11 +17,13 @@ async function walk(dir) {
 const assets = (await walk(join(out, 'assets')))
   .filter(path => /\.(?:js|css|woff2?|ttf|otf)$/.test(path))
   .map(path => relative(out, path).split(sep).join('/')).sort();
-const datasets = ['tcl.json', 'gabarits.json', 'depots.json'].map(name => base + 'data/' + name);
+
 for (const app of [
-  { key: 'caproute', dir: '' },
-  { key: 'lignepilote', dir: 'tcl/' },
+  { key: 'caproute', dir: '', data: ['gabarits.json', 'rest.json'] },
+  { key: 'lignepilote', dir: 'tcl/', data: ['tcl.json', 'catalog.json', 'depots.json', 'gabarits.json'] },
 ]) {
+  const datasets = app.data.map(name => base + 'data/' + name);
+  for (const name of app.data) JSON.parse(await readFile(join(out, 'data', name), 'utf8'));
   const files = [app.dir + 'index.html', app.dir + 'manifest.webmanifest',
     app.dir + 'logo.svg', app.dir + 'icon-192.png', app.dir + 'icon-512.png',
     'manrope.woff2', ...assets];
@@ -33,11 +35,15 @@ for (const app of [
   const source = `// Generated from the built application. No live events or third-party resources are cached.
 const SHELL_PREFIX = ${JSON.stringify(prefix)};
 const SHELL = SHELL_PREFIX + ${JSON.stringify(version)};
-const DATA = ${JSON.stringify('samir-' + app.key + '-lyon-data-v1')};
+const DATA = ${JSON.stringify('samir-' + app.key + '-static-data-v2')};
 const URLS = ${JSON.stringify(urls)};
 const ENTRY = ${JSON.stringify(base + app.dir + 'index.html')};
 const HOME = ${JSON.stringify(base + app.dir)};
 const DATA_URLS = ${JSON.stringify(datasets)};
+const SERVICES = ${app.key === 'lignepilote'};
+function serviceURL(path) {
+  return SERVICES && path.startsWith('/caproute/data/services/') && /^(?:index|[A-Za-z0-9_-]{1,32})\\.json$/.test(path.slice('/caproute/data/services/'.length));
+}
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL);
@@ -47,7 +53,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith(SHELL_PREFIX) && key !== SHELL).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => (key.startsWith(SHELL_PREFIX) && key !== SHELL) || key === DATA.replace('-static-data-v2', '-lyon-data-v1')).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
@@ -74,7 +80,7 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin || url.search) return;
-  if (DATA_URLS.includes(url.pathname)) {
+  if (DATA_URLS.includes(url.pathname) || serviceURL(url.pathname)) {
     event.respondWith(dataset(request));
     return;
   }

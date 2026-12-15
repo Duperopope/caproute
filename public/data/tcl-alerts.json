@@ -1,0 +1,1316 @@
+{
+  "kind": "official-card-summaries",
+  "observedAt": "2026-12-15T14:12:15.748104+00:00",
+  "serviceDate": "2026-12-15",
+  "source": "https://www.tcl.fr/",
+  "trafficUrl": "https://www.tcl.fr/se-deplacer/info-trafic",
+  "alertsAvailable": false,
+  "attribution": "contenu extrait du site TCL.fr – date de mise à jour 2026-12-15",
+  "excludedUndatedOrOtherDays": 0,
+  "lines": [
+    {
+      "code": "104B",
+      "lineRef": "line:SYTNEX:104B",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A104B",
+      "label": "Bus 104B",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "107",
+      "lineRef": "line:SYTNEX:107",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A107",
+      "label": "Bus 107",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "109",
+      "lineRef": "line:SYTNEX:109",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A109",
+      "label": "Bus 109",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "115",
+      "lineRef": "line:SYTNEX:115",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A115",
+      "label": "Bus 115",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "117",
+      "lineRef": "line:SYTNEX:117",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A117",
+      "label": "Bus 117",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "119",
+      "lineRef": "line:SYTNEX:119",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A119",
+      "label": "Bus 119",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "127",
+      "lineRef": "line:SYTNEX:127",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A127",
+      "label": "Bus 127",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "130",
+      "lineRef": "line:SYTNEX:130",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A130",
+      "label": "Bus 130",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "132",
+      "lineRef": "line:SYTNEX:132",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A132",
+      "label": "Bus 132",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "133",
+      "lineRef": "line:SYTNEX:133",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A133",
+      "label": "Bus 133",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "148",
+      "lineRef": "line:SYTNEX:148",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A148",
+      "label": "Bus 148",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "2031",
+      "lineRef": "line:SYTNEX:2031",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A2031",
+      "label": "Junior Direct JD408",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "2083",
+      "lineRef": "line:SYTNEX:2083",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A2083",
+      "label": "Junior Direct JD342",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "2085",
+      "lineRef": "line:SYTNEX:2085",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A2085",
+      "label": "Junior Direct JD343",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "2089",
+      "lineRef": "line:SYTNEX:2089",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A2089",
+      "label": "Junior Direct JD398",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "2109",
+      "lineRef": "line:SYTNEX:2109",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A2109",
+      "label": "Junior Direct JD423",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "2110",
+      "lineRef": "line:SYTNEX:2110",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A2110",
+      "label": "Junior Direct JD403",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "2135",
+      "lineRef": "line:SYTNEX:2135",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A2135",
+      "label": "Junior Direct JD430",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3082",
+      "lineRef": "line:SYTNEX:3082",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3082",
+      "label": "Bus 213",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3083",
+      "lineRef": "line:SYTNEX:3083",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3083",
+      "label": "Bus 214",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3085",
+      "lineRef": "line:SYTNEX:3085",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3085",
+      "label": "Bus 220",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3086",
+      "lineRef": "line:SYTNEX:3086",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3086",
+      "label": "Bus 245",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3087",
+      "lineRef": "line:SYTNEX:3087",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3087",
+      "label": "Bus Chrono C205",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3093",
+      "lineRef": "line:SYTNEX:3093",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3093",
+      "label": "Junior Direct JD970",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3099",
+      "lineRef": "line:SYTNEX:3099",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3099",
+      "label": "Junior Direct JD711",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "31",
+      "lineRef": "line:SYTNEX:31",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A31",
+      "label": "Bus 31",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3100",
+      "lineRef": "line:SYTNEX:3100",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3100",
+      "label": "Junior Direct JD713",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3104",
+      "lineRef": "line:SYTNEX:3104",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3104",
+      "label": "Junior Direct JD744",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3111",
+      "lineRef": "line:SYTNEX:3111",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3111",
+      "label": "Junior Direct JD913",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3112",
+      "lineRef": "line:SYTNEX:3112",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3112",
+      "label": "Junior Direct JD999",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3113",
+      "lineRef": "line:SYTNEX:3113",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3113",
+      "label": "Junior Direct JD704",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3114",
+      "lineRef": "line:SYTNEX:3114",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3114",
+      "label": "Junior Direct JD705",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3129",
+      "lineRef": "line:SYTNEX:3129",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3129",
+      "label": "Junior Direct JD725",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3134",
+      "lineRef": "line:SYTNEX:3134",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3134",
+      "label": "Junior Direct JD745",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3139",
+      "lineRef": "line:SYTNEX:3139",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3139",
+      "label": "Junior Direct JD728",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "3142",
+      "lineRef": "line:SYTNEX:3142",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A3142",
+      "label": "Junior Direct JD720",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "34",
+      "lineRef": "line:SYTNEX:34",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A34",
+      "label": "Bus 34",
+      "severity": "Informations",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "35",
+      "lineRef": "line:SYTNEX:35",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A35",
+      "label": "Bus 35",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "36",
+      "lineRef": "line:SYTNEX:36",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A36",
+      "label": "Bus 36",
+      "severity": "Informations",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "37",
+      "lineRef": "line:SYTNEX:37",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A37",
+      "label": "Bus 37",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "40",
+      "lineRef": "line:SYTNEX:40",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A40",
+      "label": "Bus 40",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "41",
+      "lineRef": "line:SYTNEX:41",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A41",
+      "label": "Bus 41",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4131",
+      "lineRef": "line:SYTNEX:4131",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4131",
+      "label": "Bus 222",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4134",
+      "lineRef": "line:SYTNEX:4134",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4134",
+      "label": "Bus 247",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "4136",
+      "lineRef": "line:SYTNEX:4136",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4136",
+      "label": "Junior Direct JD500",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4163",
+      "lineRef": "line:SYTNEX:4163",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4163",
+      "label": "Junior Direct JD538",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4164",
+      "lineRef": "line:SYTNEX:4164",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4164",
+      "label": "Junior Direct JD539",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4166",
+      "lineRef": "line:SYTNEX:4166",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4166",
+      "label": "Junior Direct JD541",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4167",
+      "lineRef": "line:SYTNEX:4167",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4167",
+      "label": "Junior Direct JD542",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4168",
+      "lineRef": "line:SYTNEX:4168",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4168",
+      "label": "Junior Direct JD543",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4169",
+      "lineRef": "line:SYTNEX:4169",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4169",
+      "label": "Junior Direct JD544",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4170",
+      "lineRef": "line:SYTNEX:4170",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4170",
+      "label": "Junior Direct JD545",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4179",
+      "lineRef": "line:SYTNEX:4179",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4179",
+      "label": "Junior Direct JD556",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4200",
+      "lineRef": "line:SYTNEX:4200",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4200",
+      "label": "Junior Direct JD580",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4202",
+      "lineRef": "line:SYTNEX:4202",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4202",
+      "label": "Junior Direct JD582",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4214",
+      "lineRef": "line:SYTNEX:4214",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4214",
+      "label": "Junior Direct JD596",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4218",
+      "lineRef": "line:SYTNEX:4218",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4218",
+      "label": "Junior Direct JD630",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4220",
+      "lineRef": "line:SYTNEX:4220",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4220",
+      "label": "Junior Direct JD632",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4222",
+      "lineRef": "line:SYTNEX:4222",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4222",
+      "label": "Junior Direct JD637",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4229",
+      "lineRef": "line:SYTNEX:4229",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4229",
+      "label": "Junior Direct JD644",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4238",
+      "lineRef": "line:SYTNEX:4238",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4238",
+      "label": "Junior Direct JD663",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4244",
+      "lineRef": "line:SYTNEX:4244",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4244",
+      "label": "Junior Direct JD680",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "4245",
+      "lineRef": "line:SYTNEX:4245",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4245",
+      "label": "Junior Direct JD690",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "4248",
+      "lineRef": "line:SYTNEX:4248",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4248",
+      "label": "Junior Direct JD698",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4249",
+      "lineRef": "line:SYTNEX:4249",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4249",
+      "label": "Junior Direct JD771",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "4250",
+      "lineRef": "line:SYTNEX:4250",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4250",
+      "label": "Junior Direct JD772",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "4255",
+      "lineRef": "line:SYTNEX:4255",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A4255",
+      "label": "Junior Direct JD552",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "43",
+      "lineRef": "line:SYTNEX:43",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A43",
+      "label": "Bus 43",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "44",
+      "lineRef": "line:SYTNEX:44",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A44",
+      "label": "Bus 44",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "46",
+      "lineRef": "line:SYTNEX:46",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A46",
+      "label": "Bus 46",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "49",
+      "lineRef": "line:SYTNEX:49",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A49",
+      "label": "Bus 49",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "5005",
+      "lineRef": "line:SYTNEX:5005",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A5005",
+      "label": "Bus 161",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "5008",
+      "lineRef": "line:SYTNEX:5008",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A5008",
+      "label": "Bus 236",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "5032",
+      "lineRef": "line:SYTNEX:5032",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A5032",
+      "label": "Junior Direct JD368",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "5034",
+      "lineRef": "line:SYTNEX:5034",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A5034",
+      "label": "Junior Direct JD373",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "5049",
+      "lineRef": "line:SYTNEX:5049",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A5049",
+      "label": "Junior Direct JD338",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "5060",
+      "lineRef": "line:SYTNEX:5060",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A5060",
+      "label": "Junior Direct JD383",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "5071",
+      "lineRef": "line:SYTNEX:5071",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A5071",
+      "label": "Junior Direct JD899",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "5110",
+      "lineRef": "line:SYTNEX:5110",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A5110",
+      "label": "Junior Direct JD333",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "5115",
+      "lineRef": "line:SYTNEX:5115",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A5115",
+      "label": "Junior Direct JD320",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "5116",
+      "lineRef": "line:SYTNEX:5116",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A5116",
+      "label": "Junior Direct JD322",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "5120",
+      "lineRef": "line:SYTNEX:5120",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A5120",
+      "label": "Junior Direct JD607",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "5123",
+      "lineRef": "line:SYTNEX:5123",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A5123",
+      "label": "Junior Direct JD600",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "5126",
+      "lineRef": "line:SYTNEX:5126",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A5126",
+      "label": "Junior Direct JD461",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "5133",
+      "lineRef": "line:SYTNEX:5133",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A5133",
+      "label": "Junior Direct JD365",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "5136",
+      "lineRef": "line:SYTNEX:5136",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A5136",
+      "label": "Junior Direct JD848",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "5137",
+      "lineRef": "line:SYTNEX:5137",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A5137",
+      "label": "Junior Direct JD849",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "52",
+      "lineRef": "line:SYTNEX:52",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A52",
+      "label": "Bus 52",
+      "severity": "Perturbation",
+      "statement": "Voir 3 infos trafic"
+    },
+    {
+      "code": "55",
+      "lineRef": "line:SYTNEX:55",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A55",
+      "label": "Bus 55",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "59",
+      "lineRef": "line:SYTNEX:59",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A59",
+      "label": "Bus 59",
+      "severity": "Perturbation",
+      "statement": "Voir 4 infos trafic"
+    },
+    {
+      "code": "60",
+      "lineRef": "line:SYTNEX:60",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A60",
+      "label": "Bus 60",
+      "severity": "Perturbation",
+      "statement": "Voir 5 infos trafic"
+    },
+    {
+      "code": "6025",
+      "lineRef": "line:SYTNEX:6025",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A6025",
+      "label": "Bus 151",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "6031",
+      "lineRef": "line:SYTNEX:6031",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A6031",
+      "label": "Junior Direct JD450",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "6034",
+      "lineRef": "line:SYTNEX:6034",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A6034",
+      "label": "Junior Direct JD453",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "6035",
+      "lineRef": "line:SYTNEX:6035",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A6035",
+      "label": "Junior Direct JD454",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "6044",
+      "lineRef": "line:SYTNEX:6044",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A6044",
+      "label": "Junior Direct JD493",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "6045",
+      "lineRef": "line:SYTNEX:6045",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A6045",
+      "label": "Junior Direct JD494",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "63",
+      "lineRef": "line:SYTNEX:63",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A63",
+      "label": "Bus 63",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "64",
+      "lineRef": "line:SYTNEX:64",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A64",
+      "label": "Bus 64",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "67",
+      "lineRef": "line:SYTNEX:67",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A67",
+      "label": "Bus 67",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "68",
+      "lineRef": "line:SYTNEX:68",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A68",
+      "label": "Bus 68",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "72",
+      "lineRef": "line:SYTNEX:72",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A72",
+      "label": "Bus 72",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "7601",
+      "lineRef": "line:SYTNEX:7601",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A7601",
+      "label": "Navigône NAVI1",
+      "severity": "Informations",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "80",
+      "lineRef": "line:SYTNEX:80",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A80",
+      "label": "Bus 80",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "85",
+      "lineRef": "line:SYTNEX:85",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A85",
+      "label": "Bus 85",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "86",
+      "lineRef": "line:SYTNEX:86",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A86",
+      "label": "Bus 86",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "93",
+      "lineRef": "line:SYTNEX:93",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A93",
+      "label": "Bus 93",
+      "severity": "Perturbation",
+      "statement": "Voir 4 infos trafic"
+    },
+    {
+      "code": "941",
+      "lineRef": "line:SYTNEX:941",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A941",
+      "label": "Junior Direct JD941",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "963",
+      "lineRef": "line:SYTNEX:963",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A963",
+      "label": "Junior Direct JD963",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "964",
+      "lineRef": "line:SYTNEX:964",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A964",
+      "label": "Junior Direct JD964",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "971",
+      "lineRef": "line:SYTNEX:971",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A971",
+      "label": "Junior Direct JD971",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "972",
+      "lineRef": "line:SYTNEX:972",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A972",
+      "label": "Junior Direct JD972",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "973",
+      "lineRef": "line:SYTNEX:973",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A973",
+      "label": "Junior Direct JD973",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "974",
+      "lineRef": "line:SYTNEX:974",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A974",
+      "label": "Junior Direct JD974",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "980",
+      "lineRef": "line:SYTNEX:980",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A980",
+      "label": "Junior Direct JD980",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "982",
+      "lineRef": "line:SYTNEX:982",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3A982",
+      "label": "Junior Direct JD982",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "A",
+      "lineRef": "line:SYTNEX:A",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AA",
+      "label": "Métro A",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "A32",
+      "lineRef": "line:SYTNEX:A32",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AA32",
+      "label": "Bus A32",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "A71",
+      "lineRef": "line:SYTNEX:A71",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AA71",
+      "label": "Bus A71",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "B",
+      "lineRef": "line:SYTNEX:B",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AB",
+      "label": "Métro B",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "BR60",
+      "lineRef": "line:SYTNEX:BR60",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3ABR60",
+      "label": "Relais Bus BR60",
+      "severity": "Informations",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "C",
+      "lineRef": "line:SYTNEX:C",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AC",
+      "label": "Métro C",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "C12",
+      "lineRef": "line:SYTNEX:C12",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AC12",
+      "label": "Bus Chrono C12",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "C15",
+      "lineRef": "line:SYTNEX:C15",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AC15",
+      "label": "Bus Chrono C15",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "C16",
+      "lineRef": "line:SYTNEX:C16",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AC16",
+      "label": "Bus Chrono C16",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "C17",
+      "lineRef": "line:SYTNEX:C17",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AC17",
+      "label": "Bus Chrono C17",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "C2",
+      "lineRef": "line:SYTNEX:C2",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AC2",
+      "label": "Bus Chrono C2",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "C20",
+      "lineRef": "line:SYTNEX:C20",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AC20",
+      "label": "Bus Chrono C20",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "C20EX",
+      "lineRef": "line:SYTNEX:C20EX",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AC20EX",
+      "label": "Bus Chrono C20EX",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "C21",
+      "lineRef": "line:SYTNEX:C21",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AC21",
+      "label": "Bus Chrono C21",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "C23",
+      "lineRef": "line:SYTNEX:C23",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AC23",
+      "label": "Bus Chrono C23",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "C25",
+      "lineRef": "line:SYTNEX:C25",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AC25",
+      "label": "Bus Chrono C25",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "C27",
+      "lineRef": "line:SYTNEX:C27",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AC27",
+      "label": "Bus Chrono C27",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "C5",
+      "lineRef": "line:SYTNEX:C5",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AC5",
+      "label": "Bus Chrono C5",
+      "severity": "Perturbation",
+      "statement": "Voir 3 infos trafic"
+    },
+    {
+      "code": "C8",
+      "lineRef": "line:SYTNEX:C8",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AC8",
+      "label": "Bus Chrono C8",
+      "severity": "Perturbation",
+      "statement": "Voir 5 infos trafic"
+    },
+    {
+      "code": "D",
+      "lineRef": "line:SYTNEX:D",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AD",
+      "label": "Métro D",
+      "severity": "Perturbation",
+      "statement": "Voir 3 infos trafic"
+    },
+    {
+      "code": "F1",
+      "lineRef": "line:SYTNEX:F1",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AF1",
+      "label": "Funiculaire F1",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "F2",
+      "lineRef": "line:SYTNEX:F2",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AF2",
+      "label": "Funiculaire F2",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "J697",
+      "lineRef": "line:SYTNEX:J697",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJ697",
+      "label": "Junior Direct JD697",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "J818",
+      "lineRef": "line:SYTNEX:J818",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJ818",
+      "label": "Junior Direct JD818",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "J842",
+      "lineRef": "line:SYTNEX:J842",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJ842",
+      "label": "Junior Direct JD842",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "J878",
+      "lineRef": "line:SYTNEX:J878",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJ878",
+      "label": "Junior Direct JD878",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD767",
+      "lineRef": "line:SYTNEX:JD767",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD767",
+      "label": "Junior Direct JD767",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD801",
+      "lineRef": "line:SYTNEX:JD801",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD801",
+      "label": "Junior Direct JD801",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD802",
+      "lineRef": "line:SYTNEX:JD802",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD802",
+      "label": "Junior Direct JD802",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD803",
+      "lineRef": "line:SYTNEX:JD803",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD803",
+      "label": "Junior Direct JD803",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD805",
+      "lineRef": "line:SYTNEX:JD805",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD805",
+      "label": "Junior Direct JD805",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD806",
+      "lineRef": "line:SYTNEX:JD806",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD806",
+      "label": "Junior Direct JD806",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD809",
+      "lineRef": "line:SYTNEX:JD809",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD809",
+      "label": "Junior Direct JD809",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD810",
+      "lineRef": "line:SYTNEX:JD810",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD810",
+      "label": "Junior Direct JD810",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD812",
+      "lineRef": "line:SYTNEX:JD812",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD812",
+      "label": "Junior Direct JD812",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD860",
+      "lineRef": "line:SYTNEX:JD860",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD860",
+      "label": "Junior Direct JD860",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD867",
+      "lineRef": "line:SYTNEX:JD867",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD867",
+      "label": "Junior Direct JD867",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD921",
+      "lineRef": "line:SYTNEX:JD921",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD921",
+      "label": "Junior Direct JD921",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD922",
+      "lineRef": "line:SYTNEX:JD922",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD922",
+      "label": "Junior Direct JD922",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD952",
+      "lineRef": "line:SYTNEX:JD952",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD952",
+      "label": "Junior Direct JD952",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD958",
+      "lineRef": "line:SYTNEX:JD958",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD958",
+      "label": "Junior Direct JD958",
+      "severity": "Perturbation",
+      "statement": "Voir 2 infos trafic"
+    },
+    {
+      "code": "JD959",
+      "lineRef": "line:SYTNEX:JD959",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD959",
+      "label": "Junior Direct JD959",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD990",
+      "lineRef": "line:SYTNEX:JD990",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD990",
+      "label": "Junior Direct JD990",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "JD997",
+      "lineRef": "line:SYTNEX:JD997",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AJD997",
+      "label": "Junior Direct JD997",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "PL1",
+      "lineRef": "line:SYTNEX:PL1",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3APL1",
+      "label": "Pleine Lune PL1",
+      "severity": "Perturbation",
+      "statement": "Voir 3 infos trafic"
+    },
+    {
+      "code": "T7",
+      "lineRef": "line:SYTNEX:T7",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3AT7",
+      "label": "Tramway T7",
+      "severity": "Informations",
+      "statement": "Voir 1 info trafic"
+    },
+    {
+      "code": "TB11",
+      "lineRef": "line:SYTNEX:TB11",
+      "trafficUrl": "https://www.tcl.fr/se-deplacer/infos-trafic-accessibilite/trafic/line%3ASYTNEX%3ATB11",
+      "label": "Trambus TB11",
+      "severity": "Perturbation",
+      "statement": "Voir 1 info trafic"
+    }
+  ]
+}

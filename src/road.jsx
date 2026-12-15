@@ -1,9 +1,11 @@
 import {english,t as tr,locale} from './i18n.js';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState,useMemo} from 'react';
 import {createRoot} from 'react-dom/client';
-import {Plus,ArrowDownUp,SlidersHorizontal,MapPin,Play,Navigation,ListOrdered,Trash2,X,Bookmark,Share2,ArrowRight,ChevronRight,RotateCcw,Route,TriangleAlert,Download,RefreshCw} from 'lucide-react';
+import {Plus,ArrowDownUp,SlidersHorizontal,MapPin,Play,Navigation,ListOrdered,Trash2,X,Bookmark,Share2,ArrowRight,ChevronRight,RotateCcw,Route,TriangleAlert,Download,RefreshCw,Calculator} from 'lucide-react';
 import {Frame,Icon,Toggle,local,useLocal,duration,fmt,lengthLabel,register} from './Common';
 import {Fleet} from './Fleet';
+import {OfflineTrips} from './OfflineTrips';
+import {CostPlanner} from './CostPlanner';
 import {calculateRoute} from './routing';
 import {PlacePicker} from './PlacePicker';
 import {routeFragment,readFragment} from './sharing';
@@ -38,7 +40,7 @@ const shared=readFragment(location.hash)||restoreDraft();
 const defaultVehicle=local('vehicle',sample.vehicle);
 const defaultPrefs=local('preferences',sample.prefs);
 const startSample=!shared&&JSON.stringify(defaultPrefs)===JSON.stringify(sample.prefs)&&JSON.stringify(defaultVehicle)===JSON.stringify(sample.vehicle);
-const titles={saved:tr("Mes trajets","My trips"),options:tr("Options du trajet","Route options"),directions:tr("Feuille de route","Directions"),share:tr("Partager les étapes","Share stops")};
+const titles={budget:tr("Budget du trajet","Trip budget"),saved:tr("Mes trajets","My trips"),options:tr("Options du trajet","Route options"),directions:tr("Feuille de route","Directions"),share:tr("Partager les étapes","Share stops")};
 const optionLabels={tolls:tr("Autoriser les péages","Allow tolls"),highways:tr("Autoriser les autoroutes","Allow motorways"),ferries:tr("Autoriser les ferries","Allow ferries"),shorter:tr("Privilégier la distance courte","Prefer shorter distance"),alternatives:tr("Demander des alternatives","Request alternatives")};
 function Options({prefs,onApply}){
   const [values,set]=useState(prefs);
@@ -75,6 +77,7 @@ function Road(){
   const [dialog,open]=useState(null),[picker,setPicker]=useState(0),[picking,setPicking]=useState(false);
   const [busy,setBusy]=useState(false),[error,setError]=useState('');
   const request=useRef(),geo=useRef(0);
+  const [calculatedAt,setCalculatedAt]=useState(null),[restored,setRestored]=useState(false);
   const [now,setNow]=useState(Date.now);
   useEffect(()=>{
     if(!routes.length||example)return;
@@ -83,10 +86,11 @@ function Road(){
     return ()=>clearInterval(timer);
   },[routes,example]);
   const route=routes[index],ready=places.every(Boolean),last=places.length-1;
+  const warnings=useMemo(()=>route?[...route.warnings,...(restored?[tr('Calcul conservé du ','Saved calculation from ')+new Date(calculatedAt).toLocaleString(locale)+tr('. Conditions non actualisées. Recalculez en ligne avant le départ.','. Conditions have not been updated. Recalculate online before departure.')]:[])]:[],[route,restored,calculatedAt]);
   useEffect(()=>()=>{request.current?.abort();geo.current++;},[]);
   const reset=()=>{
     request.current?.abort();request.current=null;geo.current++;
-    setBusy(false);setError('');setIndex(0);setExample(false);setRoutes([]);
+    setBusy(false);setError('');setIndex(0);setExample(false);setRoutes([]);setCalculatedAt(null);setRestored(false);
     if(location.hash)history.replaceState(null,'',location.pathname);
   };
   const change=list=>{reset();setPlaces(list);};
@@ -109,18 +113,30 @@ function Road(){
   };
   const compute=async()=>{
     if(!ready||busy)return;
-    reset();setBusy(true);
+    request.current?.abort();geo.current++;setError('');setBusy(true);
     const c=new AbortController();request.current=c;
     const timer=setTimeout(()=>c.abort(),30000);
     try{
       const data=await calculateRoute(places,vehicle,prefs,c.signal);
-      if(request.current===c)setRoutes(data);
+      if(request.current===c){setRoutes(data);setIndex(0);setExample(false);setCalculatedAt(new Date().toISOString());setRestored(false);}
     }catch(e){
       if(request.current===c)setError(c.signal.aborted?tr("Le calcul a pris trop de temps. Réessayez.","The request timed out. Try again."):e.message);
     }finally{
       clearTimeout(timer);
       if(request.current===c){setBusy(false);request.current=null;}
     }
+  };
+  const cancelCalculation=()=>{
+    request.current?.abort();request.current=null;geo.current++;setBusy(false);
+    setError(route?tr('Calcul annulé. Le trajet précédent est conservé.','Calculation cancelled. The previous route has been kept.'):tr('Calcul annulé.','Calculation cancelled.'));
+  };
+  const addParking=p=>{
+    if(busy||places.length>=5||!p||typeof p.name!=='string'||!p.name.trim()||!Number.isFinite(p.lat)||Math.abs(p.lat)>90||!Number.isFinite(p.lon)||Math.abs(p.lon)>180)return;
+    change([...places.slice(0,-1),{name:p.name,lat:p.lat,lon:p.lon},places.at(-1)]);open(null);
+  };
+  const restoreCalculation=trip=>{
+    reset();setPlaces(trip.places);setVehicle(trip.vehicle);setPrefs(trip.prefs);
+    setRoutes([trip.route]);setCalculatedAt(trip.calculatedAt);setRestored(true);open(null);
   };
   const togglePlace=p=>{
     const other=favorites.filter(item=>item.lat!==p.lat||item.lon!==p.lon);
@@ -141,6 +157,7 @@ function Road(){
     if(dialog==='place')return <PlacePicker onPick={select} onLocate={locate} onMap={()=>{close();setPicking(true);}} saved={favorites} onSave={togglePlace}/>;
     if(dialog==='options')return <Options prefs={prefs} onApply={v=>{if(JSON.stringify(v)!==JSON.stringify(prefs)){reset();setPrefs(v);}close();}}/>;
     if(dialog==='fleet')return <Fleet/>;
+    if(dialog==='budget'&&route)return <CostPlanner route={route} vehicle={vehicle} example={example}/>;
     if(dialog==='share')return <Share places={places}/>;
     if(dialog==='saved')return <div className="stack">
       <p className="hint">{tr("Étapes, véhicule et options enregistrés sur cet appareil. Recalculez le trajet avant de partir.","Stops, vehicle and options are saved on this device. Recalculate before you leave.")}</p>
@@ -150,12 +167,13 @@ function Road(){
         <Icon label={tr("Supprimer le trajet vers ","Delete trip to ")+t.places.at(-1).name} onClick={()=>setSaved(saved.filter(item=>item.key!==t.key))}><Trash2 size={18}/></Icon>
       </div>)}
       {!saved.length&&<p>{tr("Aucun trajet enregistré.","No saved trips.")}</p>}
+      <OfflineTrips trip={route&&!example&&calculatedAt?{places,vehicle,prefs,route,calculatedAt}:null} onRestore={restoreCalculation}/>
       <button className="secondary" onClick={()=>{reset();setPrefs(sample.prefs);setVehicle(sample.vehicle);setRoutes([sample.route]);setExample(true);setPlaces(sample.places);close();}}>{tr("Charger le trajet d’exemple","Load example trip")}</button>
     </div>;
     if(dialog==='directions'&&route)return <div className="stack">
       <strong>{duration(route.seconds)} · {fmt(route.km)} km {example&&tr("· Exemple du ","· Example dated ")+new Date(sample.date).toLocaleDateString(locale)}</strong>
       <p className="hint">{tr("Temps estimé hors bouchons et pauses. ","Time excludes congestion and breaks. ")}{route.hasToll?tr("Péages signalés. ","Tolls on this route. "):''}{route.hasFerry?tr("Traversée en ferry. ","Ferry crossing. "):''}{tr("Vérifiez les restrictions sur place.","Check local restrictions.")}</p>
-      {route.warnings.map((w,i)=><p key={i} className="notice">{w}</p>)}
+      {warnings.map((w,i)=><p key={i} className="notice">{w}</p>)}
       <button className="secondary" onClick={()=>downloadGPX(route,places)}><Download size={18}/>{tr("Exporter la trace GPX","Export GPX track")}</button>
       <ol className="instructions" lang={prefs.language}>{route.steps.map((s,i)=><li key={i}><button onClick={()=>{
         const [lat,lon]=route.points[s.index];onFocus({lat,lon,title:s.instruction});
@@ -164,7 +182,8 @@ function Road(){
   }
   return <Frame {...{vehicle,places,open,dialog,modal,busy,error,setLanguage}} titles={{...titles,place:pickTitle}}
     mapPick={picking?select:null} cancelPick={()=>setPicking(false)} resetOrigin={p=>change([{name:tr("Ma position","My location"),lat:p[0],lon:p[1]},...places.slice(1)])}
-    saveVehicle={v=>{reset();setVehicle(v);}} language={prefs.language} points={route?.points} steps={route?.steps} seconds={route?.seconds} warnings={route?.warnings}
+    saveVehicle={v=>{reset();setVehicle(v);}} language={prefs.language} points={route?.points} steps={route?.steps} seconds={route?.seconds} warnings={warnings}
+    onAddStop={!busy&&places.length<5?addParking:undefined}
     badge={route?duration(route.seconds):null}>
     {({profile,preview,start,traffic})=><div className="planner">
       <div className="between heading"><div className="row"><h1>{tr("Mon itinéraire","My route")}</h1>{example&&<span className="example-tag">{tr("Exemple","Example")}</span>}</div>
@@ -184,20 +203,22 @@ function Road(){
         <button onClick={()=>open('options')} disabled={busy}><SlidersHorizontal size={17}/>Options</button>
       </div>
       {profile}
-      {routes.length>1&&<div className="switcher">{routes.map((r,i)=><button key={i} onClick={()=>setIndex(i)} aria-pressed={i===index}>{duration(r.seconds)}<small>{fmt(r.km)} km</small></button>)}</div>}
+      {routes.length>1&&<div className="switcher">{routes.map((r,i)=><button key={i} disabled={busy} onClick={()=>setIndex(i)} aria-pressed={i===index}>{duration(r.seconds)}<small>{fmt(r.km)} km</small></button>)}</div>}
       {route&&<div className="summary">
         <div className="between"><div className="trip-metric"><strong>{duration(route.seconds)}</strong><span>{fmt(route.km)} km</span></div>
           <div className="row"><Icon label={marked?tr("Retirer de mes trajets","Remove from my trips"):tr("Enregistrer ce trajet","Save trip")} aria-pressed={marked} onClick={save}><Bookmark size={19} fill={marked?'currentColor':'none'}/></Icon>
             <Icon label={tr("Partager les étapes","Share stops")} onClick={()=>open('share')}><Share2 size={18}/></Icon></div>
         </div>
+        {calculatedAt&&<p className="calculation-date">{restored?tr('Calcul conservé du ','Saved calculation from '):tr('Calculé le ','Calculated ')}<time dateTime={calculatedAt}>{new Date(calculatedAt).toLocaleString(locale)}</time></p>}
         <div className="summary-status"><span>{!example&&tr("Arrivée vers ","Arrival at ")+new Date(now+route.seconds*1000).toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'})+' · '}{example?tr("Estimation hors bouchons","Estimate excludes traffic"):tr("Hors bouchons","Excludes traffic")}</span></div>
-        {!!route.warnings.length&&<p className="notice"><TriangleAlert size={16}/> {route.warnings.join(' ')}</p>}
+        {!!warnings.length&&<p className="notice"><TriangleAlert size={16}/> {warnings.join(' ')}</p>}
         {traffic.near.some(e=>e.exceeded?.length>0)&&<button className="notice full" onClick={()=>open('limits')}>{tr("Restrictions à vérifier à proximité ","Check nearby restrictions ")}<ChevronRight size={16}/></button>}
         <div className="summary-links"><button onClick={()=>open('directions')}><ListOrdered size={18}/>{tr("Feuille de route","Directions")}</button>
+          <button onClick={()=>open('budget')}><Calculator size={18}/>{tr("Budget","Budget")}</button>
           <button onClick={preview} aria-label={tr("Aperçu","Preview")}><Play size={16}/>{tr("Aperçu","Preview")}</button></div>
       </div>}
       <div className="cta-row">
-        {busy?<button className="secondary full" onClick={reset}>{tr("Annuler","Cancel")}</button>:route&&!example?<><button className="primary full" onClick={start}><Navigation size={19} fill="currentColor"/>{tr("Démarrer","Start")}</button><Icon label={tr("Recalculer","Recalculate")} onClick={compute}><RefreshCw size={19}/></Icon></>:
+        {busy?<button className="secondary full" onClick={cancelCalculation}>{tr("Annuler","Cancel")}</button>:route&&!example?<><button className="primary full" onClick={start}><Navigation size={19} fill="currentColor"/>{tr("Démarrer","Start")}</button><Icon label={tr("Recalculer","Recalculate")} onClick={compute}><RefreshCw size={19}/></Icon></>:
           <button className="primary full" disabled={!ready} onClick={compute}><Route size={21}/>{example?tr("Calculer ce trajet","Calculate route"):tr("Calculer l’itinéraire","Get directions")}<ArrowRight size={19}/></button>}
       </div>
       <p className="legal">{route&&!example?tr("Valhalla · La signalisation reste prioritaire.","Valhalla · Follow local road signs."):tr("Calcul via Valhalla avec vos étapes et votre gabarit.","Valhalla receives your stops and vehicle dimensions.")}</p>
