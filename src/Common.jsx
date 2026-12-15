@@ -1,6 +1,6 @@
 import {english,t as tr,locale} from './i18n.js';
 import {useEffect,useRef,useState,useMemo} from 'react';
-import {CornerUpLeft,CornerUpRight,ArrowUp,ChevronRight,X,Settings2,Bookmark,Route,TrafficCone,BusFront,Warehouse,BriefcaseBusiness,ChevronDown,ChevronUp,Share2,Sun,Moon,Play,Pause,Volume2,VolumeX,RotateCcw,Navigation,Info,Square,Download,ExternalLink} from 'lucide-react';
+import {CornerUpLeft,CornerUpRight,ArrowUp,ChevronRight,X,Settings2,Bookmark,Route,TrafficCone,BusFront,Warehouse,BriefcaseBusiness,ChevronDown,ChevronUp,Sun,Moon,Play,Pause,Volume2,VolumeX,RotateCcw,Navigation,Info,Square,Download,ExternalLink} from 'lucide-react';
 import {MapCanvas,MapCredits} from './MapCanvas';
 import {VehicleArt} from './VehicleArt';
 import {VehicleEditor} from './VehicleEditor';
@@ -11,6 +11,7 @@ import {prepareRoute,pointAt} from './navigation';
 import {trafficMap} from './sharing';
 import {TrafficPanel,useTraffic} from './TrafficPanel';
 import './style.css';
+import {InstallPanel,useInstallation} from './Install';
 
 const EMPTY=[];
 const base=import.meta.env.BASE_URL;
@@ -102,15 +103,7 @@ function Guide({g,route,transit,voice,setVoice,resetOrigin,seconds,badge,traffic
     <button className="secondary full" onClick={g.stop}><Square size={16}/>{tr("Quitter","Exit")}</button>
   </div>;
 }
-function Settings({setLanguage,transit,badge,dark,setDark,voice,setVoice,open,install,setInstall}){
-  const [message,setMessage]=useState('');
-  async function share(){
-    const url=new URL(base+(transit?'tcl/':''),location.origin).href;
-    try{
-      if(navigator.share) await navigator.share({url,title:document.title});
-      else {await navigator.clipboard.writeText(url);setMessage(tr("Lien copié.","Link copied."));}
-    }catch(e){if(e.name!=='AbortError')setMessage(url);}
-  }
+function Settings({setLanguage,transit,badge,dark,setDark,voice,setVoice,open,installed}){
   return <div className="stack">
     <a className="author-credit" href="https://duperopope.github.io/SamirMedjaher/" target="_blank" rel="noreferrer">
       <span className="author-monogram" aria-hidden="true">SM<span>.</span></span>
@@ -127,9 +120,7 @@ function Settings({setLanguage,transit,badge,dark,setDark,voice,setVoice,open,in
     <Toggle label={tr("Mode nuit","Night mode")} checked={dark} onChange={setDark}/>
     <Toggle label={tr("Annonces vocales","Voice guidance")} checked={voice} onChange={setVoice}/>
     <p className="hint">{tr("Les annonces utilisent une voix installée sur cet appareil, si disponible. Gardez cette fenêtre au premier plan.","Guidance uses a voice installed on your device if available. Keep this window in the foreground.")}</p>
-    <button className="secondary" onClick={share}><Share2 size={18}/>{tr("Partager l’application","Share app")}</button>
-    {message&&<p role="status">{message}</p>}
-    {install?<button className="secondary" onClick={async()=>{await install.prompt();setInstall(null);}}><Download size={18}/>{tr("Installer","Install")}</button>:<p className="hint">{tr("Pour l’installer, cherchez « Ajouter à l’écran d’accueil » ou « Installer » dans le menu ou les options de partage du navigateur.","To install, look for “Add to Home Screen” or “Install” in the browser menu or sharing options.")}</p>}
+    <button className="secondary" onClick={()=>open('install')}><Download size={18}/>{installed?tr("Installation et partage","Installation and sharing"):tr("Installer ou partager l’application","Install or share the app")}</button>
     {!transit&&<button className="secondary" onClick={()=>open('fleet')}><BriefcaseBusiness size={19}/>{tr("Services aux flottes","Fleet services")}</button>}
     {!transit&&<a className="secondary" href={base+'tcl/'}><ExternalLink size={17}/>{tr("Découvrir LignePilote pour Lyon","Explore LignePilote for Lyon")}</a>}
     <button className="secondary" onClick={()=>open('about')}><Info size={18}/>{tr("Données et confidentialité","Data and privacy")}</button>
@@ -153,7 +144,7 @@ function ExternalTraffic({route,places}){
 }
 function About({transit}){
   return <div className="stack copy">
-    <h3>{transit?'LignePilote':'CapRoute'} · Version 1.2</h3>
+    <h3>{transit?'LignePilote':'CapRoute'} · Version 1.3.0</h3>
     <p>{tr('Conception et développement par ','Designed and developed by ')}<strong>Samir Medjaher</strong>.</p>
     <p>{tr("Application gratuite et indépendante. Les profils et favoris restent dans ce navigateur. Aucun compte, publicité ou outil de suivi d’audience. Effacez les données du site pour supprimer vos réglages.","Free independent app. Profiles and favourites stay in this browser. No account, ads or analytics. Clear website data to remove your settings.")}</p>
     <p>{tr("La localisation est facultative. Le suivi GPS se fait sur cet appareil. Le fond de carte en ligne communique les zones affichées à OpenFreeMap ou OpenStreetMap.","Sharing your location is optional. GPS tracking runs on this device. Online maps request the areas shown from OpenFreeMap or OpenStreetMap.")}</p>
@@ -165,7 +156,7 @@ function About({transit}){
     <p><a target="_blank" rel="noreferrer" href="https://openfreemap.org/">OpenFreeMap</a> · <a target="_blank" rel="noreferrer" href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">{tr("© contributeurs OpenStreetMap · ODbL","© OpenStreetMap contributors · ODbL")}</a> · <a href="https://github.com/Duperopope/caproute">{tr("Sources et documentation","Sources and documentation")}</a></p>
   </div>;
 }
-const coreTitles={vehicle:tr("Mon véhicule","My vehicle"),settings:tr("Réglages","Settings"),about:tr("Données et confidentialité","Data and privacy"),layers:tr("Affichage de la carte","Map display"),start:tr("Avant le départ","Before departure"),fleet:tr("Services aux flottes","Fleet services")};
+const coreTitles={install:tr("Installer l’application","Install the app"),vehicle:tr("Mon véhicule","My vehicle"),settings:tr("Réglages","Settings"),about:tr("Données et confidentialité","Data and privacy"),layers:tr("Affichage de la carte","Map display"),start:tr("Avant le départ","Before departure"),fleet:tr("Services aux flottes","Fleet services")};
 export function Frame({transit=false,points=EMPTY,segments=EMPTY,places=EMPTY,stops=EMPTY,steps=EMPTY,language='fr-FR',warnings=EMPTY,
   setLanguage,badge,seconds,onAddStop,trafficLabel,scheduled,chooseService,vehicle,saveVehicle,dialog,open,titles,modal,children,alerts,depots=EMPTY,mapPick,cancelPick,resetOrigin,error,busy=false}){
   const [dark,setDark]=useLocal('dark',false),[voice,setVoice]=useLocal('voice',true);
@@ -173,7 +164,7 @@ export function Frame({transit=false,points=EMPTY,segments=EMPTY,places=EMPTY,st
   const [classicMap,setClassicMap]=useState(tiles==='osm');
   const [layers,setLayers]=useLocal(transit?'transit-layers':'layers',{incidents:!transit,parking:false,limit:false,depot:false});
   const [focus,setFocus]=useState(null),[collapsed,setCollapsed]=useState(false),[fitId,setFitId]=useState(0);
-  const [notice,setNotice]=useState(''),[install,setInstall]=useState(null),[offline,setOffline]=useState(!navigator.onLine);
+  const [notice,setNotice]=useState(''),[offline,setOffline]=useState(!navigator.onLine);
   const route=useMemo(()=>{try{return points.length>1?prepareRoute(points):null;}catch{return null;}},[points]);
   const g=useGuidance({route,steps,voice,transit,language});
   const guiding=g.mode!=='idle';
@@ -184,18 +175,22 @@ export function Frame({transit=false,points=EMPTY,segments=EMPTY,places=EMPTY,st
     ...(layers.parking?traffic.all.filter(e=>e.category==='parking'):[]),
     ...(layers.limit?traffic.all.filter(e=>e.category==='limit'):[])
   ],[layers,traffic.near,traffic.all,depots]);
-  const close=()=>open(null);
+  const installation=useInstallation();
+  useEffect(()=>{
+    const linked=()=>{if(location.hash==='#installer')open('install');};
+    linked();window.addEventListener('hashchange',linked);
+    return ()=>window.removeEventListener('hashchange',linked);
+  },[]);
+  const close=()=>{if(location.hash==='#installer')history.replaceState(null,'',location.pathname+location.search);open(null);};
   const onFocus=item=>{close();setFocus({...item});};
   useEffect(()=>{setFocus(null);},[points,segments,places,guiding]);
   useEffect(()=>{document.documentElement.dataset.theme=dark?'night':'light';},[dark]);
   useEffect(()=>{
     const failed=()=>setNotice(tr("Enregistrement local indisponible. Les réglages seront perdus à la fermeture.","Local storage unavailable. Settings will be lost on exit."));
-    const offer=e=>{e.preventDefault();setInstall(e);};
     const network=()=>setOffline(!navigator.onLine);
-    window.addEventListener('beforeinstallprompt',offer);
     window.addEventListener('storage-failed',failed);
     window.addEventListener('online',network);window.addEventListener('offline',network);
-    return ()=>{window.removeEventListener('beforeinstallprompt',offer);window.removeEventListener('storage-failed',failed);window.removeEventListener('online',network);window.removeEventListener('offline',network);};
+    return ()=>{window.removeEventListener('storage-failed',failed);window.removeEventListener('online',network);window.removeEventListener('offline',network);};
   },[]);
   useEffect(()=>{if(!notice)return;const id=setTimeout(()=>setNotice(''),6500);return ()=>clearTimeout(id);},[notice]);
   useEffect(()=>{if(!mapPick)return;const esc=e=>{if(e.key==='Escape')cancelPick();};document.addEventListener('keydown',esc);return ()=>document.removeEventListener('keydown',esc);},[mapPick,cancelPick]);
@@ -217,7 +212,8 @@ export function Frame({transit=false,points=EMPTY,segments=EMPTY,places=EMPTY,st
     switch(dialog){
       case 'models':
       case 'vehicle':return <VehicleEditor openModels={dialog==='models'} vehicle={vehicle} lineCode={badge} transit={transit} onSave={v=>{saveVehicle(v);close();}}/>;
-      case 'settings':return <Settings {...{setLanguage,transit,badge,dark,setDark,voice,setVoice,open,install,setInstall}}/>;
+      case 'install':return <InstallPanel {...{transit,installation}}/>;
+      case 'settings':return <Settings {...{setLanguage,transit,badge,dark,setDark,voice,setVoice,open}} installed={installation.installed}/>;
       case 'about':return <About transit={transit}/>;
       case 'layers':return <div className="stack"><div className="switcher">{[['plan',tr("Plan clair","Light map")],['osm',tr("Plan classique","Classic map")]].map(([key,label])=><button key={key} aria-pressed={key===tiles} onClick={()=>setTiles(key)}>{label}</button>)}</div>
         <p className="hint">{tr("Le plan classique est utilisé automatiquement quand le rendu vectoriel est indisponible.","Classic maps are used automatically if vector rendering is unavailable.")}</p>
@@ -263,6 +259,7 @@ export function Frame({transit=false,points=EMPTY,segments=EMPTY,places=EMPTY,st
             {guiding?<Guide {...{g,route,transit,voice,setVoice,resetOrigin,seconds,badge,trafficLabel,open,scheduled}}/>:<>
               {(error||g.message)&&<p role="alert" className="notice">{error||g.message}</p>}
               {children(ctx)}
+              <button className="install-entry" onClick={()=>open('install')}><Download size={15}/>{installation.installed?tr("Installation et partage","Installation and sharing"):tr("Installer l’application","Install the app")}</button>
             </>}
           </div>
           <MapCredits classic={classicMap}/>

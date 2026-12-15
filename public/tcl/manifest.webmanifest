@@ -2,7 +2,7 @@
   "id": "/caproute/tcl/",
   "name": "LignePilote",
   "short_name": "LignePilote",
-  "description": "Consulter les lignes et les informations du réseau lyonnais.",
+  "description": "Explorer les lignes de bus et cars lyonnais et consulter un suivi de ligne indicatif. Application indépendante de TCL.",
   "lang": "fr",
   "start_url": "/caproute/tcl/",
   "scope": "/caproute/tcl/",
@@ -21,6 +21,17 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    }
+  ],
+  "categories": [
+    "navigation",
+    "travel"
+  ],
+  "shortcuts": [
+    {
+      "name": "Installation et partage",
+      "short_name": "Installation",
+      "url": "/caproute/tcl/#installer"
     }
   ]
 }

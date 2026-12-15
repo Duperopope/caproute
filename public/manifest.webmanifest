@@ -2,7 +2,7 @@
   "id": "/caproute/",
   "name": "CapRoute",
   "short_name": "CapRoute",
-  "description": "Préparer un trajet et consulter les informations routières.",
+  "description": "Préparer des trajets routiers et consulter un suivi GPS indicatif.",
   "lang": "fr",
   "start_url": "/caproute/",
   "scope": "/caproute/",
@@ -21,6 +21,17 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    }
+  ],
+  "categories": [
+    "navigation",
+    "travel"
+  ],
+  "shortcuts": [
+    {
+      "name": "Installation et partage",
+      "short_name": "Installation",
+      "url": "/caproute/#installer"
     }
   ]
 }
